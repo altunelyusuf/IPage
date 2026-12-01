@@ -12,6 +12,6 @@ IPage, Lineage 4, box 2, analysis task of the story "The release gate runs, for 
 - `--register '05-lineage/interactive_page_lineage_abox_v*.ttl'`, and `--changelog '04-documentation/CHANGELOG_v*.md'`.
 - `--governed 01-ontologies,02-shacl-safeguards,03-tooling,05-lineage,06-page-measure,08-default-format`: every folder whose files a story changes, including the register's own.
 
-**What the validator part needs.** Step 4 of the release check already validates the whole register and runs `--validate-lineage` for each live lineage with a stage output (Lineage 2, 3 and 4). Each lineage fails the step when it does not hold clean. No change is needed for that part of the criterion.
+**What the validator part needs.** Step 4 of the release check already validates the whole register and runs `--validate-lineage` for every lineage that has a stage output (Lineage 2 and 3, both archived, and Lineage 4, the only live one). Each lineage fails the step when it does not hold clean. No change is needed for that part of the criterion.
 
-**What the gate lacked.** IPage's releases had never run the release item check (lesson of 2026-11-17, point 2), and no test showed it refusing a release whose work reached no item.
+**What the gate lacked.** The release item check ran at IPage's releases 1.19.4 and 1.19.5 (their changelogs say so), but outside the release check: release check 1.4.0, released in 1.19.6, does not call it, so a release could pass the release check without it. No test showed it refusing a release whose work reached no item.
