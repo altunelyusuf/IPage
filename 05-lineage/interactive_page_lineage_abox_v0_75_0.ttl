@@ -10786,10 +10786,6 @@ pcl:Refused_Lineage04_20261201T231106Z a backlog:RefusedStep ; backlog:refusalCo
     backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
     backlog:refusedByRule "the lineage: - Violation http://example.org/rdodi/page-conditions-lineage#Rst4_1: L1: this restart retracts the chain that ordered EVERY item of its lineage, yet an item of that lineage (or of one of its parts) carries no preLineageItem true. Retraction un-orders the whole lineage," .
 
-# the successors are items of the restarted lineage: pre-lineage from the restart on, they enter by admission (the rule of the restart)
-pcl:Story4_D6_2 backlog:preLineageItem true .
-pcl:Story4_D8_2 backlog:preLineageItem true .
-pcl:Story4_D9_2 backlog:preLineageItem true .
 
 <http://example.org/rdodi/page-conditions-lineage#CR_6> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 8's retrospective found the criterion of story D6 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10." ;
     backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4v2_Roadmap> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
@@ -11144,3 +11140,31 @@ pcl:TC4_D9_2_Passes a backlog:TestCase ; rdfs:label "The release check runs the 
 pcl:TC4_D9_2_ProbePackages a backlog:TestCase ; rdfs:label "A Delivery lineage whose first box opens before its packages are chosen fails the release check"@en ; backlog:exercisesCriterion pcl:AC4_D9_2 ; backlog:runsOnData "the planted packages probe of story D9"^^xsd:string .
 pcl:TC4_D9_2_ProbeForecast a backlog:TestCase ; rdfs:label "A forecast with no record of its discussion fails the release check"@en ; backlog:exercisesCriterion pcl:AC4_D9_2 ; backlog:runsOnData "the planted forecast probe of story D9"^^xsd:string .
 pcl:TC4_D9_2_ProbeBasePlan a backlog:TestCase ; rdfs:label "A box with no base plan read at its end fails the release check"@en ; backlog:exercisesCriterion pcl:AC4_D9_2 ; backlog:runsOnData "the planted base-plan probe of story D9"^^xsd:string .
+
+# ---- work created after the restart of Lineage 4 (commit e25c8cb): the box 3 successors and their tasks (git: created in 88ef7ef and the opening of box 3) ----
+pcl:Story4_D6_2 backlog:postRestartItem pcl:Rst4_1 .
+pcl:Story4_D8_2 backlog:postRestartItem pcl:Rst4_1 .
+pcl:Story4_D9_2 backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D6_2_Analysis backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D6_2_Build backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D6_2_Design backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D6_2_Validation backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D6_2_Verification backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Analysis backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Build backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Design backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Integration backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Validation backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D8_2_Verification backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Analysis backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Build backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Design backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Integration backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Validation backlog:postRestartItem pcl:Rst4_1 .
+pcl:T_4_Story4_D9_2_Verification backlog:postRestartItem pcl:Rst4_1 .
+pcl:Appr_Story4_D6_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D6_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "work created after the restart marked as such (postRestartItem), replacing a wrong pre-lineage mark written at grooming" ; backlog:coversContentDigest "cf93a0e734ce55159929b99cb6343ae83415eba37314f5d95460bf60902ce996" ; backlog:approvedAt "2026-12-01T23:19:33Z"^^xsd:dateTime .
+pcl:Appr_Story4_D8_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D8_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "work created after the restart marked as such (postRestartItem), replacing a wrong pre-lineage mark written at grooming" ; backlog:coversContentDigest "80e4f8f51fb3f5c97296a833590fdf3ed3e4dedde63d60e11e59aade8c21f4d9" ; backlog:approvedAt "2026-12-01T23:19:34Z"^^xsd:dateTime .
+pcl:Appr_Story4_D9_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D9_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "work created after the restart marked as such (postRestartItem), replacing a wrong pre-lineage mark written at grooming" ; backlog:coversContentDigest "15d83dc312279f39df167642839f3326db288c247e9f2d70f9b54a7eb2a0aae3" ; backlog:approvedAt "2026-12-01T23:19:35Z"^^xsd:dateTime .
