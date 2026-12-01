@@ -2928,7 +2928,7 @@ pcl:Obj4_H_Archive a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_H_Archive ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Counted ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a b:Story ; b:pursuesObjective pcl:Obj4_H_Archive . FILTER NOT EXISTS { ?s b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric H_Archive"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_H_Archive ;
@@ -2948,7 +2948,7 @@ pcl:Obj4_H_Epic a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_H_Epic ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Counted ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a b:Story ; b:pursuesObjective pcl:Obj4_H_Epic . FILTER NOT EXISTS { ?s b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric H_Epic"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_H_Epic ;
@@ -2968,7 +2968,7 @@ pcl:Obj4_H_PageVersion a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_H_PageVersion ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Counted ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a b:Story ; b:pursuesObjective pcl:Obj4_H_PageVersion . FILTER NOT EXISTS { ?s b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric H_PageVersion"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_H_PageVersion ;
@@ -2988,7 +2988,7 @@ pcl:Obj4_H_ProfileFormat a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_H_ProfileFormat ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Counted ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a b:Story ; b:pursuesObjective pcl:Obj4_H_ProfileFormat . FILTER NOT EXISTS { ?s b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric H_ProfileFormat"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_H_ProfileFormat ;
@@ -3373,7 +3373,7 @@ pcl:Obj4_Lifecycle a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_Lifecycle ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Counted ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?l) AS ?n) WHERE { { ?l b:hasLineageStatus ?st . FILTER (?st IN (b:LS_Achieved, b:LS_Abandoned, b:LS_Cancelled, b:LS_Closed)) } UNION { VALUES ?l { pcl:Lineage02 } } FILTER NOT EXISTS { ?l b:lineageArchived true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric Lifecycle"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure above 0 stops the release and is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_Lifecycle ;
@@ -4034,7 +4034,7 @@ pcl:Obj4_Handovers a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_Handovers ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Derived ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a b:Story ; b:pursuesObjective pcl:Obj4_Handovers . FILTER NOT EXISTS { ?s b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric Handovers"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0; it is the sum of its children's figures, as the goal tree sums the scope tree."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_Handovers ;
@@ -4161,7 +4161,7 @@ pcl:Obj4_Mission a backlog:Objective ;
     backlog:hasCheckpoint pcl:CP4_Mission ;
     backlog:hasIntentOrigin backlog:IOrigin_Derived ;
     backlog:hasMeasurementKind backlog:Meas_Derived ;
-    backlog:hasMeasurementQuery "PREFIX b: <http://example.org/backlog#> PREFIX pcl: <http://example.org/rdodi/page-conditions-lineage#> SELECT (COUNT(DISTINCT ?d) AS ?n) WHERE { ?d a b:ScopeDeliverable ; b:belongsToLineage pcl:Lineage04 . FILTER ( NOT EXISTS { ?i b:satisfiesDeliverable ?d } || EXISTS { ?i b:satisfiesDeliverable ?d . FILTER NOT EXISTS { ?i b:hasState b:Done ; b:hasEvidence ?e . ?e b:evidenceVerified true } } ) }"^^xsd:string ;
+    backlog:hasMeasurementQuery "python3 05-lineage/measure_governance_v1_1_0.py --metric Mission"^^xsd:string ;
     backlog:hasRationale "Baseline read by measure_governance_v1_0_0.py on IPage v1.14.0 (9d90e53); the figure counts what is still missing, so the target is 0; it is the sum of its children's figures, as the goal tree sums the scope tree."^^xsd:string,
         "Used at four moments (ruling IP-R6): driving, at each sprint plan, where the open figure helps choose the next work; monitoring, at each release, where the gate prints and records it; control, at each release, where a figure that rises is raised as an obstacle with its route to correction; closure, the last reading, where 0 is achieved and anything else is recorded as missed."^^xsd:string ;
     backlog:hasSuccessMetric pcl:Metric4_Mission ;
@@ -4976,22 +4976,3 @@ pcl:Ckp_4_1_5 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D5: Verified Line
     backlog:openItemCount 0 ; backlog:inProgressItemCount 5 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_1_Sprint_6 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "b538c1b8c5b083e8e393cb45aebc721a0fa06780ea2d2a14c4dbdfe50f93d936" ; backlog:approvedAt "2026-12-01T06:01:52Z"^^xsd:dateTime .
-
-# Impediment raised 2026-12-01T06:05:32Z
-<http://example.org/rdodi/page-conditions-lineage#Imp_4_1> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
-    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_1> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_RuleRefusal> ;
-    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
-    <http://example.org/backlog#hasImpedimentStatement> "Box 1 cannot close: its five stories move seven objectives, and the close owes a reading of each. All seven objectives are measured by IPage's own measurement script, which a lineage may not be measured by, and the framework's measurement runner takes only a stored SPARQL query. The seven stored queries must first be rewritten as SPARQL over register records." ;
-    <http://example.org/backlog#raisedAt> "2026-12-01T06:05:32Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-
-# ---- 2026-12-01, box 1: seven objectives measured by stored SPARQL instead of IPage's own script ----
-pcl:Obj4_H_Archive rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric H_Archive', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (1); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_H_Epic rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric H_Epic', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (1); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_H_PageVersion rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric H_PageVersion', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (1); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_H_ProfileFormat rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric H_ProfileFormat', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (1); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_Handovers rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric Handovers', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (4); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_Lifecycle rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric Lifecycle', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (0); planted facts moved it as defined."^^xsd:string .
-pcl:Obj4_Mission rdfs:comment "Measurement changed on 2026-12-01, inside box 1, to clear the obstacle that stopped the box's close: the stored query was the command 'python3 05-lineage/measure_governance_v1_1_0.py --metric Mission', IPage's own script, which may not measure a lineage (the Owner's practice of 2026-11-10) and which the framework's runner (backlog_run_measures, 5.5.23) refuses. It is now a SPARQL count over the register (and its archive) run by that runner. Before the change it reproduced the baseline reading (19); planted facts moved it as defined."^^xsd:string .
-
-# Impediment resolved 2026-12-01T06:07:35Z
-<http://example.org/rdodi/page-conditions-lineage#Imp_4_1> <http://example.org/backlog#resolvedAt> "2026-12-01T06:07:35Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; <http://example.org/backlog#clearedBy> <http://example.org/backlog#Mth_SatisfyInStep> .
