@@ -9604,3 +9604,11 @@ pcl:Story4_D8 backlog:admittedByOutput pcl:Out4_Backlog3 .
 pcl:Story4_D9 backlog:admittedByOutput pcl:Out4_Backlog3 .
 
 pcl:Out4_Backlog3 backlog:closedAtCommit "9e40dd9cd8e4967b3e59c6b71dff1f97602db58a"^^xsd:string .
+pcl:Ckp_4_2_1 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D7_2: Analysis and design written; the release check runs the framework's order check on the register and on the planted probe; on a clean clone every step passes, and the three planted faults each make the release check fail; the stored query reads three now and two with both stories set Done in a copy."@en ; backlog:hasWorkKind backlog:WorkKind_Monitoring ; backlog:checkpointOfBox pcl:It4_2 ; backlog:checkpointAt "2026-12-01T13:32:23Z"^^xsd:dateTime ;
+    backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
+pcl:Appr_It4_2_Sprint_2 a backlog:StepApproval ; backlog:approvesItem pcl:It4_2 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8fff5cfd7f58892c44e7d9c2c71c4febb19f0d65743ebb3e010eab879b2c39fe" ; backlog:approvedAt "2026-12-01T13:32:31Z"^^xsd:dateTime .
+pcl:Ckp_4_2_2 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D10_2: Analysis and design written; the release check runs the framework's release item check from the previous release tag and on a planted span; on a clean clone every step passes, a planted validator fault and a planted release with no item moved each make it fail; the stored query reads one now and zero with both stories set Done in a copy."@en ; backlog:hasWorkKind backlog:WorkKind_Monitoring ; backlog:checkpointOfBox pcl:It4_2 ; backlog:checkpointAt "2026-12-01T13:32:31Z"^^xsd:dateTime ;
+    backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
+pcl:Appr_It4_2_Sprint_3 a backlog:StepApproval ; backlog:approvesItem pcl:It4_2 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8fff5cfd7f58892c44e7d9c2c71c4febb19f0d65743ebb3e010eab879b2c39fe" ; backlog:approvedAt "2026-12-01T13:32:38Z"^^xsd:dateTime .
