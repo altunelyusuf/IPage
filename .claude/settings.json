@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_guard_claude_hook_v1_1_0.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_guard_claude_hook_v1_1_0.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

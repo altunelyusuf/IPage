@@ -1,0 +1,3 @@
+#!/bin/sh
+# installed by backlog_guard_install: a commit that changes governed work must name a ready Work-Item.
+exec python3 "$(git rev-parse --show-toplevel)/packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_work_guard_v1_6_0.py" commit-msg "$1"
