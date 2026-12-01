@@ -5355,7 +5355,7 @@ pcl:Appr_It4_1_Sprint_7 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 
     backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "565d10e8eb23b436657e02530d7bc9cad97ea72a9e4fe53ac86e9e8ce090d0cc" ; backlog:approvedAt "2026-12-01T06:34:55Z"^^xsd:dateTime .
 
 # ---- 2026-12-01: box 1's retrospective replanned (ruling IP-R13): two defect items, groomed for a new box planned before box 2 ----
-pcl:Defect4_R1 a backlog:Defect ;
+pcl:Defect4_R1 a backlog:Story , backlog:Defect ;
     rdfs:label "Lineage 4's objectives are measured by stored SPARQL queries over register records, not by IPage's own script"@en ;
     backlog:hasIdentifier "IPG4-F-R1"^^xsd:string ;
     backlog:hasTitle "Lineage 4's objectives are measured by stored SPARQL queries over register records, not by IPage's own script"@en ;
@@ -5387,7 +5387,7 @@ pcl:Score4_R1 a backlog:PriorityScore ;
     backlog:scoredAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
     backlog:scoredByMethod backlog:Method_RICE .
 
-pcl:Defect4_R2 a backlog:Defect ;
+pcl:Defect4_R2 a backlog:Story , backlog:Defect ;
     rdfs:label "IPage's release passes on the framework's own checks of its lineages"@en ;
     backlog:hasIdentifier "IPG4-F-R2"^^xsd:string ;
     backlog:hasTitle "IPage's release passes on the framework's own checks of its lineages"@en ;
@@ -5563,7 +5563,7 @@ pcl:SC_1 backlog:introducesElement pcl:Del4_R1 .
 pcl:Refine4_R2_1 rdfs:comment "Known input for the design task, found while replanning on 2026-12-01: the framework's verifier (backlog_pipeline_verify 1.15.0) finds Lineage 4's own Scope, Goal, Objective and Backlog stage digests not reproducing, already at IPage 1.19.4 and at box 1's opening, while IPage's own digest audit passes them. Which records each check counts, and how a stage revision's retracted outputs are read, decides the repair."^^xsd:string .
 
 # ---- 2026-12-01: replanning completed after the fresh reader's check (NOT VERIFIED, six points): defect R3, the framework proposals, answers to the open findings, the rebaseline ----
-pcl:Defect4_R3 a backlog:Defect ;
+pcl:Defect4_R3 a backlog:Story , backlog:Defect ;
     rdfs:label "Lineage 4's sealed Scope, Goal, Objective and Backlog stages reproduce under the framework's verifier"@en ;
     backlog:hasIdentifier "IPG4-F-R3"^^xsd:string ;
     backlog:hasTitle "Lineage 4's sealed Scope, Goal, Objective and Backlog stages reproduce under the framework's verifier"@en ;
