@@ -4983,3 +4983,14 @@ pcl:Appr_It4_1_Sprint_6 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 
     <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Owner> ;
     <http://example.org/backlog#hasImpedimentStatement> "Box 1 cannot close: its stories move seven objectives and the close owes a reading of each, but all seven are measured by IPage's own script, which may not measure a lineage, and the framework's runner takes only a stored SPARQL query. Replacing a committed query is change management, not an edit made inside the box (an earlier attempt edited seven committed statements and was reverted). How the seven are read at this close is put to the Owner." ;
     <http://example.org/backlog#raisedAt> "2026-12-01T06:12:23Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+# ---- 2026-12-01: ruling IP-R12 (box 1 closes only after its objectives are measured natively) ----
+pcl:Ruling_IP12 a backlog:GovernanceRuling ;
+    rdfs:label "Box 1 closes only after its objectives are measured by stored SPARQL queries"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R12"^^xsd:string ;
+    backlog:hasRulingStatement "Box 1's close owes a reading of the seven objectives its stories move. They are not read by IPage's own script, nor by inspection: the work of replacing their stored queries with SPARQL over register records enters Lineage 4 by the framework's adaptation route (change request, impact assessment, scope change, Owner-decided), is done, and the box then closes with readings from the framework's runner."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-01, about 09:20 Istanbul, choosing 'Fix measurement first' to the session's question on how box 1's seven objectives are read at its close: add the SPARQL rewrite as an item by change request, do it, then close box 1 with readings from the framework's runner."^^xsd:string .
+
+# Impediment resolved 2026-12-01T06:17:53Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_1> <http://example.org/backlog#resolvedAt> "2026-12-01T06:17:53Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; <http://example.org/backlog#clearedBy> <http://example.org/backlog#Mth_AskOwnerOneQuestion> .
