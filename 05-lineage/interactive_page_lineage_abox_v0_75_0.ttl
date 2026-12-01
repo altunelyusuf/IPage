@@ -8301,3 +8301,5 @@ pcl:Out4_Objective2 rdfs:comment "Correction appended 2026-12-01 after box 8's s
 pcl:AC4_R1 backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_4_0.md"^^xsd:string ;
     rdfs:comment "Correction appended 2026-12-01 after box 8's eighth independent review: the report that counts is 05-lineage/box4_8_R1_verification_v1_4_0.md; earlier versions are in git history only."^^xsd:string .
 pcl:Out4_Objective2 rdfs:comment "Correction appended 2026-12-01 after box 8's eighth independent review: the current version of the design the rebuilt objectives cite is 05-lineage/box4_8_R1_design_v1_4_0.md."^^xsd:string .
+pcl:AC4_R1 backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_5_0.md"^^xsd:string ;
+    rdfs:comment "Correction appended 2026-12-01 after box 8's ninth independent review: the report that counts is 05-lineage/box4_8_R1_verification_v1_5_0.md; earlier versions are in git history only."^^xsd:string .

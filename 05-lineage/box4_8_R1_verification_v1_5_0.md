@@ -1,6 +1,6 @@
 # Box 8, defect R1 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R1. Version 1.4.0, 2026-12-01 (earlier versions in git history; corrected after the box's independent reviews, the eighth included).
+IPage, Lineage 4, box 8, verification task of defect R1. Version 1.5.0, 2026-12-01 (earlier versions in git history; corrected after the box's independent reviews, the ninth included).
 
 **Criterion (AC4_R1).** Given Lineage 4's register and its archive, when BRSF's measurement runner reads every objective of Lineage 4:
 - each of the 28 objectives is read from a stored SPARQL query, and none from a command naming IPage's own script;
@@ -19,17 +19,17 @@ IPage, Lineage 4, box 8, verification task of defect R1. Version 1.4.0, 2026-12-
 | 7b4d395 | Objective stage |
 | 6d69184 | Backlog stage |
 
-The 28 objectives measured by IPage's script are withdrawn, and still in the record. The 28 rebuilt objectives keep their goals, metrics, targets and directions, and each carries the stored SPARQL query designed in `box4_8_R1_design_v1_4_0.md`. Commit 2c78dcb then planned the controls, recorded the facts and the readings, and cleared the two obstacles.
+The 28 objectives measured by IPage's script are withdrawn, and still in the record. The 28 rebuilt objectives keep their goals, metrics, targets and directions, and each carries the stored SPARQL query designed in `box4_8_R1_design_v1_4_0.md`. Commit 2c78dcb then planned the controls, recorded the facts of the first two recordings with their readings, and cleared the two obstacles; the third recording and its readings are in commit 5bacc66.
 
 ## 1. Each of the 28 is read from a stored SPARQL query
 
-`backlog_run_measures_v1_1_0.py REGISTER --archive ARCHIVE --objective Obj4v2_K --record OUT` ran for each of the 28 (four of them, the objectives read from recorded facts, were read again after each later recording). The 28 observations are in the register, each citing its query and the register's sha256. Readings:
+`backlog_run_measures_v1_1_0.py REGISTER --archive ARCHIVE --objective Obj4v2_K --record OUT` ran for each of the 28 (four of them, the objectives read from recorded facts, were read again after each later recording). The register holds 36 observations of the rebuilt objectives: 28 first readings and 8 re-readings (two each of Conf, Contained, Product and Outside), each citing its query and the register's sha256. Readings:
 
 - Execution 14 (A_Phases 3, A_Planning 4, A_Artifacts 2, X_Monitor 2, every other X_ objective 1). Same as the last readings.
 - Handovers, H_Epic, H_Archive, H_ProfileFormat, H_PageVersion: 0. Same.
 - Lifecycle 0, Branches 0, Roadmap 1: same.
 - Mission 15. The scope holds 20 deliverables since the replanning; 5 are met.
-- Conf, Contained, Product, Outside: 0, from the second run of the recorded facts. Conf read 35 on the first run, taken in the middle of the build before the readings existed. Outside read 2 on the first run: that recorder counted two commits of BRSF's session that only name IPage. The recorder was corrected to count IPage's own commits, with the commit kept on each fact.
+- Conf, Contained, Product, Outside: 0, from the second recording of facts on (and 0 again on the third). Conf read 35 on the first run, taken in the middle of the build before the readings existed. Outside read 2 on the first run: that recorder counted two commits of BRSF's session that only name IPage. The recorder was corrected to count IPage's own commits, with the commit kept on each fact.
 
 None of the 28 live objectives names a script. `grep -c 'measure_governance' ` over their stored queries reads 0. The withdrawn 28 still hold their shell commands, as history.
 
@@ -43,7 +43,7 @@ Each query counts the evidence of the latest run. No run means no reading: the r
 
 ## 3. Planting each fact moves its reading
 
-Each case below changes one fact in a scratch copy of the register and reads the objective before and after with the framework's runner:
+Each case below changes one fact in a scratch copy of the register as it stood at commit 2c78dcb, and reads the objective before and after with the framework's runner:
 
 | Objective | Fact planted | Before | After |
 |---|---|---|---|
