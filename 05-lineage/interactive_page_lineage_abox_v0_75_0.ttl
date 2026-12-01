@@ -6068,3 +6068,11 @@ pcl:Out4_Scope4 a backlog:StageOutput ;
     backlog:hasRationale "Scope stage of Lineage 4 rebuilt by the fourth stage revision (ruling IP-R15): the scope's areas, deliverables and exclusions as they stand, with the domain entity the stories cover (A Delivery lineage of IPage) now inside the stage; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
     backlog:hasStateDigest "95c45412b006f9c17f2169e86ced61d3c62b9f5b5d1ebbdc02835bf6d86eeb54"^^xsd:string ;
     backlog:outputOfStage backlog:Stage_Scope .
+
+pcl:Out4_Goal3 a backlog:StageOutput ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:closedAtCommit "the commit that records this output on branch lineage4-work, after the rebuilt Scope stage (witnessed by git, not asserted)"^^xsd:string ;
+    backlog:consumesOutput pcl:Out4_Scope4 ;
+    backlog:hasRationale "Goal stage of Lineage 4 rebuilt by the fourth stage revision (ruling IP-R15): the goals are unchanged in content and follow the scope tree; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
+    backlog:hasStateDigest "a93ca7bdacfce20a8432703f1ab6465b37d8ce365972c41cbb7de9bc4b31ddca"^^xsd:string ;
+    backlog:outputOfStage backlog:Stage_Goal .
