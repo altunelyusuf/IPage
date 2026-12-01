@@ -9455,3 +9455,86 @@ pcl:Byp4_1 a backlog:LineageBypass ; rdfs:label "Bypass of Lineage 4 found by th
     backlog:itemFirstCommit "Epic4_Execution 7bf4e95"^^xsd:string , "Epic4_Handovers 7bf4e95"^^xsd:string , "Epic4_Lifecycle 7bf4e95"^^xsd:string , "Epic4_Roadmap 7bf4e95"^^xsd:string , "Epic4_X_Artifacts 7bf4e95"^^xsd:string , "Epic4_X_Deployment 7bf4e95"^^xsd:string , "Epic4_X_Enforcement 7bf4e95"^^xsd:string , "Epic4_X_Monitoring 7bf4e95"^^xsd:string , "Epic4_X_Order 7bf4e95"^^xsd:string , "Epic4_X_Phases 7bf4e95"^^xsd:string , "Epic4_X_Planning 7bf4e95"^^xsd:string , "Story4_D1 bed04cc"^^xsd:string , "Story4_D2 bed04cc"^^xsd:string , "Story4_D3 bed04cc"^^xsd:string , "Story4_D4 bed04cc"^^xsd:string , "Story4_D5 bed04cc"^^xsd:string , "T_4_Defect4_R1_Analysis b825038"^^xsd:string , "T_4_Defect4_R1_Build b825038"^^xsd:string , "T_4_Defect4_R1_Design b825038"^^xsd:string , "T_4_Defect4_R1_Validation b825038"^^xsd:string , "T_4_Defect4_R1_Verification b825038"^^xsd:string , "T_4_Defect4_R2_Build b825038"^^xsd:string , "T_4_Defect4_R2_Design b825038"^^xsd:string , "T_4_Defect4_R2_Integration b825038"^^xsd:string , "T_4_Defect4_R2_Validation b825038"^^xsd:string , "T_4_Defect4_R2_Verification b825038"^^xsd:string , "T_4_Story4_D1_Build 1589a82"^^xsd:string , "T_4_Story4_D1_Design 1589a82"^^xsd:string , "T_4_Story4_D1_Validation 1589a82"^^xsd:string , "T_4_Story4_D1_Verification 1589a82"^^xsd:string , "T_4_Story4_D2_Validation 1589a82"^^xsd:string , "T_4_Story4_D2_Verification 1589a82"^^xsd:string , "T_4_Story4_D3_Analysis 1589a82"^^xsd:string , "T_4_Story4_D3_Build 1589a82"^^xsd:string , "T_4_Story4_D3_Validation 1589a82"^^xsd:string , "T_4_Story4_D3_Verification 1589a82"^^xsd:string , "T_4_Story4_D4_Analysis 1589a82"^^xsd:string , "T_4_Story4_D4_Build 1589a82"^^xsd:string , "T_4_Story4_D4_Validation 1589a82"^^xsd:string , "T_4_Story4_D4_Verification 1589a82"^^xsd:string , "T_4_Story4_D5_Validation 1589a82"^^xsd:string , "T_4_Story4_D5_Verification 1589a82"^^xsd:string .
 
 pcl:Byp4_1 backlog:detectedBy "backlog_lineage_order_check 1.25.0 (vendored framework 5.5.42)"^^xsd:string ; backlog:hasFindingScope backlog:Scope_LineageLocal ; backlog:hasRootCause "Lineage 4's epics and stories were registered in 1.16.0 and 1.17.0, while its Backlog stage output was recorded only in 1.18.0, and its stage outputs name their commit in words; the framework's order check reads a work item first seen before the Backlog output as a bypass"^^xsd:string .
+
+pcl:Rst4_1 a backlog:LineageRestart ; rdfs:label "Restart of Lineage 4 from its Mission stage"@en ; backlog:restartsLineage pcl:Lineage04 ; backlog:answersBypass pcl:Byp4_1 ;
+    backlog:retractsOutput pcl:Out4_Mission , pcl:Out4_Scope4 , pcl:Out4_Goal3 , pcl:Out4_Objective2 , pcl:Out4_Backlog2 ;
+    backlog:hasRecoveryStrategy backlog:Strat_DecreaseByOne ; backlog:decidedBy backlog:Owner ;
+    backlog:restartedAtCommit "the commit that records this restart on branch lineage4-work (witnessed by git, not asserted)"^^xsd:string .
+pcl:Out4_Mission backlog:outputRetracted true .
+pcl:Out4_Scope4 backlog:outputRetracted true .
+pcl:Out4_Goal3 backlog:outputRetracted true .
+pcl:Out4_Objective2 backlog:outputRetracted true .
+pcl:Out4_Backlog2 backlog:outputRetracted true .
+pcl:Defect4_R1 backlog:preLineageItem true .
+pcl:Defect4_R2 backlog:preLineageItem true .
+pcl:Defect4_R3 backlog:preLineageItem true .
+pcl:Epic4_Execution backlog:preLineageItem true .
+pcl:Epic4_Handovers backlog:preLineageItem true .
+pcl:Epic4_Lifecycle backlog:preLineageItem true .
+pcl:Epic4_Roadmap backlog:preLineageItem true .
+pcl:Epic4_X_Artifacts backlog:preLineageItem true .
+pcl:Epic4_X_Deployment backlog:preLineageItem true .
+pcl:Epic4_X_Enforcement backlog:preLineageItem true .
+pcl:Epic4_X_Monitoring backlog:preLineageItem true .
+pcl:Epic4_X_Order backlog:preLineageItem true .
+pcl:Epic4_X_Phases backlog:preLineageItem true .
+pcl:Epic4_X_Planning backlog:preLineageItem true .
+pcl:Story4_D1 backlog:preLineageItem true .
+pcl:Story4_D10 backlog:preLineageItem true .
+pcl:Story4_D10_2 backlog:preLineageItem true .
+pcl:Story4_D11 backlog:preLineageItem true .
+pcl:Story4_D12 backlog:preLineageItem true .
+pcl:Story4_D13 backlog:preLineageItem true .
+pcl:Story4_D14 backlog:preLineageItem true .
+pcl:Story4_D15 backlog:preLineageItem true .
+pcl:Story4_D16 backlog:preLineageItem true .
+pcl:Story4_D17 backlog:preLineageItem true .
+pcl:Story4_D18 backlog:preLineageItem true .
+pcl:Story4_D19 backlog:preLineageItem true .
+pcl:Story4_D2 backlog:preLineageItem true .
+pcl:Story4_D3 backlog:preLineageItem true .
+pcl:Story4_D4 backlog:preLineageItem true .
+pcl:Story4_D5 backlog:preLineageItem true .
+pcl:Story4_D6 backlog:preLineageItem true .
+pcl:Story4_D7 backlog:preLineageItem true .
+pcl:Story4_D7_2 backlog:preLineageItem true .
+pcl:Story4_D8 backlog:preLineageItem true .
+pcl:Story4_D9 backlog:preLineageItem true .
+pcl:T_4_Defect4_R1_Analysis backlog:preLineageItem true .
+pcl:T_4_Defect4_R1_Build backlog:preLineageItem true .
+pcl:T_4_Defect4_R1_Design backlog:preLineageItem true .
+pcl:T_4_Defect4_R1_Validation backlog:preLineageItem true .
+pcl:T_4_Defect4_R1_Verification backlog:preLineageItem true .
+pcl:T_4_Defect4_R2_Build backlog:preLineageItem true .
+pcl:T_4_Defect4_R2_Design backlog:preLineageItem true .
+pcl:T_4_Defect4_R2_Integration backlog:preLineageItem true .
+pcl:T_4_Defect4_R2_Validation backlog:preLineageItem true .
+pcl:T_4_Defect4_R2_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Analysis backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Build backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Design backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Integration backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D10_2_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D1_Build backlog:preLineageItem true .
+pcl:T_4_Story4_D1_Design backlog:preLineageItem true .
+pcl:T_4_Story4_D1_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D1_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D2_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D2_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D3_Analysis backlog:preLineageItem true .
+pcl:T_4_Story4_D3_Build backlog:preLineageItem true .
+pcl:T_4_Story4_D3_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D3_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D4_Analysis backlog:preLineageItem true .
+pcl:T_4_Story4_D4_Build backlog:preLineageItem true .
+pcl:T_4_Story4_D4_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D4_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D5_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D5_Verification backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Analysis backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Build backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Design backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Integration backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Validation backlog:preLineageItem true .
+pcl:T_4_Story4_D7_2_Verification backlog:preLineageItem true .
