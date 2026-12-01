@@ -6015,3 +6015,10 @@ pcl:Ckp_4_8_1 a backlog:DailyCheckpoint ; rdfs:comment "Defect4_R1: Analysis beg
     backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_8_Sprint_2 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8e199b5efb868fd0cb5712125e6db5b83ea2d5438999f977144222cd780baabb" ; backlog:approvedAt "2026-12-01T07:33:34Z"^^xsd:dateTime .
+
+# Impediment raised 2026-12-01T07:37:17Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_4> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_8> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_RuleRefusal> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
+    <http://example.org/backlog#hasImpedimentStatement> "Found in R1's analysis on 2026-12-01: the containment objective has risen from 0 to 308 files without being noticed. Files changed since Lineage 4 opened outside its places are now the vendored framework (303 files under packages/backlog-roadmap-framework-v5_5_42/, IPage 1.19.4) and the work guard's five files (.backlog-guard.json, .githooks/commit-msg, .githooks/pre-push, .github/workflows/backlog-work-guard.yml, .claude/settings.json, IPage 1.19.5), both made under the Owner's ruling IP-R11 (arm the clone with the work guard). The control rule of the objective stops a release while it reads above 0, and no release check read it, so 1.19.4 and 1.19.5 went out past it. Route: change the objective's places through change management, on the ground of IP-R11, as part of R1's query for this objective; the next release is held until then." ;
+    <http://example.org/backlog#raisedAt> "2026-12-01T07:37:17Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
