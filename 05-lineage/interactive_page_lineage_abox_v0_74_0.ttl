@@ -603,9 +603,9 @@ pcl:SRev4_3 a backlog:StageRevision ;
 <http://example.org/rdodi/page-conditions-lineage/register> a owl:Ontology ;
     rdfs:comment "BRSF register of Lineage 3 (one ontology of interactive pages), kept in the IPage repository from 2026-11-05. Its first version here is every statement of Lineage 3 in the RDODI register rdodi_overview_page_lineage_abox_v0_39_0.ttl, published by the Ontologies monorepo commit d3c1c30028cc48830c2b391c9be8e89dd15765cb, copied unchanged; that register keeps the whole history, and the evidence recorded there is re-run against the monorepo. From here the lineage writes only to this file."@en ;
     owl:imports <http://example.org/backlog> ;
-    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.72.0> ;
-    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.73.0> ;
-    owl:versionInfo "0.73.0" ;
+    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.73.0> ;
+    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.74.0> ;
+    owl:versionInfo "0.74.0" ;
     prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> .
 
 pcl:AC4_D1 a backlog:AcceptanceCriterion ;
@@ -4605,3 +4605,24 @@ pcl:Refine4_D5_2 a backlog:RefinementEvent ;
     backlog:hasRefinementOutcome "The framework answered point 5 on 2026-11-17: work done before its box is evidence (an artifact evidence with its content hash, checked by the framework's evidence bridge), and a story closes on an artifact made inside its box, since the box tool's close refuses an older one. So the artifact this story's criterion names is now a verification report made in box 1 that cites the earlier files by their hashes, in place of the hand-over log row or archive named on 2026-11-17. Tasks unchanged: verification and validation; Lineage 2's archive, set down in IPage 1.13.0, is its evidence."^^xsd:string ;
     backlog:refinedAt "2026-11-18T05:40:00+00:00"^^xsd:dateTime ;
     backlog:refinedBy backlog:Builder .
+
+# ---- 2026-12-01: rulings IP-R10 and IP-R11, and the paths Lineage 4 governs (register 0.74.0) ----
+pcl:Ruling_IP10 a backlog:GovernanceRuling ;
+    rdfs:label "Running any framework tool on IPage's own register and lineage is within this session's authority"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R10"^^xsd:string ;
+    backlog:hasRulingStatement "The session runs any of the framework's tools on IPage's own register and lineage without asking the framework's session or waiting for its permission. A real defect of a tool still goes to the framework by a handover, the session's own fault stated first."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-11-18, 08:34 Istanbul: 'You don't need to ask BRSF, it is in your authorization to run any tool on your own register and lineage.'"^^xsd:string .
+
+pcl:Ruling_IP11 a backlog:GovernanceRuling ;
+    rdfs:label "Take up the framework's answers and enhancements and adapt IPage to them"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R11"^^xsd:string ;
+    backlog:hasRulingStatement "The framework answered IPage's hand-overs and was enhanced (releases 5.5.23 to 5.5.42). IPage checks them against its own register and adapts: accepts the replies, arms its clone with the work guard under the register convention (the register decides, the guard carries it out), records the paths its lineage governs, and opens box 1 with the framework's box tool."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-01, 08:41 Istanbul: 'BRSF answered the handovers and extensively enhanced. Check and adapt.'"^^xsd:string .
+
+pcl:Lineage04 backlog:governsWorkPath "05-lineage/box4_*"^^xsd:string ,
+        "07-handover-inbox/accepted/**"^^xsd:string ,
+        "07-handover-inbox/deferred/**"^^xsd:string ,
+        "07-handover-inbox/rejected/**"^^xsd:string ,
+        "07-handover-inbox/HANDOVER_LOG.md"^^xsd:string .
