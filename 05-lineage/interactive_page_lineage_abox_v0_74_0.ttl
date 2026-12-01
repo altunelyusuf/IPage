@@ -4976,3 +4976,10 @@ pcl:Ckp_4_1_5 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D5: Verified Line
     backlog:openItemCount 0 ; backlog:inProgressItemCount 5 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_1_Sprint_6 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "b538c1b8c5b083e8e393cb45aebc721a0fa06780ea2d2a14c4dbdfe50f93d936" ; backlog:approvedAt "2026-12-01T06:01:52Z"^^xsd:dateTime .
+
+# Impediment raised 2026-12-01T06:12:23Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_1> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_1> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_DecisionWaiting> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Owner> ;
+    <http://example.org/backlog#hasImpedimentStatement> "Box 1 cannot close: its stories move seven objectives and the close owes a reading of each, but all seven are measured by IPage's own script, which may not measure a lineage, and the framework's runner takes only a stored SPARQL query. Replacing a committed query is change management, not an edit made inside the box (an earlier attempt edited seven committed statements and was reverted). How the seven are read at this close is put to the Owner." ;
+    <http://example.org/backlog#raisedAt> "2026-12-01T06:12:23Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
