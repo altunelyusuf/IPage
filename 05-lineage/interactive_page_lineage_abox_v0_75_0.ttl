@@ -9602,3 +9602,5 @@ pcl:Story4_D7 backlog:admittedByOutput pcl:Out4_Backlog3 .
 pcl:Story4_D7_2 backlog:admittedByOutput pcl:Out4_Backlog3 .
 pcl:Story4_D8 backlog:admittedByOutput pcl:Out4_Backlog3 .
 pcl:Story4_D9 backlog:admittedByOutput pcl:Out4_Backlog3 .
+
+pcl:Out4_Backlog3 backlog:closedAtCommit "9e40dd9cd8e4967b3e59c6b71dff1f97602db58a"^^xsd:string .
