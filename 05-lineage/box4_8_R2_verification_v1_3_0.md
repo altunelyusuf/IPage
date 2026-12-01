@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.2.0, 2026-12-01. It replaces 1.1.0 (corrected after the box's independent review: the run is repeated on commit 1263c35, and the evidence line is described as it is) and 1.0.0 (run before the stage revision of ruling IP-R15); both stay in git history.
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.3.0, 2026-12-01. It replaces 1.2.0, 1.1.0 and 1.0.0, all in git history. 1.3.0 follows box 8's third independent review, which removed a saved validator output that a recorded fact names; the release check still passed, because it took every fact of an earlier run as history. The release check now fails on a validator fact that is missing or changed, whatever run recorded it. The runs are repeated on commit c6842ca, and a fourth planted fault is added.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -15,7 +15,7 @@ R3 was withdrawn before it started. The stage revision of IP-R15 rebuilt Lineage
 - to record facts (`--record-facts`);
 - to check those facts where they live: a monorepo path in the monorepo clone; a path recorded with no hash as a recorded deletion; a fact of an earlier run as history, the latest run deciding.
 
-Every run below is of the release check at commit 1263c35, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
+Every run below is of the release check at commit c6842ca, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
 
 ## 1. Run on the tree
 
@@ -54,12 +54,22 @@ RELEASE CHECK: FAIL
 ## 3. Planted fault: a verified evidence file removed (the report of story D2)
 
 ```
-FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Ev_4_Story4_D2: spec not found at /tmp/r2ws/05-lineage/box4_1_D2_verification_v1_0_0.md; UNVERIF. Ev_4_Story4_D2_Verification: spec not found at /tmp/r2ws/05-lineage/box
+FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Ev_4_Story4_D2_Verification: spec not found at /tmp/r2ws/05-lineage/box4_1_D2_verification_v1_0_0.md; UNVERIF. Ev_4_Story4_D2: spec not found at /tmp/r2ws/05-lineage/box
 FAIL the manifest matches -- unlisted [], mismatched ['05-lineage/box4_1_D2_verification_v1_0_0.md']
 RELEASE CHECK: FAIL
 ```
 
-In both cases the manifest line fails as well, because the copy's files changed after the manifest was written. The line that names the fault is the one the criterion asks for.
+## 3a. Planted fault: a saved validator output that recorded facts name, removed
+
+`05-lineage/release_facts/validate_20261201T081855Z.txt` (named by the facts of the first validate run) was moved out of the copy. Output, failing lines only:
+
+```
+FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Run4_validate_20261201T081855Z_e30: artifact not found at /tmp/r2ws/05-lineage/release_facts/validate_20261201T08185; UNVERIF. Run4_validate_20261201T081855Z_e35: artifa
+FAIL the manifest matches -- unlisted [], mismatched ['05-lineage/release_facts/validate_20261201T081855Z.txt']
+RELEASE CHECK: FAIL
+```
+
+In every case the manifest line fails as well, because the copy's files changed after the manifest was written. The line that names the fault is the one the criterion asks for.
 
 ## 4. A limit found
 
