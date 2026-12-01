@@ -10,7 +10,7 @@ IPage, Lineage 4, box 2, verification task of the story "The release gate runs, 
 
 In addition, the stored query of the objective X_Rules, run by the framework's measurement runner, reads 0 on the release that carries the story, and this report records the checks.
 
-All runs are at commit aa8c31b, each on a fresh clone with the release tags copied in, `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The framework is the vendored copy, 5.5.42.
+Sections 2 and 3 run at commit aa8c31b; sections 1 and 3a run at commit a1da2ba, after the repair of the review's defect D1. Each run is on a fresh clone with the release tags copied in, `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The framework is the vendored copy, 5.5.42.
 
 ## 1. The release check on the tree
 
@@ -19,7 +19,7 @@ PASS Lineage02 holds clean under the current shapes
 PASS Lineage03 holds clean under the current shapes
 PASS Lineage04 holds clean under the current shapes
 PASS the framework's release item check passes from IPage-v1.19.5 -- VERDICT     : PASS -- real item movement found in this span
-PASS the release item check refuses the planted span of story D10 -- VERDICT     : FAIL -- governed files changed, no item moved, no unplanned-work declared
+PASS the release item check refuses the planted span of story D10 as a bare declaration -- VERDICT     : FAIL -- unplanned work must cite the Owner ruling or urgent interruption that authorises it; a bare declaration is development outside the backlog
 RELEASE CHECK: PASS
 ```
 
@@ -46,7 +46,16 @@ FAIL the framework's release item check passes from IPage-v1.19.7 -- VERDICT    
 RELEASE CHECK: FAIL
 ```
 
-The planted span of section 1, built in a scratch repository at every run, is the same kind of fault. Its refusal is printed on every release (section 1).
+The planted span of section 1, built in a scratch repository at every run, is the same kind of fault, and it gets the same refusal (section 1).
+
+## 3a. Planted fault: the scratch span without VERSION.txt (the review's defect D1)
+
+Before the repair, the scratch span had no VERSION.txt. The release item check then never read its changelog and refused it only for a missing declaration. The step accepted any refusal, so it would still have passed if the rule against a bare "None" stopped working. The step now requires the refusal of a bare declaration. In a copy at a1da2ba with the line that writes VERSION.txt removed:
+
+```
+FAIL the release item check refuses the planted span of story D10 as a bare declaration -- VERDICT     : FAIL -- governed files changed, no item moved, no unplanned-work declared
+RELEASE CHECK: FAIL
+```
 
 ## 4. The objective's reading
 
