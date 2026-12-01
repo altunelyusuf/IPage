@@ -1,7 +1,7 @@
-Brief for the second independent review of box 2 of Lineage 4 (IPage's Governance lineage)
+Brief for the third independent review of box 2 of Lineage 4 (IPage's Governance lineage)
 
-You review work you did not do. You were not part of building it, and you are not the first reviewer. Write your findings in one file:
-  /home/claude/ipage/05-lineage/box4_2_review_v1_1_0.md
+You review work you did not do. You were not part of building it, and you are neither of the first two reviewers. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_2_review_v1_2_0.md
 Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push, checkout, revert, stash, tag). Scratch work goes under /tmp only.
 
 WHERE THINGS ARE
@@ -10,10 +10,10 @@ WHERE THINGS ARE
 - The box's work: `git log --stat 2d3726d..HEAD`. During the box, Lineage 4 was also restarted from its Mission stage under ruling IP-R16 (commits 6983ec4 to 3767841); that restart is the recorded route the D7 criterion allows.
 - Artifacts: 05-lineage/box4_2_D7_analysis_v1_0_0.md, box4_2_D7_design_v1_0_0.md, box4_2_D7_verification_v1_0_0.md, box4_2_D10_analysis_v1_0_0.md, box4_2_D10_design_v1_0_0.md, box4_2_D10_verification_v1_0_0.md (changed in place after the first review; they are unreleased); the release check 03-tooling/release_check_v1_5_0.py (steps 8 and 9 and its top description); the probe 05-lineage/probes/probe_D7_v1_0_0.ttl with probe_D7_witness_v1_0_0.json.
 
-- The first review, verdict NOT CLOSEABLE with defects D1, D2 and D3 and observations O1 to O6, is in git: `git show a1da2ba:05-lineage/box4_2_review_v1_0_0.md`. The repairs are in `git diff 1e5adc3..HEAD`.
+- The first review (defects D1 to D3, all found repaired by the second) is in git: `git show a1da2ba:05-lineage/box4_2_review_v1_0_0.md`. The second review, verdict NOT CLOSEABLE with defects N1 and N2 and observations O1 to O6: `git show 6a74583:05-lineage/box4_2_review_v1_1_0.md`. The repairs of N1 and N2 are in `git diff ef437ee..HEAD`.
 
 WHAT TO JUDGE
-0. Whether each of D1, D2 and D3 is repaired, with evidence. For D1, plant the fault back in a copy and see the step fail.
+0. Whether N1 and N2 are repaired, with evidence. For N2, plant a release that changes only a governed path of the handover inbox and see the release check fail.
 1. Run the release check yourself on a clean clone of HEAD under /tmp, with the tags copied in: `ONTOLOGIES_ROOT=/home/claude/ontologies python3 03-tooling/release_check_v1_5_0.py --write-manifest`. Report every FAIL line, or that there is none.
 2. Plant your own faults in copies (not the ones the reports used, where you can) and see the release check fail: at least one for the order (a live lineage or the probe) and one for the release item check (a release span with a governed change, no item moved and an unplanned-work line of "None"). Say what you planted and what failed.
 3. Read every sentence of the six artifacts and of the release check's description for steps 8 and 9 against the code, the register and git as they stand. List each claim that is false today. A false claim about the present, or an undated one, is a defect; a dated account of a past state that says so is not.

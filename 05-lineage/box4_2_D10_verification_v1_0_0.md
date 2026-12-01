@@ -10,7 +10,7 @@ IPage, Lineage 4, box 2, verification task of the story "The release gate runs, 
 
 In addition, the stored query of the objective X_Rules, run by the framework's measurement runner, reads 0 on the release that carries the story, and this report records the checks.
 
-Sections 2 and 3 run at commit aa8c31b; sections 1 and 3a run at commit a1da2ba, after the repair of the review's defect D1. Each run is on a fresh clone with the release tags copied in, `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The framework is the vendored copy, 5.5.42.
+Sections 2 and 3 run at commit aa8c31b; section 3a at commit a1da2ba, after the repair of the first review's defect D1; sections 1 and 3b at commit 6a74583, after the repair of the second review's defect N2. Each run is on a fresh clone with the release tags copied in, `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The framework is the vendored copy, 5.5.42.
 
 ## 1. The release check on the tree
 
@@ -54,6 +54,15 @@ Before the repair, the scratch span had no VERSION.txt. The release item check t
 
 ```
 FAIL the release item check refuses the planted span of story D10 as a bare declaration -- VERDICT     : FAIL -- governed files changed, no item moved, no unplanned-work declared
+RELEASE CHECK: FAIL
+```
+
+## 3b. Planted fault: a release that changes only the handover inbox (the second review's defect N2)
+
+The release item check counted only IPage's work folders, so a release that changed only the handover inbox, which Lineage 4 governs, passed with no item moved. The step now adds the top folder of every path a live lineage governs by its own record. In a copy at 6a74583, the commit was tagged IPage-v1.19.7, and a commit was added that changes only the inbox's log, sets VERSION.txt to 9.9.9 and adds a changelog whose unplanned-work line is "None.":
+
+```
+FAIL the framework's release item check passes from IPage-v1.19.7 -- VERDICT     : FAIL -- unplanned work must cite the Owner ruling or urgent interruption that authorises it; a bare declaration is development outside the backlog
 RELEASE CHECK: FAIL
 ```
 
