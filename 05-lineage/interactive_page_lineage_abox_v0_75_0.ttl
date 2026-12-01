@@ -5743,3 +5743,8 @@ pcl:AC4_R3 backlog:measuredWithTool pcl:Tool_BRSF_PipelineVerify ;
 pcl:Appr_Lineage04_Lineage_4 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
     backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T07:07:46Z"^^xsd:dateTime .
 pcl:Del4_R1 prov:wasDerivedFrom pcl:SC_1 .
+
+# ---- 2026-12-01: the three repairs are typed as stories too, the framework's own convention for a defect worked in a box (e.g. its ST_IK_CloseByRegister, a backlog:Story and a backlog:Defect), so its box tool can open them ----
+pcl:Defect4_R1 a backlog:Story .
+pcl:Defect4_R2 a backlog:Story .
+pcl:Defect4_R3 a backlog:Story .
