@@ -4943,3 +4943,16 @@ pcl:T_4_Story4_D5_Verification backlog:integrityLevel 2 .
 pcl:T_4_Story4_D5_Validation backlog:integrityLevel 2 .
 pcl:Appr_It4_1_Sprint_1 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step open: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "b538c1b8c5b083e8e393cb45aebc721a0fa06780ea2d2a14c4dbdfe50f93d936" ; backlog:approvedAt "2026-12-01T05:51:56Z"^^xsd:dateTime .
+
+# ---- 2026-12-01, box 1: the work two incoming hand-overs ask for, recorded as coverage gaps (stories D3 and D4) ----
+pcl:Gap_PageOntology_ProfilePageFormat a backlog:BlueprintGap ;
+    rdfs:label "No coverage: a page format named by a profile, and an executed example as page content"@en ;
+    backlog:gapForEntity pcl:DomainEntity_PageOntology ;
+    backlog:gapForStage backlog:Stage_ActiveUse ;
+    backlog:hasGapReason "Asked by the hand-over HANDOVER_to_IPage_programming-subject-default-page-format_v1_0_0.md (rdodi-ecosystem session, 2026-11-06; sha256 8def225b15f6e5ee557d2942a78af2767690598cd8e780476ba1b8f8a96de12d): decide whether a programming research-and-documentation page format belongs in IPage, as a second named format or a profile-named variant of the default, and whether an executed example is a kind of page content the page ontology models. Product work, excluded from Lineage 4; no live lineage covers it; it goes to the Delivery lineage on profiles and page formats (analysis of story D3 in box 1)."^^xsd:string .
+
+pcl:Gap_PageOntology_PageVersion a backlog:BlueprintGap ;
+    rdfs:label "No coverage: a page's own version and the inputs it was built from"@en ;
+    backlog:gapForEntity pcl:DomainEntity_PageOntology ;
+    backlog:gapForStage backlog:Stage_ActiveUse ;
+    backlog:hasGapReason "Asked by the hand-over HANDOVER_course-management-session_to_IPage_page-version-follows-the-page-not-the-template_v1_0_0.md (course-management session, 2026-11-08; sha256 96d71740815cd1104c0b93dc9d0a694e549369485df9f9e56f444de1ef0d8f17): a page carries its own version, sized by the change to that page, and records the template, data and builder versions it was built from as inputs; IPage decides which of the template's numbers stay the template's version. Product work, excluded from Lineage 4; no live lineage covers it; it goes to the Delivery lineage that models page records and their versions (analysis of story D4 in box 1)."^^xsd:string .
