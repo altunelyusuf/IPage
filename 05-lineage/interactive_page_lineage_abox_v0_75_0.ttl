@@ -5568,7 +5568,7 @@ pcl:Defect4_R3 a backlog:Story , backlog:Defect ;
     backlog:hasIdentifier "IPG4-F-R3"^^xsd:string ;
     backlog:hasTitle "Lineage 4's sealed Scope, Goal, Objective and Backlog stages reproduce under the framework's verifier"@en ;
     backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:Cancelled ;
     backlog:hasEffort 1.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.5 ;
     backlog:hasPriorityScore pcl:Score4_R3 ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
@@ -5616,7 +5616,7 @@ pcl:Prop4_BRSF_DomainEntity a backlog:EnhancementProposal ;
     backlog:hasRequestedChange "Let an accepted scope change of the same lineage that names a DomainEntity or a Blueprint with introducesElement leave it out of the digest of every stage that holds it, as G208 does for a goal, an objective and a scope deliverable; with the cases C1 (named by an accepted change, the digests reproduce), C2 (not named, or named by a change of another lineage or not accepted, they fail) and C3 (a probe holding both, failing under a planted fault)."^^xsd:string ;
     backlog:submittedTo "Ontologies repository, backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_accepted-change-cannot-introduce-a-domain-entity_v1_0_0.md, commit c44c0a2b"^^xsd:string ;
     backlog:proposalRaisedAt "2026-12-01T07:02:49+00:00"^^xsd:dateTime ;
-    backlog:hasProposalStatus backlog:Prop_Submitted .
+    backlog:hasProposalStatus backlog:Prop_Withdrawn .
 
 pcl:ExtDep4_BRSF_BoxTool a backlog:ExternalDependency ;
     rdfs:label "The framework's box tool: how the close judges when a governed file changed"@en ;
@@ -6009,7 +6009,7 @@ pcl:Prop4_BRSF_QueryReplace a backlog:EnhancementProposal ;
     backlog:hasRequestedChange "A way to give a released objective a new measurement query by appending, decided by an accepted change, so the runner reads the new query and the old one stays in the record; C1 the runner runs the replacement and the close finds no published statement gone, C2 a replacement named by no accepted change is not used, C3 a probe holding both."^^xsd:string ;
     backlog:submittedTo "Ontologies repository, backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_a-released-objective-cannot-take-a-new-measurement-query_v1_0_0.md, commit 4be4a43a"^^xsd:string ;
     backlog:proposalRaisedAt "2026-12-01T07:32:59+00:00"^^xsd:dateTime ;
-    backlog:hasProposalStatus backlog:Prop_Submitted ;
+    backlog:hasProposalStatus backlog:Prop_Withdrawn ;
     rdfs:comment "Raised for the impediment Imp_4_3, which blocks R1's build."^^xsd:string .
 pcl:Ckp_4_8_1 a backlog:DailyCheckpoint ; rdfs:comment "Defect4_R1: Analysis begun: the 28 stored queries read; the build is found blocked by a rule, since a released objective has no way to take a new query; the obstacle is raised and the route is asked of the framework"@en ; backlog:hasWorkKind backlog:WorkKind_Monitoring ; backlog:checkpointOfBox pcl:It4_8 ; backlog:checkpointAt "2026-12-01T07:33:30Z"^^xsd:dateTime ;
     backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
@@ -6047,3 +6047,16 @@ pcl:Out4_Scope3 backlog:outputRetracted true .
 pcl:Out4_Goal2 backlog:outputRetracted true .
 pcl:Out4_Objective backlog:outputRetracted true .
 pcl:Out4_Backlog backlog:outputRetracted true .
+
+pcl:Prop4_BRSF_DomainEntity rdfs:comment "Withdrawn by IPage on 2026-12-01 before the framework answered (Ontologies commit d604f795): the repair is made inside Lineage 4 by the stage revision of ruling IP-R15. The status is a lifecycle state, moved from Submitted to Withdrawn; the proposal itself stays in the record."^^xsd:string .
+pcl:Prop4_BRSF_QueryReplace rdfs:comment "Withdrawn by IPage on 2026-12-01 before the framework answered (Ontologies commit d604f795): the repair is made inside Lineage 4 by the stage revision of ruling IP-R15. The status is a lifecycle state, moved from Submitted to Withdrawn; the proposal itself stays in the record."^^xsd:string .
+
+pcl:Defect4_R3 backlog:hasRationale "Withdrawn on 2026-12-01 under ruling IP-R15, before it started: its repair, the late domain entity entering Lineage 4's Scope stage, is made by the fourth stage revision, which rebuilds the stage with it; the framework change it waited on is no longer asked, the proposal being withdrawn."^^xsd:string .
+pcl:Ev8_Defect4_R3_Withdraw a backlog:TransitionEvent ;
+    backlog:transitionedAt "2026-12-01T08:14:30+00:00"^^xsd:dateTime ;
+    backlog:transitionedBy backlog:Builder ;
+    backlog:transitionedByExecutor pcl:Run_4_8_Builder ;
+    backlog:transitionedItem pcl:Defect4_R3 ;
+    backlog:viaTransition backlog:T_WithdrawProposed .
+pcl:Appr_Defect4_R3_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Defect4_R3 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "backlog_step_check keep: the focused check of what differs from the last commit" ; backlog:coversContentDigest "1474edf7dac8012685d60d2e84006aed764b708e5deb167568c4343b6b357ef8" ; backlog:approvedAt "2026-12-01T08:15:11Z"^^xsd:dateTime .
