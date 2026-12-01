@@ -9627,3 +9627,6 @@ pcl:Ruling_IP17 a backlog:GovernanceRuling ;
     backlog:hasRulingIdentifier "IP-R17"^^xsd:string ;
     backlog:hasRulingStatement "IPage takes up the framework's release 5.5.49, which repairs the rule that refused the close of box 2, and continues under it. For a failure, the session first applies the ways the framework already gives for it (the impediment's listed ways, change requests, revisions, withdrawals and restarts in the running lineage) and asks the framework only when none of them applies."^^xsd:string ;
     backlog:rulingSource "Owner, 2026-12-02, 01:53 Istanbul: 'Check the BRSF fixes. I suggest you the adapt the armored remedies for the lineage rather than asking BRSF for every failure.'"^^xsd:string .
+
+# Impediment resolved 2026-12-01T22:56:38Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_5> <http://example.org/backlog#resolvedAt> "2026-12-01T22:56:38Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; <http://example.org/backlog#clearedBy> <http://example.org/backlog#Mth_ChangeThroughManagement> .
