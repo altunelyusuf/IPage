@@ -4994,3 +4994,11 @@ pcl:Ruling_IP12 a backlog:GovernanceRuling ;
 
 # Impediment resolved 2026-12-01T06:17:53Z
 <http://example.org/rdodi/page-conditions-lineage#Imp_4_1> <http://example.org/backlog#resolvedAt> "2026-12-01T06:17:53Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; <http://example.org/backlog#clearedBy> <http://example.org/backlog#Mth_AskOwnerOneQuestion> .
+
+# ---- 2026-12-01: ruling IP-R13 (finish the sprint first; it replaces the order of IP-R12) ----
+pcl:Ruling_IP13 a backlog:GovernanceRuling ;
+    rdfs:label "Finish the sprint first; what does not fit or is incomplete is recorded, processed in review and retrospective, and replanned in the next sprints"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R13"^^xsd:string ;
+    backlog:hasRulingStatement "Box 1 is finished and closed now. Work that does not fit the sprint or is incomplete, including replacing the seven objectives' stored queries with SPARQL, is recorded at the close, processed in the box's review and retrospective, and replanned into the next sprints where necessary. This replaces the order set by IP-R12 (fix the measurement before the close)."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-01, 09:22 Istanbul: 'No, finish the sprint first, if not fitting or incomplete sprint tasks should be recorded, processed in review and retrospective, if necessary replanned in the next sprints.'"^^xsd:string .
