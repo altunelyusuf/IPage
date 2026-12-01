@@ -22,4 +22,4 @@ VERDICT     : PASS — every live lineage's chain is witnessed in order, or its 
 
 The PLANNED_LATE lines it also prints (a story first seen before its planning event) are notes. They describe stories that were groomed before they were planned, which is the order the practice guide asks for, and they do not change the verdict.
 
-**What the gate still lacks.** Nothing in IPage's release check ran this check, so a later fault in the order would pass a release. Nor did any test show that the check refuses a lineage out of order. The design answers both.
+**What the gate lacked before this box.** Release check 1.4.0, released in 1.19.6, did not run this check, so a later fault in the order would have passed a release, and no test showed that the check refuses a lineage out of order. The design answers both; step 8 of release check 1.5.0 carries it (commit 42bce0e).

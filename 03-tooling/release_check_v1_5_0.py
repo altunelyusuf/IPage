@@ -20,6 +20,8 @@ Checks, in order:
      tag that is an ancestor of HEAD and not the version being released) to HEAD, and refuses a planted span built in a scratch
      repository at each run: a governed file changed, no item moved, VERSION.txt naming the planted version, and its changelog whose
      unplanned-work line is "None"; the step passes only on the check's refusal of a bare declaration (framework rule G194).
+     The governed folders are IPage's work folders and the top folder of every path a live lineage governs by its own record
+     (backlog:governsWorkPath), so the handover inbox Lineage 4 governs is counted.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -289,7 +291,17 @@ def main(write):
         ver = open(os.path.join(ROOT, "VERSION.txt")).read().strip()
         tags = subprocess.run(["git", "-C", ROOT, "tag", "--merged", "HEAD", "--list", "IPage-v*"], capture_output=True, text=True).stdout.split()
         tags = sorted([t for t in tags if t != "IPage-v" + ver and re.match(r"IPage-v\d+\.\d+\.\d+$", t)], key=lambda t: [int(x) for x in t[7:].split(".")])
-        args = ["--register", "05-lineage/interactive_page_lineage_abox_v*.ttl", "--governed", "01-ontologies,02-shacl-safeguards,03-tooling,05-lineage,06-page-measure,08-default-format", "--changelog", "04-documentation/CHANGELOG_v*.md"]
+        gov = ["01-ontologies", "02-shacl-safeguards", "03-tooling", "05-lineage", "06-page-measure", "08-default-format"]
+        # the folders the live lineages govern by their own record (backlog:governsWorkPath) join the list (box 2 second review, N2)
+        import rdflib
+        _g = rdflib.Graph(); _g.parse(reg, format="turtle")
+        for (_p,) in _g.query("""PREFIX backlog: <http://example.org/backlog#>
+            SELECT ?p WHERE { ?l a backlog:Lineage ; backlog:governsWorkPath ?p .
+              FILTER NOT EXISTS { ?l backlog:hasLineageStatus ?st . FILTER (?st IN (backlog:LS_Archived, backlog:LS_Closed)) } }"""):
+            top = str(_p).split("/")[0]
+            if top and "*" not in top and top not in gov:
+                gov.append(top)
+        args = ["--register", "05-lineage/interactive_page_lineage_abox_v*.ttl", "--governed", ",".join(gov), "--changelog", "04-documentation/CHANGELOG_v*.md"]
         if tags:
             r = subprocess.run([sys.executable, ric, ROOT, tags[-1]] + args, capture_output=True, text=True, cwd=ROOT)
             v = [l for l in r.stdout.splitlines() if l.startswith("VERDICT")]

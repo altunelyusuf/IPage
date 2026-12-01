@@ -10,7 +10,7 @@ IPage, Lineage 4, box 2, analysis task of the story "The release gate runs, for 
 - PACKAGE: the repository root.
 - BASELINE_TAG: the previous release. IPage tags each release `IPage-vX.Y.Z` in the session's own clone, and the tags are not pushed. The check therefore takes the newest such tag that is an ancestor of HEAD. It is not the tag of the version being released, because at release time VERSION.txt already names the new version. Without any tag the step fails and says why; it is not skipped.
 - `--register '05-lineage/interactive_page_lineage_abox_v*.ttl'`, and `--changelog '04-documentation/CHANGELOG_v*.md'`.
-- `--governed 01-ontologies,02-shacl-safeguards,03-tooling,05-lineage,06-page-measure,08-default-format`: every folder whose files a story changes, including the register's own.
+- `--governed`: IPage's work folders (01-ontologies, 02-shacl-safeguards, 03-tooling, 05-lineage, 06-page-measure, 08-default-format), which include the register's own, and the top folder of every path a live lineage governs by its own record. Lineage 4 governs paths in the handover inbox (07-handover-inbox), so that folder is counted too (box 2 second review, N2).
 
 **What the validator part needs.** Step 4 of the release check already validates the whole register and runs `--validate-lineage` for every lineage that has a stage output (Lineage 2 and 3, both archived, and Lineage 4, the only live one). Each lineage fails the step when it does not hold clean. No change is needed for that part of the criterion.
 

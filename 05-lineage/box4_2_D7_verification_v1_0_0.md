@@ -19,7 +19,7 @@ PASS the order check refuses the planted probe of story D7 -- exit 2
 RELEASE CHECK: PASS
 ```
 
-Every other step of the run also printed PASS (19 steps in all). The order check on the register, run directly, names Lineage 4:
+Every other check line of the run also printed PASS (19 check lines in all). The order check on the register, run directly, names Lineage 4:
 
 ```
   Lineage04                ORDERED      outputs=5 items=73 backlog_output=9e40dd9 restart=e25c8cb
