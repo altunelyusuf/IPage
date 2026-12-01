@@ -1,0 +1,11 @@
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Probe of story D9 (IPage, Lineage 4, box 3), version 1.0.0: a box plans an item that belongs to no package targeting that box.
+# The framework's rule RNP_SPRINT_NOPKG (RS_PackagesRequired) must refuse it.
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:adoptsRuleSet backlog:RS_PackagesRequired .
+pr:Del1 a backlog:ScopeDeliverable ; rdfs:label "Probe deliverable" ; backlog:belongsToLineage pr:L5 .
+pr:S1 a backlog:Story ; rdfs:label "Probe story" ; backlog:belongsToLineage pr:L5 ; backlog:satisfiesDeliverable pr:Del1 ; backlog:hasState backlog:InProgress .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress .
+pr:Plan1 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box1 .

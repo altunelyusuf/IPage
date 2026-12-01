@@ -1,0 +1,9 @@
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Probe of story D9 (IPage, Lineage 4, box 3), version 1.0.0: an opened box, not the lineage's first, has no base plan.
+# The framework's rule BP_NOBASEPLAN (RS_PlannedDates) must refuse it.
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:adoptsRuleSet backlog:RS_PlannedDates .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe first box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done .
+pr:Box2 a backlog:Iteration ; rdfs:label "Probe second box, opened with no base plan" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress .

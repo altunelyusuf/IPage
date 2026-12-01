@@ -1,0 +1,10 @@
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Probe of story D9 (IPage, Lineage 4, box 3), version 1.0.0: the forecast behind a checkpoint carries no record that it was discussed.
+# The framework's rule FD_UNDISCUSSED (RS_ForecastDiscussed) must refuse it.
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:adoptsRuleSet backlog:RS_ForecastDiscussed .
+pr:Obj1 a backlog:Objective ; rdfs:label "Probe objective" ; backlog:belongsToLineage pr:L5 ; backlog:hasCheckpoint pr:Cp1 .
+pr:Cp1 a backlog:ObjectiveCheckpoint ; rdfs:label "Probe checkpoint" ; backlog:datePredictedBy pr:F1 .
+pr:F1 a backlog:Forecast ; rdfs:label "Probe forecast, never discussed" ; backlog:forecastMadeAt "2026-12-02T00:00:00Z"^^xsd:dateTime .

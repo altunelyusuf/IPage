@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""release_check_v1_5_0.py - the gate every IPage release passes before it is committed and pushed.
+"""release_check_v1_6_0.py - the gate every IPage release passes before it is committed and pushed.
 
-  python3 03-tooling/release_check_v1_5_0.py                   run every check; exit 0 only if all pass
-  python3 03-tooling/release_check_v1_5_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
+  python3 03-tooling/release_check_v1_6_0.py                   run every check; exit 0 only if all pass
+  python3 03-tooling/release_check_v1_6_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
 
 Checks, in order:
   1. one live version: each file name stem in 01-ontologies, 02-shacl-safeguards, 03-tooling, 05-lineage and 06-page-measure has one version
@@ -22,6 +22,12 @@ Checks, in order:
      unplanned-work line is "None"; the step passes only on the check's refusal of a bare declaration (framework rule G194).
      The governed folders are IPage's work folders and the top folder of every path a live lineage governs by its own record
      (backlog:governsWorkPath), so the handover inbox Lineage 4 governs is counted.
+ 10. (1.6.0, stories D8 and D9) the register holds under IPage's own shapes (the queue-order rule IPQ_ORDER reads it), and five planted
+     probes in 05-lineage/probes are refused, each by the rule named for it and in that rule's own words: probe_D8_order (a later Delivery
+     lineage of a governed queue runs while an earlier one waits; IPage's IPQ_ORDER), probe_D8_two (two Delivery lineages run at once with
+     nothing connecting them; the framework's RS_ConcurrentLineages), probe_D9_packages (a box plans an item no package targeting it
+     delivers; RNP_SPRINT_NOPKG), probe_D9_forecast (a forecast with no record of its discussion; FD_UNDISCUSSED), probe_D9_baseplan (an
+     opened box, not the lineage's first, with no base plan; BP_NOBASEPLAN). A missing probe fails the step.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -41,6 +47,8 @@ the old version leaves the tree, git keeps it) counts as replaced, not as missin
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
+v1.6.0 (2026-12-02, Lineage 4 box 3, stories D8 and D9): check 10. The framework already refuses two unconnected active lineages and the
+three planning faults; IPage adds only the queue order, as a rule in its own shapes (1.4.0), and every rule is proven by its probe.
 v1.5.0 (2026-12-01, Lineage 4 box 2, stories D7 and D10): checks 8 and 9, the framework's order check and release item check, each with its
 planted fault run at every release; and the evidence of a replaced versioned file, marked (1.5.0) in the 1.4.0 paragraph.
 --record-facts (1.4.0, box 8, defect R1): before the checks, the facts four objectives of Lineage 4 count are appended to the register as
@@ -324,6 +332,33 @@ def main(write):
         v = [l for l in r.stdout.splitlines() if l.startswith("VERDICT")]
         check("the release item check refuses the planted span of story D10 as a bare declaration", bool(v) and "PASS" not in v[-1] and "bare declaration" in v[-1], v[-1][:160] if v else "no verdict: " + r.stderr.strip()[-160:])
         shutil.rmtree(tmp, ignore_errors=True)
+    # 10 (1.6.0, stories D8 and D9): the queue and planning rules, each refusing its planted probe in its own words
+    import pyshacl, rdflib
+    ish = newest("02-shacl-safeguards/interactive_page_ontology_shacl_v*.ttl")
+    def ipage_shapes(path):
+        dg = rdflib.Graph(); dg.parse(path, format="turtle")
+        sg = rdflib.Graph(); sg.parse(ish, format="turtle")
+        ok, _, text = pyshacl.validate(dg, shacl_graph=sg, advanced=True)
+        return ok, text
+    ok, text = ipage_shapes(reg)
+    check("the register holds under IPage's own shapes (queue order)", ok, "" if ok else text.strip()[-200:])
+    def probe(name):
+        ps = sorted(glob.glob(os.path.join(ROOT, "05-lineage", "probes", "probe_%s_v*.ttl" % name)), key=vk)
+        return ps[-1] if ps else None
+    p = probe("D8_order")
+    if p is None: check("IPage's rule IPQ_ORDER refuses the planted probe D8_order", False, "probe missing")
+    else:
+        ok, text = ipage_shapes(p)
+        check("IPage's rule IPQ_ORDER refuses the planted probe D8_order", (not ok) and "IPQ_ORDER:" in text)
+    v = sorted(glob.glob(os.path.join(fw, "03-tooling", "backlog_validate_v*.py")), key=vk)[-1]
+    for name, words, rule in (("D8_two", "L1: this lineage and another are both active", "the framework's rule on concurrent lineages"),
+                              ("D9_packages", "RNP_SPRINT_NOPKG:", "the framework's rule RNP_SPRINT_NOPKG"),
+                              ("D9_forecast", "FD_UNDISCUSSED:", "the framework's rule FD_UNDISCUSSED"),
+                              ("D9_baseplan", "BP_NOBASEPLAN:", "the framework's rule BP_NOBASEPLAN")):
+        p = probe(name)
+        if p is None: check("%s refuses the planted probe %s" % (rule, name), False, "probe missing"); continue
+        r = subprocess.run([sys.executable, v, p], capture_output=True, text=True)
+        check("%s refuses the planted probe %s" % (rule, name), r.returncode != 0 and words in r.stdout)
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 

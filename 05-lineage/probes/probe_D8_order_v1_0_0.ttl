@@ -1,0 +1,11 @@
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Probe of story D8 (IPage, Lineage 4, box 3), version 1.0.0: the queue order is broken.
+# A governance lineage governs two Delivery lineages; the later one (ordinal 6) is in progress while the earlier one (ordinal 5) still waits at Opened.
+# IPage's rule IPQ_ORDER must refuse it.
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ;
+    backlog:governsLineage pr:L5 , pr:L6 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage, first in the queue" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_Opened .
+pr:L6 a backlog:Lineage ; rdfs:label "Probe Delivery lineage, second in the queue" ; backlog:lineageOrdinal 6 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
