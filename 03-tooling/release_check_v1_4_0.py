@@ -191,9 +191,10 @@ def main(write):
             return {l.split()[1]: l for l in r.stdout.splitlines() if l.startswith(("VERIFIED", "UNVERIF"))}
         # A fact the release check recorded (prov:wasGeneratedBy a ControlRun) is checked where it lives: a monorepo path in the monorepo
         # clone; a changed path carries no hash, so one the bridge cannot find is a path absent now (deleted when or after it was recorded), a fact
-        # of a change and not a file to find; the line prints them as recorded deletions. A fact of an earlier run is history: the latest decides.
+        # of a change and not a file to find; the line prints them as recorded deletions. A changed path of an earlier run is history: the latest
+        # run decides. A validator fact keeps its saved output, which is never changed: missing or changed, it fails, whatever run recorded it.
         PV, Bv = "http://www.w3.org/ns/prov#", "http://example.org/backlog#"
-        fact, latest = {}, {}
+        fact, latest, fact_act = {}, {}, {}
         for run in _g.subjects(_r.RDF.type, _r.URIRef(Bv + "ControlRun")):
             act = str(_g.value(run, _r.URIRef(Bv + "runOfActivity")) or ""); t = str(_g.value(run, _r.URIRef(Bv + "ranAt")) or "")
             if act not in latest or t > latest[act][0]: latest[act] = (t, run)
@@ -201,6 +202,7 @@ def main(write):
             act = str(_g.value(run, _r.URIRef(Bv + "runOfActivity")) or "")
             fact[str(e).split("#")[-1]] = ("outside" if act.endswith("_Outside") else "other", _g.value(e, _r.URIRef(Bv + "hasArtifactSHA256")) is not None,
                                            latest.get(act, (None, None))[1] == run)
+            fact_act[str(e).split("#")[-1]] = "changes" if act.endswith("_Changes") else ("validate" if act.endswith("_Validate") else "outside")
         rows = bridge(ROOT); mono = _mono()
         mrows = bridge(mono) if mono and any(v[0] == "outside" for v in fact.values()) else {}
         bad, reports, deletions, verified, history = [], 0, 0, 0, 0
@@ -211,7 +213,7 @@ def main(write):
             if l.startswith("VERIFIED"): verified += 1
             elif "no --test-command given" in l: reports += 1
             elif kind is not None and not hashed and "not found" in l: deletions += 1
-            elif kind is not None and not current: history += 1   # a fact of an earlier run: what it recorded has moved on since; the latest run decides
+            elif fact_act.get(name) in ("changes", "outside") and not current: history += 1   # a changed path of an earlier run: what it named has moved on; the latest run decides
             else: bad.append(l)
         check("every recorded verification is checked by the framework's evidence bridge", bool(rows) and not bad,
               "; ".join(" ".join(l.split()[:2]) + ": " + l.split(None, 2)[-1][:80] for l in bad[:3]) if bad else
