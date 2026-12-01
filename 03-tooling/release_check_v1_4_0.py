@@ -35,7 +35,8 @@ backlog:ArtifactEvidence per fact (path, SHA-256 where the file exists) generate
 it serves (dcterms:subject). This script only lists facts; the objectives' stored SPARQL queries count them, and the framework's runner reads them.
   validate (Conf): one evidence per violation of the framework's validator on the register and per live lineage not holding clean, each pointing at
   the saved output in 05-lineage/release_facts/; changes (Contained, Product): one evidence per path changed since Lineage 4 opened (dcb3e70);
-  outside (Outside): one evidence per Ontologies monorepo path changed since 2026-11-08T13:05Z by a commit whose message names IPage.
+  outside (Outside): one evidence per Ontologies monorepo path changed since 2026-11-08T13:05Z by a commit IPage's session authored (its subject
+  opens as IPage's hand-over, reply or withdrawal commits do), the commit kept on the fact.
 """
 import os, re, sys, glob, hashlib, subprocess
 
@@ -106,8 +107,15 @@ def record_facts():
     facts["changes"] = ([(p, None) for p in paths], "%d path(s) changed since Lineage 4 opened (%s)" % (len(paths), OPEN_BASE))
     mono = _mono()
     if mono:
-        o = subprocess.run(["git", "-C", mono, "log", "--since=" + OPEN_AT, "--grep=IPage", "--name-only", "--format="], capture_output=True, text=True).stdout.split()
-        mp = sorted(set(o)); facts["outside"] = ([("monorepo:" + p, None) for p in mp], "%d monorepo path(s) changed by commits naming IPage since %s" % (len(mp), OPEN_AT))
+        # an IPage commit is one IPage's session authored: its subject opens as IPage's own hand-over and reply commits do; a commit of
+        # another session that only names IPage (a disposition, an answer, a log row) is not one. The subject is kept on each fact.
+        log = subprocess.run(["git", "-C", mono, "log", "--since=" + OPEN_AT, "--format=@@%h %s", "--name-only"], capture_output=True, text=True).stdout
+        own = re.compile(r"^(IPage handover|Handovers? from IPage|Reply from IPage|Withdraw .*IPage handover)")
+        mp = {}; cur = None
+        for ln in log.splitlines():
+            if ln.startswith("@@"): cur = ln[2:] if own.match(ln[2:].split(" ", 1)[1] if " " in ln[2:] else "") else None
+            elif ln.strip() and cur: mp.setdefault(ln.strip(), cur)
+        facts["outside"] = ([("monorepo:" + p, "changed by " + c) for p, c in sorted(mp.items())], "%d monorepo path(s) changed by IPage's own commits since %s" % (len(mp), OPEN_AT))
     else:
         print("no Ontologies monorepo clone (set ONTOLOGIES_ROOT): the outside facts are not recorded"); 
     t = ["", "# ---- facts recorded by release_check --record-facts at %s ----" % now.isoformat().replace("+00:00", "Z")]
