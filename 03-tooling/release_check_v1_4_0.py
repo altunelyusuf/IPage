@@ -9,13 +9,13 @@ Checks, in order:
      (a changed file gets a new versioned name and the old one leaves; OE BP-D7);
   2. the ontology conforms to its shapes (pyshacl, T-Box as the ontology graph);
   3. the measurement scripts pass their self-tests (05-lineage and 06-page-measure alike);
-  4. Lineage 3's register conforms to the backlog framework's shapes, and the lineage holds clean under them;
+  4. the register conforms to the backlog framework's shapes, and every lineage of it with a stage output holds clean under them;
   5. every recorded verification in the register is checked by the framework's evidence bridge, and every closed stage still holds what it
      closed on: live lineages by the framework's pipeline verifier, archived lineages by its archived digest check and IPage's ratchet baseline;
   6. VERSION.txt names a version that has its changelog;
   7. MANIFEST_SHA256.txt lists every tracked file with its SHA-256, and every hash matches.
-The backlog framework is read from BRSF_ROOT or a sibling clone (backlog-roadmap-framework, or ontologies/backlog-roadmap-framework);
-the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
+The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
+1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
 digests) read the live register together with the newest archive file, because what they check moved there (lineage discipline step 6:
 checks of live records must read the archive too). The register as a whole is still validated alone.
@@ -178,7 +178,7 @@ def main(write):
     import rdflib as _r
     _g = _r.Graph(); _g.parse(lreg, format="turtle"); _B = "http://example.org/backlog#"
     lineages = sorted({str(_g.value(o, _r.URIRef(_B + "belongsToLineage"))).split("#")[-1] for o in _g.subjects(_r.RDF.type, _r.URIRef(_B + "StageOutput")) if _g.value(o, _r.URIRef(_B + "belongsToLineage")) is not None})
-    if not fw: check("the register conforms (backlog framework found)", False, "no backlog-roadmap-framework clone; set BRSF_ROOT")
+    if not fw: check("the register conforms (backlog framework found)", False, "no vendored framework and no BRSF_ROOT")
     else:
         v = sorted(glob.glob(os.path.join(fw, "03-tooling", "backlog_validate_v*.py")), key=vk)[-1]
         o = subprocess.run([sys.executable, v, reg], capture_output=True, text=True).stdout
@@ -215,8 +215,8 @@ def main(write):
                 l = mrows.get(name, l)
             if l.startswith("VERIFIED"): verified += 1
             elif "no --test-command given" in l: reports += 1
-            elif kind is not None and not hashed and "not found" in l: deletions += 1
             elif fact_act.get(name) in ("changes", "outside") and not current: history += 1   # a changed path of an earlier run: what it named has moved on; the latest run decides
+            elif kind is not None and not hashed and "not found" in l: deletions += 1   # a changed path of the latest run, absent now
             else: bad.append(l)
         check("every recorded verification is checked by the framework's evidence bridge", bool(rows) and not bad,
               "; ".join(" ".join(l.split()[:2]) + ": " + l.split(None, 2)[-1][:80] for l in bad[:3]) if bad else
