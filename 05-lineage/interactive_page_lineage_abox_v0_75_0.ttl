@@ -6785,3 +6785,46 @@ pcl:Out4_Objective2 a backlog:StageOutput ;
     backlog:hasRationale "Objective stage of Lineage 4 rebuilt by the fourth stage revision (ruling IP-R15): 28 objectives with the goals, metrics, targets and directions of the 28 they replace, each measured by a stored SPARQL query run by the framework's measurement runner; the 28 measured by IPage's own script are withdrawn and stay in the record. The digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
     backlog:hasStateDigest "25fefa94715be71a6cd8ceca6caa784a9a53775c1d63be921a4e580d06fb2a94"^^xsd:string ;
     backlog:outputOfStage backlog:Stage_Objective .
+
+# ---- fourth revision, Backlog stage (IP-R15): the work items of Lineage 4 re-enter by admission of the rebuilt Backlog output ----
+pcl:Defect4_R1 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Defect4_R2 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Defect4_R3 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_Execution backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_Handovers backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_Lifecycle backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_Roadmap backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Artifacts backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Deployment backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Enforcement backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Monitoring backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Order backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Phases backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Epic4_X_Planning backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D1 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D10 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D11 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D12 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D13 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D14 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D15 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D16 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D17 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D18 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D19 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D2 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D3 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D4 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D5 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D6 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D7 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D8 backlog:admittedByOutput pcl:Out4_Backlog2 .
+pcl:Story4_D9 backlog:admittedByOutput pcl:Out4_Backlog2 .
+
+pcl:Out4_Backlog2 a backlog:StageOutput ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:closedAtCommit "the commit that records this output on branch lineage4-work, after the rebuilt Objective stage (witnessed by git, not asserted)"^^xsd:string ;
+    backlog:consumesOutput pcl:Out4_Objective2 ;
+    backlog:hasRationale "Backlog stage of Lineage 4 rebuilt by the fourth stage revision (ruling IP-R15): the epics, stories and repairs of the retracted output re-enter by admission (admittedByOutput), unchanged in content; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
+    backlog:hasStateDigest "211bb5f0a5a05ec1089d2b4bcd8c0b2d7f3c1e2af5c02e2f9fb6823767dc9461"^^xsd:string ;
+    backlog:outputOfStage backlog:Stage_Backlog .
