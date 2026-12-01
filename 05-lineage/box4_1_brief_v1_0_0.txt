@@ -1,0 +1,31 @@
+Brief for the independent reviewer of box 1 of Lineage 4 (IPage's Governance lineage)
+
+You review work you did not do. You were not part of building it. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_1_review_v1_0_0.md
+Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push).
+
+WHERE THINGS ARE
+- Repository: /home/claude/ipage, branch lineage4-work.
+- Register: 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl (RDF Turtle; prefix pcl: = http://example.org/rdodi/page-conditions-lineage#, backlog: = http://example.org/backlog#).
+- The framework's tools, vendored: packages/backlog-roadmap-framework-v5_5_42/03-tooling/.
+- The framework's own repository (read only): /home/claude/ontologies/backlog-roadmap-framework/.
+- Box 1 opened 2026-12-01T05:50:16Z. Its five stories are pcl:Story4_D1 to pcl:Story4_D5.
+
+WHAT TO JUDGE
+A. Each story's acceptance criterion (pcl:AC4_D1 to pcl:AC4_D5, property backlog:hasGherkinText). Its artifact is named by backlog:satisfiedByArtifact. Read the criterion and the artifact, then check every claim the artifact makes against the files and the register yourself: hashes (sha256sum), folder contents, log rows, register records, git history. Do not trust the reports.
+B. The Definition of Done the stories apply, pcl:DoD4, and its nine criteria pcl:DoD4_1 to pcl:DoD4_9. Each has a check query or command and an expected result. Criteria about Done items are judged at the close; for those, say whether anything you see would make them fail once the stories are Done. Run the query criteria (rdflib in python3 is fine for reading), and run criterion 8 with the framework's validator:
+     python3 -I packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_validate_v1_22_0.py 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl
+   It takes a few minutes.
+C. Each story's work against its grooming. The refinements pcl:Refine4_Dn_1 and pcl:Refine4_Dn_2 record what each task was to do; the design and analysis notes are 05-lineage/box4_1_D1_design_v1_0_0.md, box4_1_D3_analysis_v1_0_0.md and box4_1_D4_analysis_v1_0_0.md. Was each decision right?
+   - D3 and D4 record two incoming hand-overs as coverage gaps (backlog:BlueprintGap) on the page ontology, as work for a later Delivery lineage, citing Lineage 4's exclusion of product work (pcl:Ex4_Product).
+   - D1 removes IPage's stray copy of its own outgoing hand-over from the pending folder.
+   Say whether the form chosen is right, and whether anything was changed that the lineage excludes (the ontology, its shapes, the pages, the measurement).
+D. Anything else that is wrong: a false claim, a missing record, a rule broken.
+
+DEFECT AGAINST LIMIT
+- A finding is a DEFECT when a criterion (acceptance or Definition of Done) does not hold, a claim in an artifact is false, or a rule of the framework is broken. Each defect will become a work item and be repaired before the lineage closes.
+- A finding is an OBSERVATION when nothing is broken but something could be better. Say which it is.
+- Fail what the Definition of Done names, not only the acceptance criterion.
+
+WHAT TO WRITE
+At the top: the time you started, as an ISO time in UTC (date -u +%FT%TZ), and the model you are. Then, for each story: PASS or FAIL against its criterion, with what you checked and what you saw. Then the Definition of Done criteria one by one. Then the defects and the observations, each with its evidence. At the end: a verdict for the box, CLOSEABLE or NOT CLOSEABLE, and why.
