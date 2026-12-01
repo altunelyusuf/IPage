@@ -9562,3 +9562,43 @@ pcl:Out4_Objective3 a backlog:StageOutput ; backlog:belongsToLineage pcl:Lineage
     backlog:hasStateDigest "25fefa94715be71a6cd8ceca6caa784a9a53775c1d63be921a4e580d06fb2a94"^^xsd:string .
 
 pcl:Out4_Objective3 backlog:closedAtCommit "aedc5b461a06843521ce7e0dd13cfd7dcb44d05c"^^xsd:string .
+
+pcl:Out4_Backlog3 a backlog:StageOutput ; backlog:belongsToLineage pcl:Lineage04 ; backlog:outputOfStage backlog:Stage_Backlog ; backlog:consumesOutput pcl:Out4_Objective3 ;
+    backlog:hasRationale "Backlog stage of Lineage 4 rebuilt by the restart of ruling IP-R16; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
+    backlog:hasStateDigest "211bb5f0a5a05ec1089d2b4bcd8c0b2d7f3c1e2af5c02e2f9fb6823767dc9461"^^xsd:string .
+
+pcl:Defect4_R1 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Defect4_R2 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Defect4_R3 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_Execution backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_Handovers backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_Lifecycle backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_Roadmap backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Artifacts backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Deployment backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Enforcement backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Monitoring backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Order backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Phases backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Epic4_X_Planning backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D1 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D10 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D10_2 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D11 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D12 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D13 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D14 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D15 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D16 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D17 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D18 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D19 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D2 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D3 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D4 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D5 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D6 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D7 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D7_2 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D8 backlog:admittedByOutput pcl:Out4_Backlog3 .
+pcl:Story4_D9 backlog:admittedByOutput pcl:Out4_Backlog3 .
