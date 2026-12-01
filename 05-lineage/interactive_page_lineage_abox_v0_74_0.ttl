@@ -5002,3 +5002,10 @@ pcl:Ruling_IP13 a backlog:GovernanceRuling ;
     backlog:hasRulingIdentifier "IP-R13"^^xsd:string ;
     backlog:hasRulingStatement "Box 1 is finished and closed now. Work that does not fit the sprint or is incomplete, including replacing the seven objectives' stored queries with SPARQL, is recorded at the close, processed in the box's review and retrospective, and replanned into the next sprints where necessary. This replaces the order set by IP-R12 (fix the measurement before the close)."^^xsd:string ;
     backlog:rulingSource "Owner, 2026-12-01, 09:22 Istanbul: 'No, finish the sprint first, if not fitting or incomplete sprint tasks should be recorded, processed in review and retrospective, if necessary replanned in the next sprints.'"^^xsd:string .
+
+# Impediment raised 2026-12-01T06:32:15Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_2> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_1> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_ToolFault> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
+    <http://example.org/backlog#hasImpedimentStatement> "The box tool's close refuses the two hand-overs moved into the accepted folder inside box 1 (commit e0eeed1, 2026-12-01 05:59 UTC) as governed files changed before the box opened: it judges a file's age by its modification time, and a move keeps the time the file had in November. Found by a trial close on an exact copy." ;
+    <http://example.org/backlog#raisedAt> "2026-12-01T06:32:15Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
