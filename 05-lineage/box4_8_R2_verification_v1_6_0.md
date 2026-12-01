@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.5.0, 2026-12-01. It replaces 1.4.0 and the earlier versions, all in git history. 1.5.0 follows box 8's fifth independent review, which found section 4 of 1.4.0 false; section 4 is rewritten, and the release check's description and counts were corrected in commit d5498e6. The runs of sections 2 to 3a are those of 1.3.0, on commit c6842ca; section 4 holds the runs on d5498e6.
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.6.0, 2026-12-01. It replaces 1.5.0 and the earlier versions, all in git history; 1.6.0 corrects which commit each run was made on (box 8's sixth review). 1.5.0 followed the fifth review, which found section 4 of 1.4.0 false; section 4 was rewritten, and the release check's description and counts were corrected in commit d5498e6.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -15,7 +15,7 @@ R3 was withdrawn before it started. The stage revision of IP-R15 rebuilt Lineage
 - to record facts (`--record-facts`);
 - to check those facts where they live: a monorepo path in the monorepo clone. A validator fact, of whatever run, fails when its saved output is missing or changed. A changed path of the latest run that cannot be found is a recorded deletion. A changed path of an earlier run is history, whatever its hash says, the latest run deciding.
 
-Every run below is of the release check at commit c6842ca, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
+The runs of sections 1 to 3a are of the release check at commit c6842ca; those of section 4 are at commit d5498e6. Each is on a copy of the repository at its commit, with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
 
 ## 1. Run on the tree
 

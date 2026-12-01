@@ -1,19 +1,19 @@
 # Box 8, defect R1 — design: the stored query of each of Lineage 4's 28 objectives
 
-IPage, Lineage 4 (Governance), box 8, design task of defect R1. Version 1.1.0, 2026-12-01 (1.0.0 in git history). It builds on the analysis `05-lineage/box4_8_R1_analysis_v1_1_0.md`. 1.1.0 follows box 8's fifth independent review: sections 3 and 4 now describe what was built, and section 2's queries are those the rebuilt objectives carry (a cancelled story no longer counts).
+IPage, Lineage 4 (Governance), box 8, design task of defect R1. Version 1.2.0, 2026-12-01 (earlier versions in git history). It builds on the analysis `05-lineage/box4_8_R1_analysis_v1_1_0.md`. 1.1.0 follows box 8's fifth independent review: sections 3 and 4 describe what was built, and section 2's queries are those the rebuilt objectives carry (a cancelled story no longer counts).
 
 ## 1. Two shared rules
 
-**A deliverable is met** when at least one story satisfies it and every story that satisfies it is Done. The repairs R1–R3 are typed as stories, so they count. Epics are not read, because their stories decide. As a SPARQL filter on `?d`:
+**A deliverable is met** when at least one story that is not Cancelled satisfies it and every such story is Done; a Cancelled story is not counted. The repairs R1–R3 are typed as stories, so they count. Epics are not read, because their stories decide. As a SPARQL filter on `?d`:
 
 ```sparql
 FILTER ( NOT EXISTS { ?s0 a backlog:Story ; backlog:satisfiesDeliverable ?d }
       || EXISTS { ?s a backlog:Story ; backlog:satisfiesDeliverable ?d . FILTER NOT EXISTS { ?s backlog:hasState backlog:Done } } )
 ```
 
-**Weights.** A figure counts checks, and D12 carries two (the monitoring report and its route to correction), so each deliverable has a weight. The queries sum the weights of the deliverables not met, with `VALUES (?d ?w)`; an empty sum reads 0.
+**Weights.** A figure counts checks, and D12 carries two (the monitoring report and its route to correction), so each deliverable has a weight. The queries of the gate and hand-over objectives sum the weights of the deliverables not met, with `VALUES (?d ?w)`; an empty sum reads 0. Lifecycle, Roadmap, Mission, Branches and the four objectives of section 3 count in other ways, shown in their queries.
 
-## 2. The 24 queries over register records
+## 2. The queries
 
 Each was run with BRSF's measurement runner (`backlog_run_measures_v1_1_0.py --objective`) on a scratch copy of the register in which the query stood in place of the shell command, together with the archive `interactive_page_lineage_abox_archive_v1_2_0.ttl`. The readings:
 

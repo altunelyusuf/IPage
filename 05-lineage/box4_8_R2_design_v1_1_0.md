@@ -1,6 +1,6 @@
 # Box 8, defect R2 — design: IPage's release check runs BRSF's own checks
 
-IPage, Lineage 4 (Governance), box 8, design task of defect R2. Version 1.0.0, 2026-12-01.
+IPage, Lineage 4 (Governance), box 8, design task of defect R2. Version 1.1.0, 2026-12-01. A dated account of the design as it stood before the build (1.0.0 in git history). Dated note added in 1.1.0: defect R3, named in section 3, was withdrawn before it started; the stage revision of ruling IP-R15 made Lineage 4's stages reproduce, and the release check now passes them. The release check as built is described in its own description and in the R2 verification report.
 Read on `03-tooling/release_check_v1_3_0.py`, `05-lineage/digest_audit_v1_1_0.py`, `05-lineage/evidence_audit_v1_0_0.py` and BRSF 5.5.42 vendored in `packages/backlog-roadmap-framework-v5_5_42/`.
 
 ## 1. What decides today, and what replaces it

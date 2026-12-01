@@ -1,6 +1,6 @@
 # Box 8, defect R1 — analysis: what each of Lineage 4's 28 objectives counts, and which records show it
 
-IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.1.0, 2026-12-01 (1.0.0 in git history; corrected after the box's independent review, see section 5).
+IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.2.0, 2026-12-01 (earlier versions in git history). This is a dated account of the analysis as it stood at 07:35 UTC, before the stage revision of ruling IP-R15; sections 3 and 4 say so where the state has changed since, and section 5 carries the corrections of the box's reviews.
 Read on the register `05-lineage/interactive_page_lineage_abox_v0_75_0.ttl` (branch lineage4-work), with BRSF 5.5.42 vendored in `packages/backlog-roadmap-framework-v5_5_42/`.
 
 ## 1. What is measured today, and why it must change
@@ -31,7 +31,7 @@ Every objective counts what is still missing; every target is 0 (direction: decr
 | A_Artifacts | check | X_Tasks + X_Trace | D15, D11 |
 | Execution | check | the seven above | D7–D19 with D12 counted twice |
 
-The script calls a gate deliverable "met" when a probe register `05-lineage/probes/probe_<Dn>_*.ttl` exists and the release gate exits 2 on it. In the register the same condition is the story that satisfies the deliverable being Done. A story of Lineage 4 is Done only when its acceptance criterion holds on the release that carries it (each gate story's criterion asks for the planted-fault probe) and every criterion of the Definition of Done holds (evidence exists, a verifier who did not build it reproduced it). Read this way, a deliverable is met when every story that satisfies it is Done. Epics also carry `satisfiesDeliverable` (for example Epic4_X_Enforcement on D10); an epic is Done only when its stories are, so stories alone decide. The three repairs R1–R3 are typed as stories too, so D10 is met only when D10, R2 and R3 are all Done. That is the true condition today, because the release gate cannot pass without them.
+The script calls a gate deliverable "met" when a probe register `05-lineage/probes/probe_<Dn>_*.ttl` exists and the release gate exits 2 on it. In the register the same condition is the story that satisfies the deliverable being Done. A story of Lineage 4 is Done only when its acceptance criterion holds on the release that carries it (each gate story's criterion asks for the planted-fault probe) and every criterion of the Definition of Done holds (evidence exists, a verifier who did not build it reproduced it). Read this way, a deliverable is met when at least one story that is not Cancelled satisfies it and every such story is Done (a Cancelled story is not counted). Epics also carry `satisfiesDeliverable` (for example Epic4_X_Enforcement on D10); an epic is Done only when its stories are, so stories alone decide. The repairs R1–R3 are typed as stories too, so D10 is met only when D10 and R2 are Done; R3, withdrawn (Cancelled) later the same day, is not counted.
 
 Difference from the script: the script re-runs the probe at every reading, so a gate that later stops refusing would read again as not met. A Done story does not move back by itself. No re-check of a met gate deliverable exists today (corrected in 1.1.0, see section 5).
 
@@ -79,18 +79,18 @@ The design task chooses among them.
 
 ## 3. How a released objective takes a new query
 
-It cannot today. Each objective's `hasMeasurementQuery` is in the published register (main, IPage 1.19.5).
+At the time of this analysis it could not. Each objective's `hasMeasurementQuery` is in the published register (main, IPage 1.19.5).
 - Rewriting it is refused at the box close: `committed_lost` in `backlog_box_step_v3_11_0.py`, and `hasMeasurementQuery` is not exempt.
 - Appending a second query makes `backlog_run_measures` refuse the objective, since it runs none of two.
 - BRSF has no record that supersedes a query or an objective.
 
-The obstacle is raised in the register (refusal by a rule, blocking R1). The route is asked of BRSF in the hand-over `HANDOVER_ipage_to_backlog-roadmap-framework_a-released-objective-cannot-take-a-new-measurement-query_v1_0_0.md` (Ontologies commit 4be4a43a). The design proceeds so the queries are ready to append once the route exists.
+The obstacle is raised in the register (refusal by a rule, blocking R1). The route is asked of BRSF in the hand-over `HANDOVER_ipage_to_backlog-roadmap-framework_a-released-objective-cannot-take-a-new-measurement-query_v1_0_0.md` (Ontologies commit 4be4a43a). The design proceeds so the queries are ready to append once the route exists. (Dated note: the hand-over was withdrawn at 08:14 UTC the same day, Ontologies commit d604f795. The route taken was Lineage 4's own: the fourth stage revision of ruling IP-R15, which gave the rebuilt objectives these queries; see the design, section 4.)
 
 ## 4. Summary
 - 24 of the 28 objectives can be read from records the register already holds: the 14 gate objectives, the 5 hand-over objectives, Lifecycle, Roadmap, Mission and Branches, with D12 weighted twice for X_Monitor and Execution.
 - 4 (Conf, Contained, Product, Outside) need run or file records first.
 - Two readings change meaning and are stated, not hidden: Mission counts the scope's deliverables as its label says, and a gate deliverable is read from its Done story, not a fresh probe run.
-- The build is blocked until BRSF offers a way to give a released objective a new query.
+- At the time of this analysis, the build was blocked until a way existed to give a released objective a new query; it was then done by the stage revision of ruling IP-R15.
 
 ## 5. Correction (1.1.0, after the box's independent review)
 
