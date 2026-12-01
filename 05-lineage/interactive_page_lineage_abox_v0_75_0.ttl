@@ -5353,3 +5353,393 @@ pcl:Appr_Story4_D5_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Sto
     backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "ef15862b66f697d1d0ccdcd6e68ddded2b3f8f38ec5cfd1000387cce9ed8a8d5" ; backlog:approvedAt "2026-12-01T06:34:54Z"^^xsd:dateTime .
 pcl:Appr_It4_1_Sprint_7 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "565d10e8eb23b436657e02530d7bc9cad97ea72a9e4fe53ac86e9e8ce090d0cc" ; backlog:approvedAt "2026-12-01T06:34:55Z"^^xsd:dateTime .
+
+# ---- 2026-12-01: box 1's retrospective replanned (ruling IP-R13): two defect items, groomed for a new box planned before box 2 ----
+pcl:Defect4_R1 a backlog:Defect ;
+    rdfs:label "Lineage 4's objectives are measured by stored SPARQL queries over register records, not by IPage's own script"@en ;
+    backlog:hasIdentifier "IPG4-F-R1"^^xsd:string ;
+    backlog:hasTitle "Lineage 4's objectives are measured by stored SPARQL queries over register records, not by IPage's own script"@en ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 5.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.8 ;
+    backlog:hasPriorityScore pcl:Score4_R1 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_R1 ;
+    backlog:pursuesObjective pcl:Obj4_Mission ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_ActiveUse ;
+    backlog:hasApplicableConcern backlog:Concern_Data ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P2 , pcl:It4_8 ;
+    prov:wasDerivedFrom pcl:Find_4_MeasureByOwnScript .
+
+pcl:AC4_R1 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given Lineage 4's register and its archive, When the framework's measurement runner reads every objective of Lineage 4, Then each of the 28 objectives is read from a stored SPARQL query and none from a command naming IPage's own script; each query counts the condition its metric names from register records, a fact held in a file being recorded first as evidence with its content hash and checked by the framework's evidence bridge; planting each fact moves its reading as the metric defines; no committed record is edited, the change being appended as the framework's rules for released records require; and a verification report made in the box records this."^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_0_0.md"^^xsd:string .
+
+pcl:Score4_R1 a backlog:PriorityScore ;
+    rdfs:label "Score of the defect at grooming"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 5.0 ;
+    backlog:hasScoreValue 4.0 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, from the values on the defect: every objective of the lineage is read through it (reach 5), and the lineage's closure, which rests on measured objectives, has no native reading to rest on without it; box 1 closed on readings an independent reviewer took by direct observation (ruling IP-R13), which is not a measurement a later box can repeat (impact 5)."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+
+pcl:Defect4_R2 a backlog:Defect ;
+    rdfs:label "IPage's release passes on the framework's own checks of its lineages"@en ;
+    backlog:hasIdentifier "IPG4-F-R2"^^xsd:string ;
+    backlog:hasTitle "IPage's release passes on the framework's own checks of its lineages"@en ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 3.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ;
+    backlog:hasPriorityScore pcl:Score4_R2 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_R2 ;
+    backlog:pursuesObjective pcl:Obj4_X_Done ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_ActiveUse ;
+    backlog:hasApplicableConcern backlog:Concern_Interface ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P2 , pcl:It4_8 ;
+    prov:wasDerivedFrom pcl:Find_4_OwnDigestAudit , pcl:Find_4_OneLiveVersion .
+
+pcl:AC4_R2 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given IPage's release check, When it runs on the release that carries this defect's repair, Then it audits each lineage's sealed stages with the framework's verifier and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing; every versioned file has one live version; and every check passes except the reproduction of Lineage 4's own Scope, Goal, Objective and Backlog stages, which defect R3 repairs and which the check reports by name as failing; a planted fault (a tampered stage digest, a verified evidence file removed) makes it fail; and a verification report made in the box records this."^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_0_0.md"^^xsd:string .
+
+pcl:Score4_R2 a backlog:PriorityScore ;
+    rdfs:label "Score of the defect at grooming"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 3.0 ;
+    backlog:hasScoreValue 5.33 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, from the values on the defect: every release and every lineage of IPage passes through it (reach 5); no release of IPage passes without it (impact 4)."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+
+pcl:Epic4_X_Monitoring backlog:decomposesInto pcl:Defect4_R1 .
+pcl:Epic4_X_Enforcement backlog:decomposesInto pcl:Defect4_R2 .
+
+pcl:Refine4_R1_1 a backlog:RefinementEvent ;
+    backlog:refines pcl:Defect4_R1 ;
+    backlog:groomsForIteration pcl:It4_8 ;
+    backlog:addressesConcern backlog:Concern_Data ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 8, from box 1's retrospective finding on measurement (ruling IP-R13). Concern: data, because each objective's reading must be derived from recorded facts, some of which live in files and must first be recorded as evidence. Tasks planned: analysis (for each of the 28 metrics, the condition it names and the register or file facts that show it; how a measurement query is replaced on a released objective without editing a committed record), design (the evidence records and the SPARQL query of each objective), build (the records and the queries, appended), verification (the framework's runner reads all 28; each reproduces the last reading; planted facts move each as defined), validation (an independent review against this lineage's Definition of Done). The acceptance criteria of the open stories D6 to D19 still name IPage's script; each is regroomed when its box is planned, not in this item."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+
+pcl:Refine4_R2_1 a backlog:RefinementEvent ;
+    backlog:refines pcl:Defect4_R2 ;
+    backlog:groomsForIteration pcl:It4_8 ;
+    backlog:addressesConcern backlog:Concern_Interface ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 8, from box 1's retrospective findings on IPage's own audit scripts and on one live version (ruling IP-R13). Concern: interface, because IPage's release check calls the framework's verifier and evidence bridge in place of IPage's own scripts. Tasks planned: design (which framework check replaces each of IPage's two audit scripts, and how an archived lineage is read under the rules of its own day), build (the release check's new version; earlier versions of box files removed from the tree), integration (the vendored framework tools called from the release check), verification (the release check passes; a tampered digest and a removed evidence file each make it fail), validation (an independent review against this lineage's Definition of Done)."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+
+pcl:It4_8 a backlog:Iteration ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasCapacity 9.0 ;
+    backlog:hasIdentifier "IPG4-BOX-8"^^xsd:string ;
+    backlog:hasSprintGoal "The three defects from box 1's retrospective are repaired: every objective of Lineage 4 is read by a stored SPARQL query, IPage's release check runs the framework's own checks, and Lineage 4's sealed stages reproduce under them"@en ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasTitle "Box 8, package 2, before box 2: R1, R2, R3"@en .
+
+pcl:It4_2 backlog:containerDependsOn pcl:It4_8 .
+
+pcl:PB4_8 a backlog:PlanBaseline ;
+    rdfs:label "Base plan of box 8"@en ;
+    backlog:baselineFor pcl:It4_8 ;
+    backlog:baselinedAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:hasBaselineStart "2026-12-01T07:00:00+00:00"^^xsd:dateTime ;
+    backlog:hasBaselineEnd "2026-12-03T02:32:54+00:00"^^xsd:dateTime ;
+    backlog:isCurrentBaseline true ;
+    rdfs:comment "Forecast only, due on nothing (G197): 9 points at 0.31 delivered points per elapsed hour, the median of 10 pairs of boxes borrowed from the framework's register by backlog_date_plan 1.5.0 --pace-from (this register has no pair of its own yet), buffer x1.5, from 2026-12-01T07:00Z. Box 8 runs before box 2."^^xsd:string .
+pcl:Refused_Lineage04_20261201T064720Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage04 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-01T06:47:20Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:refusedByRule "Defect4_R2: G147: this open repair names no item it re-prioritises (reprioritises) and states no reason that none is touched (reprioritisesNothingBecause), in the scope of an adoption of RS_RepairReprioritises. A repair that enters the backlog changes the priority of the " ,
+        "Epic4_X_Enforcement: ROLLUP_BAD: this epic carries a live score made by the roll-up method whose value is not the sum of each scored child's score times its effort divided by the sum of those efforts (within 0.01). A roll-up is collected from the stories at a grooming step and rep" ,
+        "Epic4_X_Monitoring: ROLLUP_BAD: this epic carries a live score made by the roll-up method whose value is not the sum of each scored child's score times its effort divided by the sum of those efforts (within 0.01). A roll-up is collected from the stories at a grooming step and rep" ,
+        "Defect4_R1: RNP_ITEM_NOVALUES: this backlog item (an epic is not held to this: its stories carry the values, G228) is in a package of a lineage that adopts RS_PackagesRequired, yet it records no priority score, no impact (business value) or no deliverable it satisfies (th" ,
+        "It4_2: L2: this container declares a dependency with no member-level basis and no disclosure explaining it — either an item edge is missing or the dependency is a phantom." ,
+        "Defect4_R2: RNP_ITEM_NOVALUES: this backlog item (an epic is not held to this: its stories carry the values, G228) is in a package of a lineage that adopts RS_PackagesRequired, yet it records no priority score, no impact (business value) or no deliverable it satisfies (th" ,
+        "Defect4_R1: G147: this open repair names no item it re-prioritises (reprioritises) and states no reason that none is touched (reprioritisesNothingBecause), in the scope of an adoption of RS_RepairReprioritises. A repair that enters the backlog changes the priority of the " .
+pcl:Refused_Lineage04_20261201T064730Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage04 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-01T06:47:30Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:refusedByRule "Epic4_X_Enforcement: ROLLUP_BAD: this epic carries a live score made by the roll-up method whose value is not the sum of each scored child's score times its effort divided by the sum of those efforts (within 0.01). A roll-up is collected from the stories at a grooming step and rep" ,
+        "Defect4_R2: RNP_ITEM_NOVALUES: this backlog item (an epic is not held to this: its stories carry the values, G228) is in a package of a lineage that adopts RS_PackagesRequired, yet it records no priority score, no impact (business value) or no deliverable it satisfies (th" ,
+        "Defect4_R1: G147: this open repair names no item it re-prioritises (reprioritises) and states no reason that none is touched (reprioritisesNothingBecause), in the scope of an adoption of RS_RepairReprioritises. A repair that enters the backlog changes the priority of the " ,
+        "It4_2: L2: this container declares a dependency with no member-level basis and no disclosure explaining it — either an item edge is missing or the dependency is a phantom." ,
+        "Defect4_R1: RNP_ITEM_NOVALUES: this backlog item (an epic is not held to this: its stories carry the values, G228) is in a package of a lineage that adopts RS_PackagesRequired, yet it records no priority score, no impact (business value) or no deliverable it satisfies (th" ,
+        "Defect4_R2: G147: this open repair names no item it re-prioritises (reprioritises) and states no reason that none is touched (reprioritisesNothingBecause), in the scope of an adoption of RS_RepairReprioritises. A repair that enters the backlog changes the priority of the " ,
+        "Epic4_X_Monitoring: ROLLUP_BAD: this epic carries a live score made by the roll-up method whose value is not the sum of each scored child's score times its effort divided by the sum of those efforts (within 0.01). A roll-up is collected from the stories at a grooming step and rep" .
+
+# ---- the repairs' place in the plan: deliverables, re-prioritisation, dependencies, epic roll-ups (grooming step 2) ----
+pcl:Defect4_R1 backlog:satisfiesDeliverable pcl:Del4_R1 ;
+    backlog:reprioritises pcl:Story4_D7 , pcl:Story4_D10 .
+pcl:Defect4_R2 backlog:satisfiesDeliverable pcl:Del4_D10 ;
+    backlog:reprioritises pcl:Story4_D10 .
+pcl:Story4_D7 backlog:dependsOn pcl:Defect4_R1 , pcl:Defect4_R2 , pcl:Defect4_R3 .
+pcl:Story4_D10 backlog:dependsOn pcl:Defect4_R1 , pcl:Defect4_R2 , pcl:Defect4_R3 .
+
+pcl:Score4_X_Monitoring_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, grooming step 2"@en ;
+    backlog:hasEffort 11.0 ;
+    backlog:hasScoreValue 3.63 ;
+    backlog:hasScoreRationale "The roll-up of G229 after box 1's retrospective added the defect R1 to the epic: (3.33 x 6 for D12 + 4.0 x 5 for R1) / 11."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_X_Monitoring_RollUp1 ;
+    backlog:scoredAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_X_Monitoring backlog:hasPriorityScore pcl:Score4_X_Monitoring_RollUp2 .
+
+pcl:Score4_X_Enforcement_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, grooming step 2"@en ;
+    backlog:hasEffort 7.0 ;
+    backlog:hasScoreValue 6.57 ;
+    backlog:hasScoreRationale "The roll-up of G229 after box 1's retrospective added the defects R2 and R3 to the epic: (6.67 x 3 for D10 + 5.33 x 3 for R2 + 10.0 x 1 for R3) / 7."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_X_Enforcement_RollUp1 ;
+    backlog:scoredAt "2026-12-01T06:46:29+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_X_Enforcement backlog:hasPriorityScore pcl:Score4_X_Enforcement_RollUp2 .
+
+# ---- re-scores decided by box 1's retrospective (G147, G257) ----
+pcl:Score4_D7_Rescore1 a backlog:PriorityScore ;
+    rdfs:label "Score of the story after box 1's retrospective"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 3.0 ;
+    backlog:hasScoreValue 6.67 ;
+    backlog:hasScoreRationale "Re-read after the defects R1, R2 and R3 entered the backlog: reach, impact, confidence and effort are unchanged, so the value is unchanged; what changed is the order. The story's criterion reads IPage's own measurement script, which its Definition of Done forbids, so it waits on R1; its Definition of Done needs IPage's release check to pass, which needs R2 and R3."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_D7 ;
+    backlog:rescoreDecidedBy pcl:Find_4_MeasureByOwnScript , pcl:Find_4_OwnDigestAudit , pcl:Find_4_OneLiveVersion ;
+    backlog:scoredAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Story4_D7 backlog:hasPriorityScore pcl:Score4_D7_Rescore1 .
+
+pcl:Score4_D10_Rescore1 a backlog:PriorityScore ;
+    rdfs:label "Score of the story after box 1's retrospective"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 3.0 ;
+    backlog:hasScoreValue 6.67 ;
+    backlog:hasScoreRationale "Re-read after the defects R1, R2 and R3 entered the backlog: reach, impact, confidence and effort are unchanged, so the value is unchanged; what changed is the order, since the story now depends on R1 (its criterion reads IPage's own script), R2 (the release check it extends runs on the framework's own checks) and R3 (that check passes only when Lineage 4's sealed stages reproduce)."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_D10 ;
+    backlog:rescoreDecidedBy pcl:Find_4_MeasureByOwnScript , pcl:Find_4_OwnDigestAudit ;
+    backlog:scoredAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Story4_D10 backlog:hasPriorityScore pcl:Score4_D10_Rescore1 .
+
+pcl:Score4_X_Monitoring_RollUp2 backlog:rescoreDecidedBy pcl:Find_4_MeasureByOwnScript .
+pcl:Score4_X_Enforcement_RollUp2 backlog:rescoreDecidedBy pcl:Find_4_OwnDigestAudit , pcl:Find_4_OneLiveVersion .
+
+pcl:Del4_R1 a backlog:ScopeDeliverable ;
+    rdfs:label "Every objective of Lineage 4 is read by a stored SPARQL query over register records, run by the framework's measurement runner, and none by a script of IPage's own"@en ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:deliverableForArea pcl:Area4_X_Monitoring ;
+    backlog:derivesFromMissionClause "the Governance lineage governs, directs, monitors, controls, corrects and keeps on track the execution of IPage's Delivery lineages"^^xsd:string ;
+    backlog:hasScopeLayer backlog:Layer_Work .
+pcl:Scope4 backlog:requiresDeliverable pcl:Del4_R1 .
+pcl:Pkg4_P2 backlog:deliversDeliverable pcl:Del4_R1 .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_1> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 1's retrospective found every objective of Lineage 4 measured by IPage's own script, which may not measure a lineage, and refused by the framework's runner; no box can close on native readings and no closure claim can rest on measured objectives until they are read by stored SPARQL queries. The gap enters the scope as a new deliverable of the monitoring area." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4_Mission> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_1> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_1> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 5 point(s) of recorded effort; serves objective Obj4_Mission; computed from the register at 2026-12-01T06:52:23Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_1> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_1> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Box 1's retrospective found every objective of Lineage 4 measured by IPage's own script, which may not measure a lineage, and refused by the framework's runner; no box can close on native readings and no closure claim can rest on measured objectives until they are read by stored SPARQL queries. The gap enters the scope as a new deliverable of the monitoring area. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul), recorded in this register as Ruling_IP13: what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Defect4_R1> .
+pcl:Appr_Lineage04_Lineage_2 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T06:52:41Z"^^xsd:dateTime .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_2> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 1's retrospective found IPage's release check deciding with IPage's own digest and evidence audit scripts (it passes archived Lineage 3 by setting records aside and refuses the framework's own evidence records) and holding two live versions of box files; IPage cannot release until its release check runs the framework's own checks, which is the release gate deliverable D10." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4_X_Done> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_2> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_2> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 3 point(s) of recorded effort; serves objective Obj4_X_Done; computed from the register at 2026-12-01T06:52:48Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_2> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_2> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Box 1's retrospective found IPage's release check deciding with IPage's own digest and evidence audit scripts (it passes archived Lineage 3 by setting records aside and refuses the framework's own evidence records) and holding two live versions of box files; IPage cannot release until its release check runs the framework's own checks, which is the release gate deliverable D10. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul), recorded in this register as Ruling_IP13: what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Defect4_R2> .
+pcl:Appr_Lineage04_Lineage_3 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T06:53:06Z"^^xsd:dateTime .
+
+pcl:SC_1 backlog:introducesElement pcl:Del4_R1 .
+
+pcl:Refine4_R2_1 rdfs:comment "Known input for the design task, found while replanning on 2026-12-01: the framework's verifier (backlog_pipeline_verify 1.15.0) finds Lineage 4's own Scope, Goal, Objective and Backlog stage digests not reproducing, already at IPage 1.19.4 and at box 1's opening, while IPage's own digest audit passes them. Which records each check counts, and how a stage revision's retracted outputs are read, decides the repair."^^xsd:string .
+
+# ---- 2026-12-01: replanning completed after the fresh reader's check (NOT VERIFIED, six points): defect R3, the framework proposals, answers to the open findings, the rebaseline ----
+pcl:Defect4_R3 a backlog:Defect ;
+    rdfs:label "Lineage 4's sealed Scope, Goal, Objective and Backlog stages reproduce under the framework's verifier"@en ;
+    backlog:hasIdentifier "IPG4-F-R3"^^xsd:string ;
+    backlog:hasTitle "Lineage 4's sealed Scope, Goal, Objective and Backlog stages reproduce under the framework's verifier"@en ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 1.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.5 ;
+    backlog:hasPriorityScore pcl:Score4_R3 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_R3 ;
+    backlog:pursuesObjective pcl:Obj4_X_Done ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_ActiveUse ;
+    backlog:hasApplicableConcern backlog:Concern_Data ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:satisfiesDeliverable pcl:Del4_D10 ;
+    backlog:reprioritises pcl:Story4_D7 , pcl:Story4_D10 ;
+    backlog:requiresExternalEnhancement pcl:ExtDep4_BRSF_Verifier ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P2 , pcl:It4_8 ;
+    prov:wasDerivedFrom pcl:Find_4_OwnDigestAudit .
+pcl:AC4_R3 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given Lineage 4's register, When the framework's verifier (backlog_pipeline_verify, the version the framework releases in answer to IPage's proposal on an accepted change introducing a domain entity) checks Lineage04, Then all five recorded stage digests reproduce, because the domain entity added after the Scope stage closed is named by an accepted scope change of Lineage 4 decided by the Owner; no committed record is edited; removing that change makes the Scope, Goal, Objective and Backlog digests fail again; and a verification report made in the box records this."^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R3_verification_v1_0_0.md"^^xsd:string .
+pcl:Score4_R3 a backlog:PriorityScore ;
+    rdfs:label "Score of the defect at grooming"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.5 ; backlog:hasEffort 1.0 ;
+    backlog:hasScoreValue 10.0 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, from the values on the defect: every release of IPage runs the verifier on this lineage (reach 5); no release passes while its stages do not reproduce (impact 4); confidence 0.5 because the route waits on the framework's answer; effort 1 because the root cause is found and the repair is one change record."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T07:05:00+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Epic4_X_Enforcement backlog:decomposesInto pcl:Defect4_R3 .
+pcl:Refine4_R3_1 a backlog:RefinementEvent ;
+    backlog:refines pcl:Defect4_R3 ;
+    backlog:groomsForIteration pcl:It4_8 ;
+    backlog:addressesConcern backlog:Concern_Data ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 8 while completing the replanning of box 1's retrospective (ruling IP-R13), after the fresh reader found the release-check repair hiding an unsized cause. Root cause, found by running the framework's verifier on every IPage release since 1.11.0 and comparing the subjects it counts: IPage 1.16.0 (commit 7bf4e95, the first step of the Backlog stage) added DomainEntity_DeliveryLineage, a Scope-stage element under digest table v5, after the Scope stage had closed and with no change record; with that subject left out all five recorded digests reproduce, at 1.18.0 and today. Concern: data, because the repair is a record. Tasks planned: design (which change request and scope change name the entity, and the stage element it is recorded as), integration (take up the framework release that lets an accepted change name a domain entity), build (the change request, impact assessment and scope change naming the entity, through the framework's adaptation route), verification (the verifier reproduces all five digests; removing the change fails them), validation (an independent review against this lineage's Definition of Done). The item cannot be Ready until the framework accepts the proposal it waits on."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T07:05:00+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+
+pcl:ExtDep4_BRSF_Verifier a backlog:ExternalDependency ;
+    rdfs:label "The framework's pipeline verifier: which elements an accepted scope change may introduce after a stage closed"@en ;
+    backlog:hasExternalDependencyType backlog:Ext_UpstreamComponent ;
+    backlog:hasExternalParty "BRSF (Backlog and Roadmap Semantic Framework) session, through its hand-over inbox backlog-roadmap-framework/07-handover-inbox/ in the Ontologies repository"^^xsd:string .
+pcl:Prop4_BRSF_DomainEntity a backlog:EnhancementProposal ;
+    rdfs:label "Proposal: an accepted scope change may introduce a domain entity or a blueprint"@en ;
+    backlog:proposalFor pcl:ExtDep4_BRSF_Verifier ;
+    backlog:unblocksItem pcl:Defect4_R3 ;
+    backlog:hasRequestedChange "Let an accepted scope change of the same lineage that names a DomainEntity or a Blueprint with introducesElement leave it out of the digest of every stage that holds it, as G208 does for a goal, an objective and a scope deliverable; with the cases C1 (named by an accepted change, the digests reproduce), C2 (not named, or named by a change of another lineage or not accepted, they fail) and C3 (a probe holding both, failing under a planted fault)."^^xsd:string ;
+    backlog:submittedTo "Ontologies repository, backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_accepted-change-cannot-introduce-a-domain-entity_v1_0_0.md, commit c44c0a2b"^^xsd:string ;
+    backlog:proposalRaisedAt "2026-12-01T07:02:49+00:00"^^xsd:dateTime ;
+    backlog:hasProposalStatus backlog:Prop_Submitted .
+
+pcl:ExtDep4_BRSF_BoxTool a backlog:ExternalDependency ;
+    rdfs:label "The framework's box tool: how the close judges when a governed file changed"@en ;
+    backlog:hasExternalDependencyType backlog:Ext_UpstreamComponent ;
+    backlog:hasExternalParty "BRSF (Backlog and Roadmap Semantic Framework) session, through its hand-over inbox backlog-roadmap-framework/07-handover-inbox/ in the Ontologies repository"^^xsd:string .
+pcl:Prop4_BRSF_MovedFiles a backlog:EnhancementProposal ;
+    rdfs:label "Proposal: the close judges a moved file by when the move was committed"@en ;
+    backlog:proposalFor pcl:ExtDep4_BRSF_BoxTool ;
+    backlog:hasRequestedChange "Judge a governed file changed since the published tree by when the change was committed inside the box, not by its modification time; C1 a file moved after the box's start does not refuse the close, C2 a content change before the box opened still refuses, C3 a probe holds both."^^xsd:string ;
+    backlog:submittedTo "Ontologies repository, backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_close-reads-moved-files-by-their-old-time_v1_0_0.md, commit a251fdaf"^^xsd:string ;
+    backlog:proposalRaisedAt "2026-12-01T06:37:27+00:00"^^xsd:dateTime ;
+    backlog:hasProposalStatus backlog:Prop_Accepted ;
+    rdfs:comment "Accepted by the framework on 2026-12-01 (commit 531866fb, 06:54:57Z; response RESPONSE_BRSF_to_ipage_close-reads-moved-files-by-their-old-time_v1_0_0.md in its accepted folder): admitted to its running lineage as defect item CT-S19, not yet built. The response confirms ruling IP-R14 as a right way to meet the tool as it stands. The impediment Imp_4_2 stays open until the repaired tool is taken up, the only way its kind is cleared (Mth_ReproduceAndRepairTool)."^^xsd:string .
+
+pcl:Find_4_MovedFileDates rdfs:comment "Answered 2026-12-01 in the replanning: handed to the framework as the proposal Prop4_BRSF_MovedFiles, which the framework accepted; the impediment Imp_4_2 stays open until its repaired box tool is taken up."^^xsd:string .
+pcl:Find_4_Esc1_1 rdfs:comment "Answered 2026-12-01 in the replanning: the obstacle Imp_4_2 is the one the proposal Prop4_BRSF_MovedFiles answers; it stays open until the repaired box tool is taken up."^^xsd:string .
+pcl:Find_4_PendingRemoved rdfs:comment "Answered 2026-12-01 in the replanning: the governed paths of Lineage 4 were reviewed. The pending folder stays ungoverned on purpose: other sessions place hand-overs there, and a governed path would refuse their commits, which carry no Work-Item of this lineage. Its loss is guarded by the placeholder restored in box 1 and by the repository's root README.md, whose table documents the inbox's pending and accepted folders."^^xsd:string .
+pcl:Find_4_Deliverable3Flaws rdfs:comment "Answered 2026-12-01 in the replanning: a dated correction is appended to deliverable D2; its label is not edited."^^xsd:string .
+pcl:Del4_D2 rdfs:comment "Correction appended 2026-12-01 (box 1's retrospective, finding Find_4_Deliverable3Flaws): the label says the archive tool has three flaws; the hand-over it names, as delivered, names two. The label stays as released; this note is the correction."@en .
+
+pcl:Pkg4_P2 backlog:targetsIteration pcl:It4_8 ;
+    rdfs:comment "Widened 2026-12-01 under ruling IP-R13: the defects R1, R2 and R3 from box 1's retrospective join this package and its box 8, which runs before box 2. Technical need decides it (ruling IP-R8 names technical requirements as a ground): both stories of the package depend on all three. D7's and D10's criteria read IPage's own measurement script, which their Definition of Done forbids (R1), and that Definition of Done needs IPage's release check to pass, which needs the framework's checks in it (R2) and Lineage 4's sealed stages to reproduce (R3). R1's deliverable sits in the monitoring area; it is placed here because the package cannot be finished without it, not for cohesion of subject."^^xsd:string .
+pcl:CR_2 rdfs:comment "Correction appended 2026-12-01 after the fresh reader's check: what holds IPage's release today is the check of one live version, the evidence audit refusing the framework's evidence records, and the manifest; the framework's own digest check is not yet in the release check. D10's label names the validator, the order check and the release-item check; R2 serves it by putting the framework's verifier and evidence bridge into the same gate, and its one-live-version work is a condition of that gate passing, not D10 work in itself."^^xsd:string .
+pcl:Refine4_R2_1 rdfs:comment "Root cause of the known input above, found 2026-12-01 while completing the replanning: one domain entity added after Lineage 4's Scope stage closed (IPage 1.16.0). It is repaired by the separate defect R3, which waits on the framework; R2's criterion reports that check by name and does not wait on it."^^xsd:string .
+
+# ---- rebaseline of boxes 2 to 7 and milestones 2 to 4: box 8 runs first (ruling IP-R13) ----
+pcl:Rb4_It2_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 2 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_2 ;
+    backlog:hasPreviousTarget "2026-11-16T22:11:32+00:00 to 2026-11-17T05:06:55+00:00 (rebaseline Rb4_It2, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-03T02:32:54+00:00 to 2026-12-04T07:34:50+00:00 (6 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_It3_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 3 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_3 ;
+    backlog:hasPreviousTarget "2026-11-17T05:06:55+00:00 to 2026-11-17T14:20:46+00:00 (rebaseline Rb4_It3, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-04T07:34:50+00:00 to 2026-12-05T22:17:25+00:00 (8 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_It4_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 4 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_4 ;
+    backlog:hasPreviousTarget "2026-11-17T14:20:46+00:00 to 2026-11-18T00:43:51+00:00 (rebaseline Rb4_It4, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-05T22:17:25+00:00 to 2026-12-07T17:50:19+00:00 (9 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_It5_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 5 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_5 ;
+    backlog:hasPreviousTarget "2026-11-18T00:43:51+00:00 to 2026-11-18T11:06:56+00:00 (rebaseline Rb4_It5, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-07T17:50:19+00:00 to 2026-12-09T13:23:13+00:00 (9 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_It6_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 6 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_6 ;
+    backlog:hasPreviousTarget "2026-11-18T11:06:56+00:00 to 2026-11-18T18:02:19+00:00 (rebaseline Rb4_It6, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-09T13:23:13+00:00 to 2026-12-10T18:25:09+00:00 (6 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_It7_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of box 7 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:It4_7 ;
+    backlog:hasPreviousTarget "2026-11-18T18:02:19+00:00 to 2026-11-19T00:57:42+00:00 (rebaseline Rb4_It7, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-10T18:25:09+00:00 to 2026-12-11T23:27:05+00:00 (6 points)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_M2_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of milestone 2 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:Milestone4_M2 ;
+    backlog:hasPreviousTarget "2026-11-17T14:20:46+00:00 (rebaseline Rb4_M2, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-05T22:17:25+00:00 (end of boxes 2 and 3)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_M3_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of milestone 3 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:Milestone4_M3 ;
+    backlog:hasPreviousTarget "2026-11-18T11:06:56+00:00 (rebaseline Rb4_M3, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-09T13:23:13+00:00 (end of boxes 4 and 5)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+pcl:Rb4_M4_R13 a backlog:Rebaseline ;
+    rdfs:label "Rebaseline of milestone 4 (IP-R13)"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:rebaselines pcl:Milestone4_M4 ;
+    backlog:hasPreviousTarget "2026-11-19T00:57:42+00:00 (rebaseline Rb4_M4, IP-R9)"^^xsd:string ;
+    backlog:hasNewTarget "2026-12-11T23:27:05+00:00 (end of boxes 6 and 7)"^^xsd:string ;
+    backlog:hasRebaselineRationale "Ruling IP-R13 (Owner, 2026-12-01): what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints. Box 1's retrospective replanned three defects into box 8, which runs before box 2 because box 2's stories depend on them; the boxes chain one after another and each milestone's date is the end of the last box of its packages, so box 8 moves every later box and milestones 2 to 4. New forecast: the same effort of each box at the pace borrowed from the framework's register (0.31 delivered points per elapsed hour, median of 10 pairs of boxes, backlog_date_plan 1.5.0 --pace-from), buffer x1.5, from the forecast end of box 8 (2026-12-03T02:32:54Z). A forecast only, due on nothing (G197). The earlier base plans and rebaselines are kept unchanged."^^xsd:string ;
+    backlog:rebaselinedAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime .
+
+pcl:Score4_Execution_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, grooming step 2"@en ;
+    backlog:hasEffort 42.0 ;
+    backlog:hasScoreValue 5.1964 ;
+    backlog:hasScoreRationale "The roll-up of G229 after box 1's retrospective changed the live scores of two child epics (monitoring 3.63, enforcement 6.57): (5.33 x 6 + 5.33 x 3 + 6.57 x 3 + 3.63 x 6 + 4.27 x 3 + 6.2233 x 9 + 4.9975 x 12) / 42, each child weighted by the effort it carries as released."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_Execution_RollUp1 ;
+    backlog:rescoreDecidedBy pcl:Find_4_MeasureByOwnScript , pcl:Find_4_OwnDigestAudit , pcl:Find_4_OneLiveVersion ;
+    backlog:scoredAt "2026-12-01T07:06:00+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_Execution backlog:hasPriorityScore pcl:Score4_Execution_RollUp2 .
+
+pcl:Tool_BRSF_PipelineVerify a backlog:ToolScript ;
+    rdfs:label "backlog_pipeline_verify: the framework's check that each recorded stage digest of a lineage reproduces (packages/backlog-roadmap-framework-v*/03-tooling/backlog_pipeline_verify_v*.py, vendored)"@en ;
+    backlog:acceptsGraphPath true ;
+    backlog:scriptFileName "packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_pipeline_verify_v1_15_0.py"^^xsd:string .
+pcl:AC4_R3 backlog:measuredWithTool pcl:Tool_BRSF_PipelineVerify ;
+    backlog:measuredWithVersion "backlog_pipeline_verify: the first version the framework releases in answer to the proposal Prop4_BRSF_DomainEntity (1.15.0, vendored today, does not yet hide a domain entity)"^^xsd:string .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_3> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Completing the replanning of box 1's retrospective: the framework's verifier finds Lineage 4's own Scope, Goal, Objective and Backlog stage digests not reproducing, while IPage's own audit passed them. The cause is one domain entity added after the Scope stage closed (IPage 1.16.0) with no change record. IPage's release check, once it runs the framework's checks, cannot pass until the entity is named by an accepted change; the framework offers that route for goals, objectives and scope deliverables only, so the repair waits on IPage's proposal to the framework. It serves the release gate deliverable D10." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4_X_Done> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_3> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_3> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 1 point(s) of recorded effort; serves objective Obj4_X_Done; computed from the register at 2026-12-01T07:07:24Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_3> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_3> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Completing the replanning of box 1's retrospective: the framework's verifier finds Lineage 4's own Scope, Goal, Objective and Backlog stage digests not reproducing, while IPage's own audit passed them. The cause is one domain entity added after the Scope stage closed (IPage 1.16.0) with no change record. IPage's release check, once it runs the framework's checks, cannot pass until the entity is named by an accepted change; the framework offers that route for goals, objectives and scope deliverables only, so the repair waits on IPage's proposal to the framework. It serves the release gate deliverable D10. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul), recorded in this register as Ruling_IP13: what does not fit a sprint or is incomplete is recorded, processed in review and retrospective, and replanned into the next sprints." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Defect4_R3> .
+pcl:Appr_Lineage04_Lineage_4 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T07:07:46Z"^^xsd:dateTime .
+pcl:Del4_R1 prov:wasDerivedFrom pcl:SC_1 .
