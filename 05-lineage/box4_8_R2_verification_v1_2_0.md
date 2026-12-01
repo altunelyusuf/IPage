@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.1.0, 2026-12-01. It replaces 1.0.0, which was run before the stage revision of ruling IP-R15 and before the release check learnt to read the facts it records; 1.0.0 stays in git history (commit 6ccf454).
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.2.0, 2026-12-01. It replaces 1.1.0 (corrected after the box's independent review: the run is repeated on commit 1263c35, and the evidence line is described as it is) and 1.0.0 (run before the stage revision of ruling IP-R15); both stay in git history.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -15,7 +15,7 @@ R3 was withdrawn before it started. The stage revision of IP-R15 rebuilt Lineage
 - to record facts (`--record-facts`);
 - to check those facts where they live: a monorepo path in the monorepo clone; a path recorded with no hash as a recorded deletion; a fact of an earlier run as history, the latest run deciding.
 
-Every run below is of the release check as committed with this report, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first.
+Every run below is of the release check at commit 1263c35, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
 
 ## 1. Run on the tree
 
@@ -30,16 +30,16 @@ PASS the register conforms to the framework's shapes -- results     : 0 Violatio
 PASS Lineage02 holds clean under the current shapes
 PASS Lineage03 holds clean under the current shapes
 PASS Lineage04 holds clean under the current shapes
-PASS every recorded verification is checked by the framework's evidence bridge -- 1144 verified, 18 report(s) whose proof is the box's independent review, 69 recorded deletion(s), 6 fact(s) of earlier runs moved on since
+PASS every recorded verification is checked by the framework's evidence bridge -- 1137 verified, 18 report(s) whose proof is the box's independent review, 72 recorded deletion(s), 10 fact(s) of earlier runs moved on since
 PASS every closed stage of Lineage04 still holds what it closed on (framework's pipeline verifier) -- VERDICT     : PASS — every recorded digest reproduces and the chain is a line
 PASS every archived lineage reproduces or is in the ratchet baseline (framework's archived digest check) -- VERDICT: within the baseline
 PASS VERSION.txt has its changelog -- 1.19.5
-PASS the manifest matches -- 408 files
+PASS the manifest matches -- 411 files
 RELEASE CHECK: PASS
 ```
 
 What the output shows:
-- **The framework decides.** The evidence bridge, the pipeline verifier (Lineage 4: all five stages reproduce) and the archived digest check (Lineage 3 in IPage's ratchet baseline, Lineage 2 reproducing) all come from the vendored `packages/backlog-roadmap-framework-v5_5_42/`. IPage's own audit scripts are not called.
+- **The framework decides, with one limit.** The evidence bridge, the pipeline verifier (Lineage 4: all five stages reproduce) and the archived digest check (Lineage 3 in IPage's ratchet baseline, Lineage 2 reproducing) all come from the vendored `packages/backlog-roadmap-framework-v5_5_42/`. IPage's own audit scripts are not called. The limit is the evidence line. It accepts the 18 verification reports of box 1 that the bridge marks unverified (no command to re-run): their proof is box 1's independent review, and the bridge re-checks nothing in them. The independent reviewer of box 8 added a sentence to one and the release check still passed. So for those 18 the framework only says the file exists; it does not decide that the file is unchanged. This goes to the retrospective.
 - **One live version passes.**
 - **The release check passes.**
 
@@ -54,7 +54,7 @@ RELEASE CHECK: FAIL
 ## 3. Planted fault: a verified evidence file removed (the report of story D2)
 
 ```
-FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Ev_4_Story4_D2_Verification: spec not found at /tmp/r2ws/05-lineage/box4_1_D2_verification_v1_0_0.md; UNVERIF. Ev_4_Story4_D2: spec not found at /tmp/r2ws/05-lineage/box
+FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Ev_4_Story4_D2: spec not found at /tmp/r2ws/05-lineage/box4_1_D2_verification_v1_0_0.md; UNVERIF. Ev_4_Story4_D2_Verification: spec not found at /tmp/r2ws/05-lineage/box
 FAIL the manifest matches -- unlisted [], mismatched ['05-lineage/box4_1_D2_verification_v1_0_0.md']
 RELEASE CHECK: FAIL
 ```
