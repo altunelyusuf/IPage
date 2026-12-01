@@ -9612,3 +9612,10 @@ pcl:Ckp_4_2_2 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D10_2: Analysis a
     backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_2_Sprint_3 a backlog:StepApproval ; backlog:approvesItem pcl:It4_2 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8fff5cfd7f58892c44e7d9c2c71c4febb19f0d65743ebb3e010eab879b2c39fe" ; backlog:approvedAt "2026-12-01T13:32:38Z"^^xsd:dateTime .
+
+# Impediment raised 2026-12-01T14:35:25Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_5> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_2> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_RuleRefusal> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
+    <http://example.org/backlog#hasImpedimentStatement> "The close of box 2 is refused by the framework's derivation of external blockers: the two withdrawn stories, Cancelled, stay members of the box from its earlier planning, and their published dependency on the cancelled repair of box 8 is read as unfinished work outside the box, so the closed box is called not deployable. Neither a cancelled member nor a cancelled dependency is unfinished work; the rule refuses a correct register. The only way to satisfy it in the step would be a false membership. The way: change the rule through change management, the framework's shape, by a handover with the case kept as a probe." ;
+    <http://example.org/backlog#raisedAt> "2026-12-01T14:35:25Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
