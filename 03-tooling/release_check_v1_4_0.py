@@ -193,9 +193,9 @@ def main(write):
             r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), reg, "--workspace", ws, "-o", out], capture_output=True, text=True)
             return {l.split()[1]: l for l in r.stdout.splitlines() if l.startswith(("VERIFIED", "UNVERIF"))}
         # A fact the release check recorded (prov:wasGeneratedBy a ControlRun) is checked where it lives: a monorepo path in the monorepo
-        # clone; a changed path carries no hash, so one the bridge cannot find is a path absent now (deleted when or after it was recorded), a fact
-        # of a change and not a file to find; the line prints them as recorded deletions. A changed path of an earlier run is history: the latest
-        # run decides. A validator fact keeps its saved output, which is never changed: missing or changed, it fails, whatever run recorded it.
+        # clone. Every fact the bridge verifies counts as verified, whatever run recorded it. Of the rest: a validator fact fails (its saved
+        # output is missing or changed); a changed path of an earlier run that the bridge cannot find, or whose recorded hash no longer matches,
+        # counts as history, the latest run deciding; a changed path of the latest run that the bridge cannot find counts as a recorded deletion.
         PV, Bv = "http://www.w3.org/ns/prov#", "http://example.org/backlog#"
         fact, latest, fact_act = {}, {}, {}
         for run in _g.subjects(_r.RDF.type, _r.URIRef(Bv + "ControlRun")):
