@@ -5361,7 +5361,7 @@ pcl:Defect4_R1 a backlog:Story , backlog:Defect ;
     backlog:hasIdentifier "IPG4-F-R1"^^xsd:string ;
     backlog:hasTitle "Lineage 4's objectives are measured by stored SPARQL queries over register records, not by IPage's own script"@en ;
     backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasState backlog:InProgress ;
+    backlog:hasState backlog:Done ;
     backlog:hasEffort 5.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.8 ;
     backlog:hasPriorityScore pcl:Score4_R1 ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
@@ -5393,7 +5393,7 @@ pcl:Defect4_R2 a backlog:Story , backlog:Defect ;
     backlog:hasIdentifier "IPG4-F-R2"^^xsd:string ;
     backlog:hasTitle "IPage's release passes on the framework's own checks of its lineages"@en ;
     backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasState backlog:InProgress ;
+    backlog:hasState backlog:Done ;
     backlog:hasEffort 3.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ;
     backlog:hasPriorityScore pcl:Score4_R2 ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
@@ -5446,7 +5446,9 @@ pcl:It4_8 a backlog:Iteration ;
     backlog:hasCapacity 9.0 ;
     backlog:hasIdentifier "IPG4-BOX-8"^^xsd:string ;
     backlog:hasSprintGoal "The three defects from box 1's retrospective are repaired: every objective of Lineage 4 is read by a stored SPARQL query, IPage's release check runs the framework's own checks, and Lineage 4's sealed stages reproduce under them"@en ;
-    backlog:hasState backlog:InProgress ; backlog:iterationStart "2026-12-01T07:28:29Z"^^xsd:dateTime ;
+    backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-01T07:28:29Z"^^xsd:dateTime ;
+    backlog:iterationEnd "2026-12-01T12:34:54Z"^^xsd:dateTime ;
+    backlog:hasObservedDuration 306.4 ; backlog:hasDurationSource "Wall clock from the start of the box to its review, both taken from the register: 2026-12-01T07:28:29Z to 2026-12-01T12:34:54Z. Effort of the stories read from hasEffort, or hasCostEstimate/hasEffortEstimate when that is absent: 8.0 points." ;
     backlog:hasTitle "Box 8, package 2, before box 2: R1, R2, R3"@en .
 
 pcl:It4_2 backlog:containerDependsOn pcl:It4_8 .
@@ -5773,9 +5775,9 @@ pcl:Ceremony_4_Planning8 a backlog:SprintPlanningCeremony ; backlog:hasWorkKind 
     backlog:includesPlanningEvent pcl:Plan_4_8_Defect4_R1 , pcl:Plan_4_8_Defect4_R2 .
 pcl:Plan_4_8_Defect4_R1 a backlog:PlanningEvent ; rdfs:label "Story Defect4_R1 planned into box 8"@en ;
     backlog:plansItem pcl:Defect4_R1 ; backlog:plannedInto pcl:It4_8 ; backlog:plannedAt "2026-12-01T07:28:31Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Defect4_R1_Analysis , pcl:T_4_Defect4_R1_Design , pcl:T_4_Defect4_R1_Build , pcl:T_4_Defect4_R1_Verification , pcl:T_4_Defect4_R1_Validation .
-pcl:T_4_Defect4_R1_Analysis a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-ANALYSIS" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R1_Analysis a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-ANALYSIS" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_SystemAnalysis ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:35Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:35Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1_Analysis .
 pcl:Chk_4_8_T_Defect4_R1_Analysis a backlog:ReadinessCheck ; rdfs:label "Readiness of the analysis task of story Defect4_R1"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R1_Analysis ; backlog:readinessCheckedAt "2026-12-01T07:28:33Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R1_Analysis_AC , pcl:K_4_8_T_Defect4_R1_Analysis_Size , pcl:K_4_8_T_Defect4_R1_Analysis_Dep , pcl:K_4_8_T_Defect4_R1_Analysis_Input .
@@ -5786,9 +5788,9 @@ pcl:K_4_8_T_Defect4_R1_Analysis_Input a backlog:ReadinessCriterion ; rdfs:label 
 pcl:Ev8_T_4_Defect4_R1_Analysis_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Analysis ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:28:32Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Analysis_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Analysis ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:28:34Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Analysis_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Analysis ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:28:35Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R1_Design a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-DESIGN" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R1_Design a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-DESIGN" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_DesignDefinition ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:40Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:40Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1_Design .
 pcl:Chk_4_8_T_Defect4_R1_Design a backlog:ReadinessCheck ; rdfs:label "Readiness of the design task of story Defect4_R1"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R1_Design ; backlog:readinessCheckedAt "2026-12-01T07:28:38Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R1_Design_AC , pcl:K_4_8_T_Defect4_R1_Design_Size , pcl:K_4_8_T_Defect4_R1_Design_Dep , pcl:K_4_8_T_Defect4_R1_Design_Input .
@@ -5799,9 +5801,9 @@ pcl:K_4_8_T_Defect4_R1_Design_Input a backlog:ReadinessCriterion ; rdfs:label "N
 pcl:Ev8_T_4_Defect4_R1_Design_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Design ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:28:37Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Design_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Design ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:28:39Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Design_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Design ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:28:40Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R1_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-BUILD" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R1_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-BUILD" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Implementation ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:45Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:45Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1 .
 pcl:Chk_4_8_T_Defect4_R1 a backlog:ReadinessCheck ; rdfs:label "Readiness of the task of story Defect4_R1"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R1_Build ; backlog:readinessCheckedAt "2026-12-01T07:28:43Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R1_AC , pcl:K_4_8_T_Defect4_R1_Size , pcl:K_4_8_T_Defect4_R1_Dep , pcl:K_4_8_T_Defect4_R1_Input .
@@ -5812,9 +5814,9 @@ pcl:K_4_8_T_Defect4_R1_Input a backlog:ReadinessCriterion ; rdfs:label "No decis
 pcl:Ev8_T_4_Defect4_R1_Build_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Build ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:28:42Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Build_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Build ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:28:44Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Build_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Build ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:28:45Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R1_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R1_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-VERIFICATION" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:50Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:50Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1_Verification .
 pcl:Chk_4_8_T_Defect4_R1_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Defect4_R1"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R1_Verification ; backlog:readinessCheckedAt "2026-12-01T07:28:48Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R1_Verification_AC , pcl:K_4_8_T_Defect4_R1_Verification_Size , pcl:K_4_8_T_Defect4_R1_Verification_Dep , pcl:K_4_8_T_Defect4_R1_Verification_Input .
@@ -5825,9 +5827,9 @@ pcl:K_4_8_T_Defect4_R1_Verification_Input a backlog:ReadinessCriterion ; rdfs:la
 pcl:Ev8_T_4_Defect4_R1_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:28:47Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:28:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R1_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:28:50Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R1_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-VALIDATION" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R1_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R1-VALIDATION" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:55Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:28:55Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1_Validation .
 pcl:Chk_4_8_T_Defect4_R1_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Defect4_R1"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R1_Validation ; backlog:readinessCheckedAt "2026-12-01T07:28:53Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R1_Validation_AC , pcl:K_4_8_T_Defect4_R1_Validation_Size , pcl:K_4_8_T_Defect4_R1_Validation_Dep , pcl:K_4_8_T_Defect4_R1_Validation_Input .
@@ -5842,9 +5844,9 @@ pcl:Defect4_R1 backlog:decomposesInto pcl:T_4_Defect4_R1_Analysis , pcl:T_4_Defe
 pcl:Ev8_ST_4_Defect4_R1_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Defect4_R1 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:28:56Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Plan_4_8_Defect4_R2 a backlog:PlanningEvent ; rdfs:label "Story Defect4_R2 planned into box 8"@en ;
     backlog:plansItem pcl:Defect4_R2 ; backlog:plannedInto pcl:It4_8 ; backlog:plannedAt "2026-12-01T07:28:57Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Defect4_R2_Design , pcl:T_4_Defect4_R2_Build , pcl:T_4_Defect4_R2_Integration , pcl:T_4_Defect4_R2_Verification , pcl:T_4_Defect4_R2_Validation .
-pcl:T_4_Defect4_R2_Design a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-DESIGN" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R2_Design a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-DESIGN" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_DesignDefinition ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:01Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:01Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2_Design .
 pcl:Chk_4_8_T_Defect4_R2_Design a backlog:ReadinessCheck ; rdfs:label "Readiness of the design task of story Defect4_R2"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R2_Design ; backlog:readinessCheckedAt "2026-12-01T07:28:59Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R2_Design_AC , pcl:K_4_8_T_Defect4_R2_Design_Size , pcl:K_4_8_T_Defect4_R2_Design_Dep , pcl:K_4_8_T_Defect4_R2_Design_Input .
@@ -5855,9 +5857,9 @@ pcl:K_4_8_T_Defect4_R2_Design_Input a backlog:ReadinessCriterion ; rdfs:label "N
 pcl:Ev8_T_4_Defect4_R2_Design_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Design ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:28:58Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Design_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Design ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:29:00Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Design_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Design ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:29:01Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R2_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-BUILD" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R2_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-BUILD" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Implementation ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:06Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:06Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2 .
 pcl:Chk_4_8_T_Defect4_R2 a backlog:ReadinessCheck ; rdfs:label "Readiness of the task of story Defect4_R2"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R2_Build ; backlog:readinessCheckedAt "2026-12-01T07:29:04Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R2_AC , pcl:K_4_8_T_Defect4_R2_Size , pcl:K_4_8_T_Defect4_R2_Dep , pcl:K_4_8_T_Defect4_R2_Input .
@@ -5868,9 +5870,9 @@ pcl:K_4_8_T_Defect4_R2_Input a backlog:ReadinessCriterion ; rdfs:label "No decis
 pcl:Ev8_T_4_Defect4_R2_Build_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Build ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:29:03Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Build_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Build ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:29:05Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Build_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Build ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:29:06Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R2_Integration a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-INTEGRATION" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R2_Integration a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-INTEGRATION" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Integration ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:11Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:11Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2_Integration .
 pcl:Chk_4_8_T_Defect4_R2_Integration a backlog:ReadinessCheck ; rdfs:label "Readiness of the integration task of story Defect4_R2"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R2_Integration ; backlog:readinessCheckedAt "2026-12-01T07:29:09Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R2_Integration_AC , pcl:K_4_8_T_Defect4_R2_Integration_Size , pcl:K_4_8_T_Defect4_R2_Integration_Dep , pcl:K_4_8_T_Defect4_R2_Integration_Input .
@@ -5881,9 +5883,9 @@ pcl:K_4_8_T_Defect4_R2_Integration_Input a backlog:ReadinessCriterion ; rdfs:lab
 pcl:Ev8_T_4_Defect4_R2_Integration_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Integration ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:29:08Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Integration_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Integration ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:29:10Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Integration_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Integration ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:29:11Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R2_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R2_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-VERIFICATION" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:16Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:16Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2_Verification .
 pcl:Chk_4_8_T_Defect4_R2_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Defect4_R2"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R2_Verification ; backlog:readinessCheckedAt "2026-12-01T07:29:14Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R2_Verification_AC , pcl:K_4_8_T_Defect4_R2_Verification_Size , pcl:K_4_8_T_Defect4_R2_Verification_Dep , pcl:K_4_8_T_Defect4_R2_Verification_Input .
@@ -5894,9 +5896,9 @@ pcl:K_4_8_T_Defect4_R2_Verification_Input a backlog:ReadinessCriterion ; rdfs:la
 pcl:Ev8_T_4_Defect4_R2_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T07:29:13Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T07:29:15Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
 pcl:Ev8_T_4_Defect4_R2_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T07:29:16Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
-pcl:T_4_Defect4_R2_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-VALIDATION" ; backlog:hasState backlog:InProgress ;
+pcl:T_4_Defect4_R2_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-DEFECT4_R2-VALIDATION" ; backlog:hasState backlog:Done ;
     backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_8_Builder ; backlog:memberOfContainer pcl:It4_8 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
-    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:21Z"^^xsd:dateTime .
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T07:29:21Z"^^xsd:dateTime ; backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2_Validation .
 pcl:Chk_4_8_T_Defect4_R2_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Defect4_R2"@en ;
     backlog:checksReadinessOf pcl:T_4_Defect4_R2_Validation ; backlog:readinessCheckedAt "2026-12-01T07:29:19Z"^^xsd:dateTime ;
     backlog:hasReadinessCriterion pcl:K_4_8_T_Defect4_R2_Validation_AC , pcl:K_4_8_T_Defect4_R2_Validation_Size , pcl:K_4_8_T_Defect4_R2_Validation_Dep , pcl:K_4_8_T_Defect4_R2_Validation_Input .
@@ -8303,3 +8305,208 @@ pcl:AC4_R1 backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_4_0
 pcl:Out4_Objective2 rdfs:comment "Correction appended 2026-12-01 after box 8's eighth independent review: the current version of the design the rebuilt objectives cite is 05-lineage/box4_8_R1_design_v1_4_0.md."^^xsd:string .
 pcl:AC4_R1 backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_5_0.md"^^xsd:string ;
     rdfs:comment "Correction appended 2026-12-01 after box 8's ninth independent review: the report that counts is 05-lineage/box4_8_R1_verification_v1_5_0.md; earlier versions are in git history only."^^xsd:string .
+pcl:It4_8 rdfs:comment "Appended 2026-12-01 at the close: the box tool's opening of this box, planned in advance and opened in place, was given these paths with --allow but did not record them, so the close could not read them (box tool 3.11.0 writes the disclosure only when it creates a box). This note records what was disclosed, in the tool's own form. Disclosed at the opening: these governed files already differed from the published tree, so work on them began before the box was open: 05-lineage/box4_1_D1_design_v1_0_0.md, 05-lineage/box4_1_D1_verification_v1_0_0.md, 05-lineage/box4_1_D2_verification_v1_0_0.md, 05-lineage/box4_1_D3_analysis_v1_0_0.md, 05-lineage/box4_1_D3_verification_v1_0_0.md, 05-lineage/box4_1_D4_analysis_v1_0_0.md, 05-lineage/box4_1_D4_verification_v1_0_0.md, 05-lineage/box4_1_D5_verification_v1_0_0.md, 05-lineage/box4_1_brief_v1_0_0.txt, 05-lineage/box4_1_brief_v1_0_0.txt.frozen.json, 05-lineage/box4_1_brief_v1_1_0.txt, 05-lineage/box4_1_brief_v1_1_0.txt.frozen.json, 05-lineage/box4_1_review_v1_0_0.md, 05-lineage/box4_1_review_v1_1_0.md, 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl, 07-handover-inbox/HANDOVER_LOG.md, 07-handover-inbox/accepted/HANDOVER_course-management-session_to_IPage_page-version-follows-the-page-not-the-template_v1_0_0.md, 07-handover-inbox/accepted/HANDOVER_to_IPage_programming-subject-default-page-format_v1_0_0.md, 07-handover-inbox/pending/.gitkeep, 07-handover-inbox/pending/HANDOVER_course-management-session_to_IPage_page-version-follows-the-page-not-the-template_v1_0_0.md, 07-handover-inbox/pending/HANDOVER_to_BRSF_epic-closure-cascade_v1_0_0.md, 07-handover-inbox/pending/HANDOVER_to_IPage_programming-subject-default-page-format_v1_0_0.md."@en .
+pcl:Ev8_T_4_Defect4_R1_Analysis_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Analysis ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R1_Design_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Design ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R1_Build_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Build ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R1_Verification_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Verification ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R1_Validation_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R1_Validation ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_ST_4_Defect4_R1_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:Defect4_R1 ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev_4_Defect4_R1 a backlog:TestEvidence ; rdfs:label "The check for story Defect4_R1"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R1" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R1_verification_v1_5_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R1 ;
+    backlog:hasVerificationMethod "the criterion's checks run with the framework's measurement runner, verifier and validator on the register and copies of it, and recorded in the verification report" ;
+    backlog:verifiedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:verifiedByTool "backlog_run_measures 1.1.0, backlog_pipeline_verify 1.15.0, backlog_validate 1.22.0, the box tool's committed_lost; git" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_5_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:AC4_R1 backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_5_0.md" .
+pcl:H_4_Defect4_R1 a backlog:TestHarness ; rdfs:label "Harness for story Defect4_R1"@en ;
+    backlog:harnessFor pcl:Defect4_R1 ; backlog:hasHarnessEvidence pcl:Ev_4_Defect4_R1 ; backlog:harnessComplete true ;
+    backlog:hasRationale "the verification report and the tenth independent review (05-lineage/box4_8_review_v1_9_0.md), which re-ran the checks" .
+pcl:Demo_4_Defect4_R1 a backlog:DemoRun ; backlog:hasWorkKind backlog:WorkKind_Control ; backlog:demonstratesItem pcl:Defect4_R1 ; backlog:demonstratedAgainst pcl:AC4_R1 ; backlog:demoAt "2026-12-01T12:34:50Z"^^xsd:dateTime ;
+    backlog:hasDemoShown "all 28 rebuilt objectives read by the framework's runner from their stored SPARQL queries; planted facts move each reading; nothing published edited" ;
+    backlog:hasDemoResult "criterion holds; independent review CLOSEABLE" .
+pcl:Ev_4_Defect4_R1_Analysis a backlog:TestEvidence ; rdfs:label "The check for the analysis task of story Defect4_R1"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R1-analysis" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R1_analysis_v1_3_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R1 ;
+    backlog:hasVerificationMethod "for each of the 28 metrics, the condition and the facts that show it" ;
+    backlog:verifiedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:verifiedByTool "reading of IPage's measurement script and the register" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R1_analysis_v1_3_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R1_Design a backlog:TestEvidence ; rdfs:label "The check for the design task of story Defect4_R1"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R1-design" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R1_design_v1_4_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R1 ;
+    backlog:hasVerificationMethod "the query of each objective and the records the four file-held objectives count" ;
+    backlog:verifiedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:verifiedByTool "SPARQL queries tested with the framework's measurement runner" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R1_design_v1_4_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R1_Verification a backlog:TestEvidence ; rdfs:label "The check for the verification task of story Defect4_R1"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R1-verification" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R1_verification_v1_5_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R1 ;
+    backlog:hasVerificationMethod "each claim of the criterion checked and recorded with its result" ;
+    backlog:verifiedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:verifiedByTool "backlog_run_measures 1.1.0 on the register and planted copies" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R1_verification_v1_5_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R1_Validation a backlog:TestEvidence ; rdfs:label "The check for the validation task of story Defect4_R1"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R1-validation" ;
+    backlog:hasTestSpec "05-lineage/box4_8_review_v1_9_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R1 ;
+    backlog:hasVerificationMethod "checked the criterion and the Definition of Done against the files, the register and git; CLOSEABLE" ;
+    backlog:verifiedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:verifiedByTool "independent reviewer (fresh agent session) under the frozen brief 05-lineage/box4_8_brief_v1_9_0.txt" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_review_v1_9_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Defect4_R1 backlog:finishedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:lastAuditedAt "2026-12-01T12:34:49Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R1 ; backlog:memberOfContainer pcl:Rel_4_8 .
+pcl:Ev8_T_4_Defect4_R2_Design_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Design ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R2_Build_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Build ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R2_Integration_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Integration ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R2_Verification_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Verification ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_T_4_Defect4_R2_Validation_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Defect4_R2_Validation ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev8_ST_4_Defect4_R2_T_Complete a backlog:TransitionEvent ; backlog:transitionedItem pcl:Defect4_R2 ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_8_Builder .
+pcl:Ev_4_Defect4_R2 a backlog:TestEvidence ; rdfs:label "The check for story Defect4_R2"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R2" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R2_verification_v1_7_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R2 ;
+    backlog:hasVerificationMethod "the release check run on clean copies of the repository with planted faults, and recorded in the verification report" ;
+    backlog:verifiedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:verifiedByTool "03-tooling/release_check_v1_4_0.py calling the vendored backlog_evidence_bridge 1.1.0, backlog_pipeline_verify 1.15.0 and backlog_archived_digest_check 1.1.0; git" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_7_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:AC4_R2 backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_7_0.md" .
+pcl:H_4_Defect4_R2 a backlog:TestHarness ; rdfs:label "Harness for story Defect4_R2"@en ;
+    backlog:harnessFor pcl:Defect4_R2 ; backlog:hasHarnessEvidence pcl:Ev_4_Defect4_R2 ; backlog:harnessComplete true ;
+    backlog:hasRationale "the verification report and the tenth independent review (05-lineage/box4_8_review_v1_9_0.md), which re-ran the checks" .
+pcl:Demo_4_Defect4_R2 a backlog:DemoRun ; backlog:hasWorkKind backlog:WorkKind_Control ; backlog:demonstratesItem pcl:Defect4_R2 ; backlog:demonstratedAgainst pcl:AC4_R2 ; backlog:demoAt "2026-12-01T12:34:52Z"^^xsd:dateTime ;
+    backlog:hasDemoShown "the release check passes on the tree using the framework's own checks; a tampered stage digest, a removed evidence file and a changed saved validator output each make it fail" ;
+    backlog:hasDemoResult "criterion holds; independent review CLOSEABLE" .
+pcl:Ev_4_Defect4_R2_Design a backlog:TestEvidence ; rdfs:label "The check for the design task of story Defect4_R2"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R2-design" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R2_design_v1_1_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R2 ;
+    backlog:hasVerificationMethod "which framework check replaces each audit script, and how archived lineages are read" ;
+    backlog:verifiedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:verifiedByTool "reading of the release check, IPage's two audit scripts and the framework's tools" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R2_design_v1_1_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R2_Integration a backlog:TestEvidence ; rdfs:label "The check for the integration task of story Defect4_R2"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R2-integration" ;
+    backlog:hasTestSpec "03-tooling/release_check_v1_4_0.py" ;
+    backlog:attestsCriterion pcl:AC4_R2 ;
+    backlog:hasVerificationMethod "the framework read from the vendored copy; its bridge, verifier and archived digest check decide" ;
+    backlog:verifiedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:verifiedByTool "the vendored framework tools called from the release check" ;
+    backlog:satisfiedByArtifact "03-tooling/release_check_v1_4_0.py" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R2_Verification a backlog:TestEvidence ; rdfs:label "The check for the verification task of story Defect4_R2"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R2-verification" ;
+    backlog:hasTestSpec "05-lineage/box4_8_R2_verification_v1_7_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R2 ;
+    backlog:hasVerificationMethod "each claim of the criterion checked and recorded with its result" ;
+    backlog:verifiedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:verifiedByTool "the release check on clean copies with planted faults" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_7_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Ev_4_Defect4_R2_Validation a backlog:TestEvidence ; rdfs:label "The check for the validation task of story Defect4_R2"@en ;
+    backlog:evidenceVerified true ; backlog:hasTestId "Defect4_R2-validation" ;
+    backlog:hasTestSpec "05-lineage/box4_8_review_v1_9_0.md" ;
+    backlog:attestsCriterion pcl:AC4_R2 ;
+    backlog:hasVerificationMethod "checked the criterion and the Definition of Done against the files, the register and git; CLOSEABLE" ;
+    backlog:verifiedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:verifiedByTool "independent reviewer (fresh agent session) under the frozen brief 05-lineage/box4_8_brief_v1_9_0.txt" ;
+    backlog:satisfiedByArtifact "05-lineage/box4_8_review_v1_9_0.md" ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Defect4_R2 backlog:finishedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:lastAuditedAt "2026-12-01T12:34:51Z"^^xsd:dateTime ; backlog:hasEvidence pcl:Ev_4_Defect4_R2 ; backlog:memberOfContainer pcl:Rel_4_8 .
+pcl:Run_4_8_Validate a backlog:ControlRun ; backlog:runOfActivity pcl:Act_4_8_Validate ; backlog:ranAt "2026-12-01T12:34:53Z"^^xsd:dateTime ;
+    backlog:hasRunResult "both repairs' criteria hold; ten independent reviews; findings carried to the retrospective" .
+pcl:Review_4_8 a backlog:SprintReviewCeremony ; backlog:hasWorkKind backlog:WorkKind_Closure ;
+    backlog:ceremonyFor pcl:It4_8 ; backlog:heldAt "2026-12-01T12:34:54Z"^^xsd:dateTime ; backlog:reviewsCeremony pcl:Ceremony_4_Planning8 ;
+    backlog:closesIteration pcl:It4_8 ; backlog:closesStory pcl:Defect4_R1 , pcl:Defect4_R2 ; backlog:flagsForCarryOver pcl:Defect4_R3 .
+pcl:Rel_4_8 a backlog:DeploymentUnit ;
+    backlog:hasIdentifier "4-REL-8" ; backlog:hasTitle "Box 8 of Lineage 4: objectives measured natively, release check on the framework's own checks" ;
+    backlog:hasState backlog:Done ; backlog:hasDeploymentDate "2026-12-01T12:34:55Z"^^xsd:dateTime ;
+    backlog:deploysFrom pcl:It4_8 ; backlog:deploysItem pcl:Defect4_R1 , pcl:Defect4_R2 ;
+    backlog:decidedBy backlog:Builder ; backlog:hasSelectionBasis backlog:Sel_Committed ; backlog:belongsToLineage pcl:Lineage04 .
+pcl:Find_4_ReviewLoop a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "ten reviews were needed: the box's reports carried many descriptive sentences written from intent, and a repair corrected the named phrase but not the sentences next to it" ;
+    backlog:hasRemedy "write reports short and from run output only; after any correction re-read the whole paragraph and recompute every number from the register before the next review" .
+pcl:Find_4_FrameworkFirst a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "two blocked repairs were sent to the framework before checking Lineage 4's own change routes; the Owner asked why (ruling IP-R15) and a stage revision repaired both" ;
+    backlog:hasRemedy "before asking the framework, check the lineage's own routes (change request, stage revision) with a test drive" .
+pcl:Find_4_WrongObjectiveLink a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "R2 and R3 were linked to the objective X_Done, which counts D16, though they serve D10 (X_Rules); corrections reached only the records each reviewer named" ;
+    backlog:hasRemedy "when correcting a link, query every record that carries it and correct all in one step" .
+pcl:Find_4_GateNoReCheck a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "a gate objective is read as met from its Done story; no probe re-runs at a release, so a gate that stops refusing would still read as met" ;
+    backlog:hasRemedy "regroom the gate stories D7 to D19 so each criterion asks its probe to run in the release check at every release" .
+pcl:Find_4_ReportsUnhashed a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "the release check accepts box 1's 18 verification reports on existence only; the bridge re-runs nothing for them and no hash is recorded" ;
+    backlog:hasRemedy "record a content hash on each box report's evidence at the close, so the bridge can detect a changed report" .
+pcl:Find_4_RetractedPointers a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "after the stage revision the scope statement and the 28 goals still point to the retracted outputs; re-pointing them edits published statements" ;
+    backlog:hasRemedy "record the re-pointing with the framework's chain revision record at the next release boundary, as a groomed item" .
+pcl:Find_4_OrderCheckFails a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "the framework's order check already failed on Lineage 4 before this box: stage outputs name releases in words, and the epics appear before the Backlog output" ;
+    backlog:hasRemedy "taken up by story D7 (the order check in the gate), groomed with this finding" .
+pcl:Find_4_CriteriaNameScript a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "the criteria of the open stories D6 to D19 still name IPage's own measurement script, which the Definition of Done forbids" ;
+    backlog:hasRemedy "regroom each story's criterion to the stored queries when its box is planned" .
+pcl:Find_4_ContainmentUnread a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "the containment objective rose to 308 files through releases 1.19.4 and 1.19.5 unread, because no release measured it" ;
+    backlog:hasRemedy "the release check records the facts at each release and the objectives are read by the framework's runner before the release" .
+pcl:Find_4_ReportVersionLinks a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "the repairs' criteria name every version of their reports; which one counts is said only in comments" ;
+    backlog:hasRemedy "name only the current report, with a link that marks the earlier versions as replaced" .
+pcl:Find_4_Esc8_1 a backlog:RetrospectiveFinding ;
+    backlog:hasFindingScope backlog:Scope_LineageLocal ;
+    backlog:relatesToWorkItem pcl:Defect4_R1 ;
+    backlog:hasRootCause "obstacle Imp_4_2: open 6.0 h, Imp_ToolFault" ;
+    backlog:hasRemedy "Open: raised by the overseer and not answered in this box." .
+pcl:Retro_4_8 a backlog:SprintRetrospective ; backlog:hasWorkKind backlog:WorkKind_Closure ;
+    backlog:followsReview pcl:Review_4_8 ; backlog:heldAt "2026-12-01T12:34:56Z"^^xsd:dateTime ; backlog:producesFinding pcl:Find_4_ReviewLoop , pcl:Find_4_FrameworkFirst , pcl:Find_4_WrongObjectiveLink , pcl:Find_4_GateNoReCheck , pcl:Find_4_ReportsUnhashed , pcl:Find_4_RetractedPointers , pcl:Find_4_OrderCheckFails , pcl:Find_4_CriteriaNameScript , pcl:Find_4_ContainmentUnread , pcl:Find_4_ReportVersionLinks , pcl:Find_4_Esc8_1 .
+pcl:Obs_4_Obj4v2_Mission_B8 a backlog:MetricObservation ; rdfs:label "After box 8: Obj4v2_Mission"@en ;
+    backlog:observesMetric pcl:Metric4_Mission ; backlog:observationFor pcl:Obj4v2_Mission ; backlog:hasObservedValue 15.0 ; backlog:observedAt "2026-12-01T12:34:53Z"^^xsd:dateTime ;
+    backlog:hasObservationMethod "read by the framework's measurement runner (backlog_run_measures 1.1.0) from the stored query on the register; agrees with the tenth independent review (05-lineage/box4_8_review_v1_9_0.md)" .
+pcl:Obs_4_Obj4v2_X_Rules_B8 a backlog:MetricObservation ; rdfs:label "After box 8: Obj4v2_X_Rules"@en ;
+    backlog:observesMetric pcl:Metric4_X_Rules ; backlog:observationFor pcl:Obj4v2_X_Rules ; backlog:hasObservedValue 1.0 ; backlog:observedAt "2026-12-01T12:34:53Z"^^xsd:dateTime ;
+    backlog:hasObservationMethod "read by the framework's measurement runner (backlog_run_measures 1.1.0) from the stored query on the register; agrees with the tenth independent review" .
+pcl:Obs_4_Obj4v2_X_Done_B8 a backlog:MetricObservation ; rdfs:label "After box 8: Obj4v2_X_Done"@en ;
+    backlog:observesMetric pcl:Metric4_X_Done ; backlog:observationFor pcl:Obj4v2_X_Done ; backlog:hasObservedValue 1.0 ; backlog:observedAt "2026-12-01T12:34:53Z"^^xsd:dateTime ;
+    backlog:hasObservationMethod "read by the framework's measurement runner (backlog_run_measures 1.1.0) from the stored query on the register; linked to R2 by mistake (corrected in the register); agrees with the tenth independent review" .
+pcl:Session_4_8_Verifier a prov:Agent ; rdfs:label "Independent reviewer 10, a fresh agent session"@en .
+pcl:Grant_4_8_Verifier a agsys:AccessGrant ; agsys:grantedBy pcl:Run_4_8_Builder ; agsys:viaRoute pcl:AccessRoute_FileSystem ; agsys:grantedPlace "the governed files and the register of the package, as the builder left them when the brief was fixed" ; agsys:grantMode "read-only" ; agsys:grantedAt "2026-12-01T12:23:37Z"^^xsd:dateTime .
+pcl:Run_4_8_Builder prov:actedOnBehalfOf backlog:Executor_YusufAltunel .
+pcl:Plan_4_8_Verifier a agsys:VerificationPlan ; agsys:hasPlanDigest "883efdc46d467a54ac689f295f3f2a8d79ec3cf91d10f6e559d98960a6246ec5" ; rdfs:comment "The brief given to the verifying agent, fixed by its digest before the agent started."@en .
+pcl:Config_4_8_Verifier a agsys:AgentConfiguration ; agsys:isConfigurationOf pcl:Exec_Verifier ; agsys:recordedAt "2026-12-01T12:23:37Z"^^xsd:dateTime ; agsys:hasConfigurationItem pcl:CfgItem_4_8_Brief , pcl:CfgItem_4_8_Model .
+pcl:CfgItem_4_8_Brief a agsys:ConfigurationItem ; agsys:hasItemKind "brief" ; agsys:hasItemValue "sha256 883efdc46d467a54ac689f295f3f2a8d79ec3cf91d10f6e559d98960a6246ec5" .
+pcl:CfgItem_4_8_Model a agsys:ConfigurationItem ; agsys:hasItemKind "model" ; agsys:hasItemValue "claude-opus-5-5" .
+pcl:Run_4_8_Overseer a backlog:ExecutorInstance , backlog:Executor_SingleAgent ; backlog:instanceOf pcl:Exec_Overseer ; backlog:instantiatedFromVersion "3.6.0" ; backlog:instantiatedAt "2026-12-01T12:34:47Z"^^xsd:dateTime; rdfs:comment "the agent monitor ran and its escalation list was not empty (exit 1); each item is a finding of this box."@en .
+pcl:Run_4_8_Verifier a backlog:ExecutorInstance , backlog:Executor_SingleAgent ; backlog:instanceOf pcl:Exec_Verifier ; backlog:instantiatedFromVersion "Config_4_8_Verifier" ; backlog:instantiatedAt "2026-12-01T12:23:51Z"^^xsd:dateTime; agsys:startedInWay pcl:StartWay_Request ; agsys:startedUnderGrant pcl:Grant_4_8_Verifier ; agsys:followsPlan pcl:Plan_4_8_Verifier ; agsys:executedBy pcl:Session_4_8_Verifier ; agsys:placeUnchanged false ; rdfs:comment "Reviewed by Independent reviewer 10, a fresh agent session; the review is kept in a file of the package."@en .
+pcl:Run_4_8_Approver a backlog:ExecutorInstance , backlog:Executor_SingleAgent ; backlog:instanceOf pcl:Exec_Approver ; backlog:instantiatedFromVersion "3.6.0" ; backlog:instantiatedAt "2026-12-01T12:34:48Z"^^xsd:dateTime .
+pcl:It4_8 backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver ; backlog:integrityLevel 2 .
+pcl:Rel_4_8 backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver ; backlog:integrityLevel 2 .
+pcl:Defect4_R1 backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R1_Analysis backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R1_Design backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R1_Build backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R1_Verification backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R1_Validation backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:Defect4_R2 backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R2_Design backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R2_Build backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R2_Integration backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R2_Verification backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:T_4_Defect4_R2_Validation backlog:overseenBy pcl:Run_4_8_Overseer ; backlog:verifiedBy pcl:Run_4_8_Verifier ; backlog:approvedBy pcl:Run_4_8_Approver .
+pcl:Appr_Defect4_R1_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Defect4_R1 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "47b13ce9e3159d3f67ebe579b5b2dcc5515d5e6cfaa8d990563bbaac20c0b564" ; backlog:approvedAt "2026-12-01T12:35:23Z"^^xsd:dateTime .
+pcl:Appr_Defect4_R2_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Defect4_R2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "9f831189b9eaeaba565d86421f30137922ac330bda24cd3a93b4953c1cf53f0b" ; backlog:approvedAt "2026-12-01T12:35:24Z"^^xsd:dateTime .
+pcl:Appr_It4_8_Sprint_5 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step close: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "9f210de9631a089da358aff7b53e8b940239445f5758dd144bbdc0fdc05a935f" ; backlog:approvedAt "2026-12-01T12:35:25Z"^^xsd:dateTime .
