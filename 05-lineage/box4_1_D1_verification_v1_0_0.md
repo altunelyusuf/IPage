@@ -13,3 +13,5 @@ Lineage 4 (Governance), box 1. Verification task of story D1. Written 2026-12-01
 | 5 | Nothing of the framework was changed | yes: no commit in the framework's repository from this box |
 
 Design followed: `05-lineage/box4_1_D1_design_v1_0_0.md`. Result: the criterion holds.
+
+**Correction, 2026-12-01 (after the first independent review).** Check 3 above says the pending folder "is empty and absent from the tree ... senders create it when they deliver". That stopped being true with commit 0a216f2, which restored `07-handover-inbox/pending/` (with an empty `.gitkeep`). IPage's README documents the folder as where senders deliver, and a session may not leave another session to create IPage's folders. The criterion still holds: the pending folder holds no copy of the hand-over.
