@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.4.0, 2026-12-01. It replaces 1.3.0, 1.2.0, 1.1.0 and 1.0.0, all in git history. 1.4.0 follows box 8's fourth independent review, which found two descriptions of the release check false; both are corrected here and in the release check's own description. The runs of sections 1 to 3a are those of 1.3.0, on commit c6842ca; the change since (descriptions, and an output saved only when facts name it) is checked in section 4.
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.5.0, 2026-12-01. It replaces 1.4.0 and the earlier versions, all in git history. 1.5.0 follows box 8's fifth independent review, which found section 4 of 1.4.0 false; section 4 is rewritten, and the release check's description and counts were corrected in commit d5498e6. The runs of sections 2 to 3a are those of 1.3.0, on commit c6842ca; section 4 holds the runs on d5498e6.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -71,15 +71,27 @@ RELEASE CHECK: FAIL
 
 In every case the manifest line fails as well, because the copy's files changed after the manifest was written. The line that names the fault is the one the criterion asks for.
 
-## 4. Saved validator outputs (corrected in 1.4.0)
+## 4. Saved validator outputs (rewritten in 1.5.0)
 
-Version 1.3.0 said the manifest catches a tampered output of a validate run that found nothing. That is false: a release writes the manifest before its check, so the manifest takes the tampered file as it is. The fourth review showed it, removing an output that no fact named, and the release check passed.
+1.3.0 said the manifest catches a tampered output of a validate run that found nothing. That was false: a release writes the manifest before its check, so the manifest takes a tampered file as it is.
 
-The fix is in the recorder. It now saves the validator's output only when there are findings, so every saved output is one that a validator fact names, and the bridge fails it when it is missing or changed (section 3a). The two outputs saved by earlier runs that found nothing (validate_20261201T082304Z.txt, validate_20261201T083221Z.txt) named no fact, and they leave the tree. The changes run that listed them sees them as recorded deletions. The release check on a clean clone of commit 1c14db2, manifest written first, prints:
+The fix is in the recorder: it now saves the validator's output only when there are findings, so every saved output is one that validator facts name. The bridge fails such an output when it is missing or changed, whatever run recorded it.
+
+The two outputs saved earlier by runs that found nothing (`validate_20261201T082304Z.txt`, `validate_20261201T083221Z.txt`) were named by no validator fact. They were named by three changed-path facts of the changes runs: `Run4_changes_20261201T082304Z_e48` (with a hash, from the earlier recorder), and `Run4_changes_20261201T083221Z_e49` and `_e50` (no hash). The two outputs left the tree. The fact of the earlier run now counts as history; the two of the latest changes run count as recorded deletions.
+
+Run on a clean clone of commit d5498e6, manifest written first:
 
 ```
-PASS every recorded verification is checked by the framework's evidence bridge -- 1134 verified, 18 report(s) whose proof is the box's independent review, 74 recorded deletion(s), 11 fact(s) of earlier runs moved on since
+PASS every recorded verification is checked by the framework's evidence bridge -- 1134 verified, 18 report(s) whose proof is the box's independent review, 27 recorded deletion(s), 58 fact(s) of earlier runs moved on since
 RELEASE CHECK: PASS
+```
+
+The same clone with one line added to `validate_20261201T081855Z.txt`, a saved output that validator facts name:
+
+```
+FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. Run4_validate_20261201T081855Z_e13: hash mismatch: recorded 8543076b3bce26dd, actual 06f7e58e4103e527; UNVERIF. Run4_validate_202
+FAIL the manifest matches -- unlisted [], mismatched ['05-lineage/release_facts/validate_20261201T081855Z.txt']
+RELEASE CHECK: FAIL
 ```
 
 ## 5. Verdict

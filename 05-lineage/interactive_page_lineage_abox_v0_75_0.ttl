@@ -8284,3 +8284,6 @@ pcl:CR_3 rdfs:comment "Correction appended 2026-12-01 after box 8's third indepe
 pcl:AC4_R2 backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_3_0.md"^^xsd:string .
 pcl:AC4_R2 backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_4_0.md"^^xsd:string ;
     rdfs:comment "Correction appended 2026-12-01 after box 8's fourth independent review: of the reports this criterion names, the one that counts is the latest, 05-lineage/box4_8_R2_verification_v1_4_0.md; the earlier versions are in git history only."^^xsd:string .
+pcl:AC4_R2 backlog:satisfiedByArtifact "05-lineage/box4_8_R2_verification_v1_5_0.md"^^xsd:string ;
+    rdfs:comment "Correction appended 2026-12-01 after box 8's fifth independent review: the report that counts is now 05-lineage/box4_8_R2_verification_v1_5_0.md; every earlier version is in git history only."^^xsd:string .
+pcl:Out4_Objective2 rdfs:comment "Note appended 2026-12-01 after box 8's fifth independent review: the rebuilt objectives' rationale cites the design 05-lineage/box4_8_R1_design_v1_0_0.md; its current version is 05-lineage/box4_8_R1_design_v1_1_0.md, which describes what was built and copies each stored query from the register (1.0.0 is in git history)."^^xsd:string .
