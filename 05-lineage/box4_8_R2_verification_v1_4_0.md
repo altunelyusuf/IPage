@@ -75,7 +75,12 @@ In every case the manifest line fails as well, because the copy's files changed 
 
 Version 1.3.0 said the manifest catches a tampered output of a validate run that found nothing. That is false: a release writes the manifest before its check, so the manifest takes the tampered file as it is. The fourth review showed it, removing an output that no fact named, and the release check passed.
 
-The fix is in the recorder. It now saves the validator's output only when there are findings, so every saved output is one that a validator fact names, and the bridge fails it when it is missing or changed (section 3a). The two outputs saved by earlier runs that found nothing (validate_20261201T082304Z.txt, validate_20261201T083221Z.txt) named no fact, and they leave the tree. The changes run that listed them sees them as recorded deletions.
+The fix is in the recorder. It now saves the validator's output only when there are findings, so every saved output is one that a validator fact names, and the bridge fails it when it is missing or changed (section 3a). The two outputs saved by earlier runs that found nothing (validate_20261201T082304Z.txt, validate_20261201T083221Z.txt) named no fact, and they leave the tree. The changes run that listed them sees them as recorded deletions. The release check on a clean clone of commit 1c14db2, manifest written first, prints:
+
+```
+PASS every recorded verification is checked by the framework's evidence bridge -- 1134 verified, 18 report(s) whose proof is the box's independent review, 74 recorded deletion(s), 11 fact(s) of earlier runs moved on since
+RELEASE CHECK: PASS
+```
 
 ## 5. Verdict
 
