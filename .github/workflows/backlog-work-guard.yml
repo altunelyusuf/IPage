@@ -21,8 +21,8 @@ jobs:
           case "$RANGE" in 000000*) RANGE="${{ github.sha }}";; esac
           # v1.1.0 (G119): the guard that judges a range is the one that was in the repository BEFORE it, so a commit that
           # edits the vendored tools cannot judge itself. A range that installs the guard is judged by the tip's.
-          BASE="${RANGE%%..*}"; TOOL="packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_work_guard_v1_6_0.py"
-          if [ "$BASE" != "$RANGE" ] && git cat-file -e "$BASE:packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_work_guard_v1_6_0.py" 2>/dev/null; then
-            mkdir -p ../guardbase && git archive "$BASE" packages/backlog-roadmap-framework-v5_5_42/03-tooling | tar -x -C ../guardbase && TOOL="../guardbase/packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_work_guard_v1_6_0.py"
+          BASE="${RANGE%%..*}"; TOOL="packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_work_guard_v1_6_0.py"
+          if [ "$BASE" != "$RANGE" ] && git cat-file -e "$BASE:packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_work_guard_v1_6_0.py" 2>/dev/null; then
+            mkdir -p ../guardbase && git archive "$BASE" packages/backlog-roadmap-framework-v5_5_49/03-tooling | tar -x -C ../guardbase && TOOL="../guardbase/packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_work_guard_v1_6_0.py"
           fi
           python3 "$TOOL" --config .backlog-guard.json range "$RANGE"
