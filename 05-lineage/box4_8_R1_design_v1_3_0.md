@@ -1,14 +1,14 @@
 # Box 8, defect R1 — design: the stored query of each of Lineage 4's 28 objectives
 
-IPage, Lineage 4 (Governance), box 8, design task of defect R1. Version 1.2.0, 2026-12-01 (earlier versions in git history). It builds on the analysis `05-lineage/box4_8_R1_analysis_v1_1_0.md`. 1.1.0 follows box 8's fifth independent review: sections 3 and 4 describe what was built, and section 2's queries are those the rebuilt objectives carry (a cancelled story no longer counts).
+IPage, Lineage 4 (Governance), box 8, design task of defect R1. Version 1.3.0, 2026-12-01 (earlier versions in git history). 1.3.0 follows box 8's seventh review: the rule for a met deliverable and its filter block now leave Cancelled stories out, as the stored queries do. It builds on the analysis `05-lineage/box4_8_R1_analysis_v1_3_0.md`. 1.1.0 follows box 8's fifth independent review: sections 3 and 4 describe what was built, and section 2's queries are those the rebuilt objectives carry (a cancelled story no longer counts).
 
 ## 1. Two shared rules
 
-**A deliverable is met** when at least one story that is not Cancelled satisfies it and every such story is Done; a Cancelled story is not counted. The repairs R1–R3 are typed as stories, so they count. Epics are not read, because their stories decide. As a SPARQL filter on `?d`:
+**A deliverable is met** when at least one story that is not Cancelled satisfies it and every such story is Done; a Cancelled story is not counted. The repairs R1–R3 are typed as stories, so R1 and R2 count; R3, Cancelled, does not. Epics are not read, because their stories decide. As a SPARQL filter on `?d`:
 
 ```sparql
-FILTER ( NOT EXISTS { ?s0 a backlog:Story ; backlog:satisfiesDeliverable ?d }
-      || EXISTS { ?s a backlog:Story ; backlog:satisfiesDeliverable ?d . FILTER NOT EXISTS { ?s backlog:hasState backlog:Done } } )
+FILTER ( NOT EXISTS { ?s0 a backlog:Story ; backlog:satisfiesDeliverable ?d . FILTER NOT EXISTS { ?s0 backlog:hasState backlog:Cancelled } }
+      || EXISTS { ?s a backlog:Story ; backlog:satisfiesDeliverable ?d . FILTER NOT EXISTS { ?s backlog:hasState backlog:Done } FILTER NOT EXISTS { ?s backlog:hasState backlog:Cancelled } } )
 ```
 
 **Weights.** A figure counts checks, and D12 carries two (the monitoring report and its route to correction), so each deliverable has a weight. The queries of the gate and hand-over objectives sum the weights of the deliverables not met, with `VALUES (?d ?w)`; an empty sum reads 0. Lifecycle, Roadmap, Mission, Branches and the four objectives of section 3 count in other ways, shown in their queries.
@@ -208,7 +208,7 @@ Each release records the facts first; the objective's query counts the records. 
   - Validate facts (one per validator violation and per live lineage not holding clean) point at the validator output saved in `05-lineage/release_facts/` and carry its SHA-256. The output is saved only when there are findings.
   - Changes facts: one per path changed since Lineage 4 opened (`git diff dcb3e70` and untracked files).
   - Outside facts: one per Ontologies monorepo path changed since 2026-11-08T13:05Z by a commit IPage's session authored. Such a commit's subject opens as IPage's hand-over, reply or withdrawal commits do; the commit is kept on the fact.
-  - Changes and outside facts carry no hash. A changed path is a fact of a change, not a delivered file. The first two recordings, before this was settled, hashed them.
+  - Changes and outside facts carry no hash. A changed path is a fact of a change, not a delivered file. The first recordings, before this was settled, hashed some of them: the changes facts of the 08:18 and 08:23 runs, and the outside facts of the 08:18 run whose file existed.
 - **Queries.** Each counts `COUNT(DISTINCT ?e)` over the evidence of the latest run serving the objective, grouped by that run. With no run there is no row, and the runner refuses rather than print 0.
   - Contained filters with `STRSTARTS` on the places Lineage 4's work lives in.
   - Product filters on the product places.

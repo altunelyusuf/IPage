@@ -1,6 +1,6 @@
 # Box 8, defect R1 — analysis: what each of Lineage 4's 28 objectives counts, and which records show it
 
-IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.2.0, 2026-12-01 (earlier versions in git history). This is a dated account of the analysis as it stood at 07:35 UTC, before the stage revision of ruling IP-R15; sections 3 and 4 say so where the state has changed since, and section 5 carries the corrections of the box's reviews.
+IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.3.0, 2026-12-01 (earlier versions in git history). This whole analysis is a dated account of the state at 07:35 UTC, before the stage revision of ruling IP-R15: its present tense, from section 1's "What is measured today" on, is that moment's present. Sections 3 and 4 add dated notes where the state has changed since; section 5 carries the corrections of the box's reviews.
 Read on the register `05-lineage/interactive_page_lineage_abox_v0_75_0.ttl` (branch lineage4-work), with BRSF 5.5.42 vendored in `packages/backlog-roadmap-framework-v5_5_42/`.
 
 ## 1. What is measured today, and why it must change
@@ -55,7 +55,7 @@ The script lists folder names. The register holds the same fact as the Done stor
 | Roadmap | deliverable | 1 when no lineage is at Opened with an ordinal above 4 and a mission | `hasLineageStatus`, `lineageOrdinal`, `lineageForMission` |
 | Mission | deliverable | Handovers + Lifecycle + Roadmap + Execution | its metric's label: deliverables of the Governance lineage's scope not met; `Scope4 requiresDeliverable` |
 
-Mission's label says "deliverables of the scope not met", while the script sums its children's figures. The sum counts D12 twice (through X_Monitor) and adds the count of held lineages, so the two readings differ. A query over `requiresDeliverable` reads what the label says. Since 2026-12-01 the scope holds 20 deliverables (Del4_R1 added through the scope change of the replanning). So the first native reading is not comparable with the last recorded one, 14, taken on 19 deliverables by the script's sum. The verification states both.
+Mission's label says "deliverables of the scope not met", while the script sums its children's figures. The sum counts D12 twice (through X_Monitor) and adds the count of held lineages, so the two readings differ. A query over `requiresDeliverable` reads what the label says. Since 2026-12-01 the scope holds 20 deliverables (Del4_R1 added through the scope change of the replanning). So the first native reading is not comparable with the last recorded one, 14, taken on 19 deliverables by the script's sum. The design's table states both readings (design, section 2).
 
 ### 2.4 Branches (1 objective): facts in the register
 

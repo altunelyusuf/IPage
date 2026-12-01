@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.6.0, 2026-12-01. It replaces 1.5.0 and the earlier versions, all in git history; 1.6.0 corrects which commit each run was made on (box 8's sixth review). 1.5.0 followed the fifth review, which found section 4 of 1.4.0 false; section 4 was rewritten, and the release check's description and counts were corrected in commit d5498e6.
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.7.0, 2026-12-01. It replaces 1.6.0 and the earlier versions, all in git history; 1.7.0 states the release check's rule for recorded facts as its code applies it (box 8's seventh review). The runs of sections 1 to 3a are at commit c6842ca and those of section 4 at commit d5498e6.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -13,7 +13,7 @@ R3 was withdrawn before it started. The stage revision of IP-R15 rebuilt Lineage
 
 **Built.** `03-tooling/release_check_v1_4_0.py` and `05-lineage/archived_digest_baseline_v1_0_0.txt`. In this box the release check also learnt two things for R1:
 - to record facts (`--record-facts`);
-- to check those facts where they live: a monorepo path in the monorepo clone. A validator fact, of whatever run, fails when its saved output is missing or changed. A changed path of the latest run that cannot be found is a recorded deletion. A changed path of an earlier run is history, whatever its hash says, the latest run deciding.
+- to check those facts where they live: a monorepo path in the monorepo clone. Every fact the bridge verifies counts as verified, whatever run recorded it. Of the rest: a validator fact fails (its saved output is missing or changed); a changed path of an earlier run that the bridge cannot find, or whose recorded hash no longer matches, counts as history, the latest run deciding; a changed path of the latest run that the bridge cannot find counts as a recorded deletion.
 
 The runs of sections 1 to 3a are of the release check at commit c6842ca; those of section 4 are at commit d5498e6. Each is on a copy of the repository at its commit, with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
 

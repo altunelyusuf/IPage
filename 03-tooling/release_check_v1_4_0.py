@@ -25,9 +25,9 @@ v1.3.0 (2026-11-08): the evidence and digest audits are found by their name patt
 v1.4.0 (2026-12-01, Lineage 4 box 8, defect R2): the framework decides, not IPage's own scripts. The framework is read from the vendored copy
 (packages/backlog-roadmap-framework-v*, the newest), BRSF_ROOT overriding. Evidence: backlog_evidence_bridge on the live register. A verification
 report with no command (the box tool's report, proven by the box's independent review) is accepted and printed as such. Of the facts this
-script records (--record-facts): a validator fact, of whatever run, fails when its saved output is missing or changed; a changed path of the
-latest run that cannot be found is printed as a recorded deletion; a changed path of an earlier run is history, whatever its hash says, the
-latest run deciding. Any other missing spec or artifact, or hash that does not match, fails. Stage digests: backlog_pipeline_verify --lineage on the live register and the archive for
+script records (--record-facts): every fact the bridge verifies counts as verified, whatever run recorded it. Of the rest: a validator fact
+fails (its saved output is missing or changed); a changed path of an earlier run that the bridge cannot find, or whose recorded hash no longer
+matches, counts as history, the latest run deciding; a changed path of the latest run that the bridge cannot find counts as a recorded deletion. Any other missing spec or artifact, or hash that does not match, fails. Stage digests: backlog_pipeline_verify --lineage on the live register and the archive for
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
