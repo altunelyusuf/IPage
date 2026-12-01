@@ -1,0 +1,40 @@
+Brief for the second independent review of box 1 of Lineage 4 (IPage's Governance lineage)
+
+You review work you did not do. You were not part of building it, and you are not the first reviewer. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_1_review_v1_1_0.md
+Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push, checkout, revert).
+
+WHERE THINGS ARE
+- Repository /home/claude/ipage, branch lineage4-work.
+- Register: 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl. Prefix pcl: = http://example.org/rdodi/page-conditions-lineage#; backlog: = http://example.org/backlog#.
+- Archive: 05-lineage/archive/interactive_page_lineage_abox_archive_v1_2_0.ttl.
+- The framework's tools, vendored: packages/backlog-roadmap-framework-v5_5_42/03-tooling/.
+- The framework's repository (read only): /home/claude/ontologies/backlog-roadmap-framework/.
+- Box 1 opened 2026-12-01T05:50:16Z with stories pcl:Story4_D1 to pcl:Story4_D5.
+- The first review: 05-lineage/box4_1_review_v1_0_0.md. Its first brief: 05-lineage/box4_1_brief_v1_0_0.txt.
+
+WHAT TO JUDGE
+1. The repairs made after the first review. Read `git log --stat 1589a82..HEAD` and the diffs:
+   - the revert of commit 19eb609, which had replaced seven committed measurement queries;
+   - the restored folder 07-handover-inbox/pending/;
+   - the corrected D5 report (05-lineage/box4_1_D5_verification_v1_0_0.md);
+   - the impediment pcl:Imp_4_1, raised and cleared;
+   - the rulings pcl:Ruling_IP12 and pcl:Ruling_IP13.
+   For each defect of the first review, say whether it is repaired, still open, or to be carried as a finding to the retrospective. A finding carried to the retrospective is acceptable under the Owner's ruling IP-R13; a false claim left standing is not.
+2. Each story's acceptance criterion (pcl:AC4_D1 to pcl:AC4_D5) against its artifact (backlog:satisfiedByArtifact), checked yourself against the files, the register and git. Do not trust the reports. For D5, run the framework's verifier on the two files together:
+     python3 -I packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_pipeline_verify_v1_15_0.py 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl 05-lineage/archive/interactive_page_lineage_abox_archive_v1_2_0.ttl --lineage Lineage02
+3. The Definition of Done pcl:DoD4 (criteria pcl:DoD4_1 to pcl:DoD4_9). Run the query criteria. Run criterion 8:
+     python3 -I packages/backlog-roadmap-framework-v5_5_42/03-tooling/backlog_validate_v1_22_0.py 05-lineage/interactive_page_lineage_abox_v0_74_0.ttl
+   Say what would fail at the close.
+4. THE SEVEN OBJECTIVE READINGS. The close owes a reading of each objective the five stories move. Their stored queries call IPage's own script, which may not measure a lineage, so do not run it. Read each objective's metric (its label, and its definition on the metric linked by backlog:hasSuccessMetric). Then observe the condition it names yourself, in the inboxes (IPage's 07-handover-inbox and the framework's 07-handover-inbox), the register and the archive, as the state now stands. Give one number for each, with what you looked at:
+     pcl:Obj4_H_Archive, pcl:Obj4_H_Epic, pcl:Obj4_H_PageVersion, pcl:Obj4_H_ProfileFormat, pcl:Obj4_Handovers, pcl:Obj4_Lifecycle, pcl:Obj4_Mission.
+   For Obj4_Mission, count the deliverables of Lineage 4's scope (backlog:ScopeDeliverable, belonging to pcl:Lineage04) whose condition does not hold yet. Treat a deliverable of D1 to D5 as met when your own check of that story's criterion passes.
+5. Anything else that is wrong: a false claim, a missing record, a rule broken.
+
+DEFECT AGAINST LIMIT
+- DEFECT: a criterion (acceptance or Definition of Done) does not hold, a claim in an artifact is false, or a rule of the framework is broken.
+- OBSERVATION: nothing is broken, but something could be better.
+- Fail what the Definition of Done names, not only the acceptance criterion.
+
+WHAT TO WRITE
+At the top: the time you started (date -u +%FT%TZ, in UTC), and the model you are. Then the repairs, defect by defect. Then each story, PASS or FAIL, with what you checked. Then the Definition of Done criteria. Then the seven readings in a table: objective, number, what you observed. Then defects and observations, each with its evidence. At the end, a verdict for the box: CLOSEABLE or NOT CLOSEABLE. Under ruling IP-R13, a box is closeable when every story's criterion holds and no false claim stands; findings with a remedy go to the retrospective.
