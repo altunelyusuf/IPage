@@ -5990,3 +5990,28 @@ pcl:TC4_R2_PlantedFault a backlog:TestCase ;
     rdfs:label "A tampered stage digest and a removed evidence file each make the release check fail"@en ;
     backlog:exercisesCriterion pcl:AC4_R2 ;
     backlog:runsOnData "a scratch copy of the release with one recorded stage digest changed, and one with a verified evidence file removed"^^xsd:string .
+
+# Impediment raised 2026-12-01T07:32:37Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_3> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_8>, <http://example.org/rdodi/page-conditions-lineage#Defect4_R1> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_RuleRefusal> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
+    <http://example.org/backlog#hasImpedimentStatement> "R1's build cannot give a released objective a stored SPARQL query. Each of the 28 objectives already holds a released hasMeasurementQuery (a shell command). Rewriting it is refused at the box close (backlog_box_step 3.11.0, committed_lost: hasMeasurementQuery is not exempt; a committed record is appended to, never edited); appending a second query makes the measurement runner refuse (backlog_run_measures 1.1.0: an objective with two queries runs none); and the framework has no record that supersedes a query or an objective. The framework's answer of release 5.5.23 asks for each query to be rewritten, which its own close refuses. The analysis and design tasks continue; the build waits on the framework's route." ;
+    <http://example.org/backlog#raisedAt> "2026-12-01T07:32:37Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+pcl:ExtDep4_BRSF_Measures a backlog:ExternalDependency ;
+    rdfs:label "The framework's measurement runner and box close: how a released objective takes a new measurement query"@en ;
+    backlog:hasExternalDependencyType backlog:Ext_UpstreamComponent ;
+    backlog:hasExternalParty "BRSF (Backlog and Roadmap Semantic Framework) session, through its hand-over inbox backlog-roadmap-framework/07-handover-inbox/ in the Ontologies repository"^^xsd:string .
+pcl:Prop4_BRSF_QueryReplace a backlog:EnhancementProposal ;
+    rdfs:label "Proposal: a released objective takes a new measurement query by an appended record an accepted change names"@en ;
+    backlog:proposalFor pcl:ExtDep4_BRSF_Measures ;
+    backlog:unblocksItem pcl:Defect4_R1 ;
+    backlog:hasRequestedChange "A way to give a released objective a new measurement query by appending, decided by an accepted change, so the runner reads the new query and the old one stays in the record; C1 the runner runs the replacement and the close finds no published statement gone, C2 a replacement named by no accepted change is not used, C3 a probe holding both."^^xsd:string ;
+    backlog:submittedTo "Ontologies repository, backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_a-released-objective-cannot-take-a-new-measurement-query_v1_0_0.md, commit 4be4a43a"^^xsd:string ;
+    backlog:proposalRaisedAt "2026-12-01T07:32:59+00:00"^^xsd:dateTime ;
+    backlog:hasProposalStatus backlog:Prop_Submitted ;
+    rdfs:comment "Raised for the impediment Imp_4_3, which blocks R1's build."^^xsd:string .
+pcl:Ckp_4_8_1 a backlog:DailyCheckpoint ; rdfs:comment "Defect4_R1: Analysis begun: the 28 stored queries read; the build is found blocked by a rule, since a released objective has no way to take a new query; the obstacle is raised and the route is asked of the framework"@en ; backlog:hasWorkKind backlog:WorkKind_Monitoring ; backlog:checkpointOfBox pcl:It4_8 ; backlog:checkpointAt "2026-12-01T07:33:30Z"^^xsd:dateTime ;
+    backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
+pcl:Appr_It4_8_Sprint_2 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8e199b5efb868fd0cb5712125e6db5b83ea2d5438999f977144222cd780baabb" ; backlog:approvedAt "2026-12-01T07:33:34Z"^^xsd:dateTime .
