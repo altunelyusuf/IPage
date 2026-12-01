@@ -1,16 +1,19 @@
-Brief for the independent review of box 2 of Lineage 4 (IPage's Governance lineage)
+Brief for the second independent review of box 2 of Lineage 4 (IPage's Governance lineage)
 
-You review work you did not do. You were not part of building it. Write your findings in one file:
-  /home/claude/ipage/05-lineage/box4_2_review_v1_0_0.md
+You review work you did not do. You were not part of building it, and you are not the first reviewer. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_2_review_v1_1_0.md
 Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push, checkout, revert, stash, tag). Scratch work goes under /tmp only.
 
 WHERE THINGS ARE
 - Repository /home/claude/ipage, branch lineage4-work. Register: 05-lineage/interactive_page_lineage_abox_v0_75_0.ttl (pcl: = http://example.org/rdodi/page-conditions-lineage#, backlog: = http://example.org/backlog#). Archive: the newest file in 05-lineage/archive/. Framework tools, vendored: packages/backlog-roadmap-framework-v5_5_42/03-tooling/. Ontologies monorepo clone: /home/claude/ontologies. Release tags IPage-v* are in this clone only; copy them into any clone you make (git tag -f NAME HASH).
 - Box 2 (pcl:It4_2) holds two stories: pcl:Story4_D7_2 (the release gate runs the framework's order check, with a planted probe) and pcl:Story4_D10_2 (the release gate runs the framework's release item check, with a planted probe). Each has an acceptance criterion (pcl:AC4_D7_2, pcl:AC4_D10_2) and applies the Definition of Done pcl:DoD4 (read its criteria in the register).
 - The box's work: `git log --stat 2d3726d..HEAD`. During the box, Lineage 4 was also restarted from its Mission stage under ruling IP-R16 (commits 6983ec4 to 3767841); that restart is the recorded route the D7 criterion allows.
-- Artifacts: 05-lineage/box4_2_D7_analysis_v1_0_0.md, box4_2_D7_design_v1_0_0.md, box4_2_D7_verification_v1_0_0.md, box4_2_D10_analysis_v1_0_0.md, box4_2_D10_design_v1_0_0.md, box4_2_D10_verification_v1_0_0.md; the release check 03-tooling/release_check_v1_5_0.py (steps 8 and 9 and its top description); the probe 05-lineage/probes/probe_D7_v1_0_0.ttl with probe_D7_witness_v1_0_0.json.
+- Artifacts: 05-lineage/box4_2_D7_analysis_v1_0_0.md, box4_2_D7_design_v1_0_0.md, box4_2_D7_verification_v1_0_0.md, box4_2_D10_analysis_v1_0_0.md, box4_2_D10_design_v1_0_0.md, box4_2_D10_verification_v1_0_0.md (changed in place after the first review; they are unreleased); the release check 03-tooling/release_check_v1_5_0.py (steps 8 and 9 and its top description); the probe 05-lineage/probes/probe_D7_v1_0_0.ttl with probe_D7_witness_v1_0_0.json.
+
+- The first review, verdict NOT CLOSEABLE with defects D1, D2 and D3 and observations O1 to O6, is in git: `git show a1da2ba:05-lineage/box4_2_review_v1_0_0.md`. The repairs are in `git diff 1e5adc3..HEAD`.
 
 WHAT TO JUDGE
+0. Whether each of D1, D2 and D3 is repaired, with evidence. For D1, plant the fault back in a copy and see the step fail.
 1. Run the release check yourself on a clean clone of HEAD under /tmp, with the tags copied in: `ONTOLOGIES_ROOT=/home/claude/ontologies python3 03-tooling/release_check_v1_5_0.py --write-manifest`. Report every FAIL line, or that there is none.
 2. Plant your own faults in copies (not the ones the reports used, where you can) and see the release check fail: at least one for the order (a live lineage or the probe) and one for the release item check (a release span with a governed change, no item moved and an unplanned-work line of "None"). Say what you planted and what failed.
 3. Read every sentence of the six artifacts and of the release check's description for steps 8 and 9 against the code, the register and git as they stand. List each claim that is false today. A false claim about the present, or an undated one, is a defect; a dated account of a past state that says so is not.
@@ -22,4 +25,4 @@ DEFECT AGAINST OBSERVATION
 - OBSERVATION: nothing is broken, but something could be better.
 
 WHAT TO WRITE
-Keep it short. At the top: the time you started (date -u +%FT%TZ, in UTC) and the model you are. Then items 1 to 5 in order, each with the commands you ran and the lines of output that decide it. Then the defects and the observations, each with its evidence. At the end, a verdict: CLOSEABLE or NOT CLOSEABLE. Under ruling IP-R13 a box is closeable when every story's criterion holds and no false claim stands; findings with a remedy go to the retrospective.
+Keep it short. At the top: the time you started (date -u +%FT%TZ, in UTC) and the model you are. Then items 0 to 5 in order, each with the commands you ran and the lines of output that decide it. Then the defects and the observations, each with its evidence. At the end, a verdict: CLOSEABLE or NOT CLOSEABLE. Under ruling IP-R13 a box is closeable when every story's criterion holds and no false claim stands; findings with a remedy go to the retrospective.
