@@ -1,6 +1,6 @@
 # Box 8, defect R2 — verification report
 
-IPage, Lineage 4, box 8, verification task of defect R2. Version 1.3.0, 2026-12-01. It replaces 1.2.0, 1.1.0 and 1.0.0, all in git history. 1.3.0 follows box 8's third independent review, which removed a saved validator output that a recorded fact names; the release check still passed, because it took every fact of an earlier run as history. The release check now fails on a validator fact that is missing or changed, whatever run recorded it. The runs are repeated on commit c6842ca, and a fourth planted fault is added.
+IPage, Lineage 4, box 8, verification task of defect R2. Version 1.4.0, 2026-12-01. It replaces 1.3.0, 1.2.0, 1.1.0 and 1.0.0, all in git history. 1.4.0 follows box 8's fourth independent review, which found two descriptions of the release check false; both are corrected here and in the release check's own description. The runs of sections 1 to 3a are those of 1.3.0, on commit c6842ca; the change since (descriptions, and an output saved only when facts name it) is checked in section 4.
 
 **Criterion (AC4_R2).** IPage's release check, run on the release that carries this repair, must:
 - audit each lineage's sealed stages with the framework's verifier, and each recorded verification with the framework's evidence bridge, IPage's own digest and evidence audit scripts deciding nothing;
@@ -13,7 +13,7 @@ R3 was withdrawn before it started. The stage revision of IP-R15 rebuilt Lineage
 
 **Built.** `03-tooling/release_check_v1_4_0.py` and `05-lineage/archived_digest_baseline_v1_0_0.txt`. In this box the release check also learnt two things for R1:
 - to record facts (`--record-facts`);
-- to check those facts where they live: a monorepo path in the monorepo clone; a path recorded with no hash as a recorded deletion; a fact of an earlier run as history, the latest run deciding.
+- to check those facts where they live: a monorepo path in the monorepo clone. A validator fact, of whatever run, fails when its saved output is missing or changed. A changed path of the latest run that cannot be found is a recorded deletion. A changed path of an earlier run is history, whatever its hash says, the latest run deciding.
 
 Every run below is of the release check at commit c6842ca, on a copy of the repository at that commit (`/tmp/r2ws`), with `ONTOLOGIES_ROOT` set to the monorepo clone and the manifest written first. The counts on the evidence line are those of that run; they grow as each release records facts.
 
@@ -71,9 +71,11 @@ RELEASE CHECK: FAIL
 
 In every case the manifest line fails as well, because the copy's files changed after the manifest was written. The line that names the fault is the one the criterion asks for.
 
-## 4. A limit found
+## 4. Saved validator outputs (corrected in 1.4.0)
 
-When the latest validate run finds nothing, it records no fact, so the bridge checks no hash of its saved output. A tampered output file of that run was caught only by the manifest. The facts that count are the records of each run; the saved output is a convenience for readers. This is stated for the review.
+Version 1.3.0 said the manifest catches a tampered output of a validate run that found nothing. That is false: a release writes the manifest before its check, so the manifest takes the tampered file as it is. The fourth review showed it, removing an output that no fact named, and the release check passed.
+
+The fix is in the recorder. It now saves the validator's output only when there are findings, so every saved output is one that a validator fact names, and the bridge fails it when it is missing or changed (section 3a). The two outputs saved by earlier runs that found nothing (validate_20261201T082304Z.txt, validate_20261201T083221Z.txt) named no fact, and they leave the tree. The changes run that listed them sees them as recorded deletions.
 
 ## 5. Verdict
 
