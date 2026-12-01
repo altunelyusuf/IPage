@@ -603,9 +603,9 @@ pcl:SRev4_3 a backlog:StageRevision ;
 <http://example.org/rdodi/page-conditions-lineage/register> a owl:Ontology ;
     rdfs:comment "BRSF register of Lineage 3 (one ontology of interactive pages), kept in the IPage repository from 2026-11-05. Its first version here is every statement of Lineage 3 in the RDODI register rdodi_overview_page_lineage_abox_v0_39_0.ttl, published by the Ontologies monorepo commit d3c1c30028cc48830c2b391c9be8e89dd15765cb, copied unchanged; that register keeps the whole history, and the evidence recorded there is re-run against the monorepo. From here the lineage writes only to this file."@en ;
     owl:imports <http://example.org/backlog> ;
-    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.73.0> ;
-    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.74.0> ;
-    owl:versionInfo "0.74.0" ;
+    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.74.0> ;
+    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.75.0> ;
+    owl:versionInfo "0.75.0" ;
     prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> .
 
 pcl:AC4_D1 a backlog:AcceptanceCriterion ;
