@@ -34,7 +34,9 @@ v1.4.0 (2026-12-01, Lineage 4 box 8, defect R2): the framework decides, not IPag
 report with no command (the box tool's report, proven by the box's independent review) is accepted and printed as such. Of the facts this
 script records (--record-facts): every fact the bridge verifies counts as verified, whatever run recorded it. Of the rest: a validator fact
 fails (its saved output is missing or changed); a changed path of an earlier run that the bridge cannot find, or whose recorded hash no longer
-matches, counts as history, the latest run deciding; a changed path of the latest run that the bridge cannot find counts as a recorded deletion. Any other missing spec or artifact, or hash that does not match, fails. Stage digests: backlog_pipeline_verify --lineage on the live register and the archive for
+matches, counts as history, the latest run deciding; a changed path of the latest run that the bridge cannot find counts as a recorded deletion.
+(1.5.0) Evidence of a box whose file was a versioned file now replaced by a newer version of the same name in the same folder (OE BP-D7:
+the old version leaves the tree, git keeps it) counts as replaced, not as missing. Any other missing spec or artifact, or hash that does not match, fails. Stage digests: backlog_pipeline_verify --lineage on the live register and the archive for
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
@@ -215,6 +217,18 @@ def main(write):
             fact_act[str(e).split("#")[-1]] = "changes" if act.endswith("_Changes") else ("validate" if act.endswith("_Validate") else "outside")
         rows = bridge(ROOT); mono = _mono()
         mrows = bridge(mono) if mono and any(v[0] == "outside" for v in fact.values()) else {}
+        def superseded(line):
+            m = re.search(r"not found at (\S+?)(?:;|$)", line)
+            if not m: return False
+            path = m.group(1); d, b = os.path.dirname(path), os.path.basename(path)
+            mm = re.match(r"(.+)_v(\d+)_(\d+)_(\d+)(\.[\w.]+)$", b)
+            if not mm: return False
+            mine = [int(mm.group(i)) for i in (2, 3, 4)]
+            for f in glob.glob(os.path.join(d, mm.group(1) + "_v*" + mm.group(5))):
+                m2 = re.match(re.escape(mm.group(1)) + r"_v(\d+)_(\d+)_(\d+)" + re.escape(mm.group(5)) + "$", os.path.basename(f))
+                if m2 and [int(x) for x in m2.groups()] > mine: return True
+            return False
+        superseded_n = 0
         bad, reports, deletions, verified, history = [], 0, 0, 0, 0
         for name, l in rows.items():
             kind, hashed, current = fact.get(name, (None, None, None))
@@ -224,10 +238,11 @@ def main(write):
             elif "no --test-command given" in l: reports += 1
             elif fact_act.get(name) in ("changes", "outside") and not current: history += 1   # a changed path of an earlier run: what it named has moved on; the latest run decides
             elif kind is not None and not hashed and "not found" in l: deletions += 1   # a changed path of the latest run, absent now
+            elif kind is None and "not found" in l and superseded(l): superseded_n += 1   # OE BP-D7: a versioned file replaced by its newer version
             else: bad.append(l)
         check("every recorded verification is checked by the framework's evidence bridge", bool(rows) and not bad,
               "; ".join(" ".join(l.split()[:2]) + ": " + l.split(None, 2)[-1][:80] for l in bad[:3]) if bad else
-              f"{verified} verified, {reports} report(s) whose proof is the box's independent review, {deletions} recorded deletion(s), {history} fact(s) of earlier runs moved on since")
+              f"{verified} verified, {reports} report(s) whose proof is the box's independent review, {deletions} recorded deletion(s), {history} fact(s) of earlier runs moved on since, {superseded_n} evidence file(s) replaced by a newer version")
         arcs = [a for a in arc[-1:]]
         for ln in lineages:
             if any(_g.value(L, _r.URIRef(_B + "hasLineageStatus")) == _r.URIRef(_B + "LS_Archived") for L in _g.subjects(_r.RDF.type, _r.URIRef(_B + "Lineage")) if str(L).endswith("#" + ln)):
