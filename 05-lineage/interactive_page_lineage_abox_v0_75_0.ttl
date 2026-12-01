@@ -11168,3 +11168,105 @@ pcl:Appr_Story4_D8_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:S
     backlog:approvedByControl "work created after the restart marked as such (postRestartItem), replacing a wrong pre-lineage mark written at grooming" ; backlog:coversContentDigest "80e4f8f51fb3f5c97296a833590fdf3ed3e4dedde63d60e11e59aade8c21f4d9" ; backlog:approvedAt "2026-12-01T23:19:34Z"^^xsd:dateTime .
 pcl:Appr_Story4_D9_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D9_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
     backlog:approvedByControl "work created after the restart marked as such (postRestartItem), replacing a wrong pre-lineage mark written at grooming" ; backlog:coversContentDigest "15d83dc312279f39df167642839f3326db288c247e9f2d70f9b54a7eb2a0aae3" ; backlog:approvedAt "2026-12-01T23:19:35Z"^^xsd:dateTime .
+
+# ---- box 3, story D6: the queue of Delivery lineages (analysis and design 05-lineage/box4_3_D6_*_v1_0_0.md) ----
+pcl:Lineage04 backlog:hasLineageRole backlog:LR_Governance ;
+    backlog:governsLineage pcl:Lineage05 , pcl:Lineage06 .
+pcl:Lineage05 backlog:openedWithProfile backlog:Profile_AgenticAdaptive ;
+    backlog:openedUnderRevision backlog:Pr_17 ;
+    backlog:humanApprovalLevel 3 ;
+    backlog:adoptionRecordedAtOpen true ;
+    backlog:adoptsRuleSet
+        backlog:RS_AgentAccountability ,
+        backlog:RS_CancellationAssessed ,
+        backlog:RS_CeremonyKinds ,
+        backlog:RS_ChainBothWays ,
+        backlog:RS_ChangeSupportsMission ,
+        backlog:RS_ConcurrentLineages ,
+        backlog:RS_DecompositionStateAgrees ,
+        backlog:RS_DigestTable_v5 ,
+        backlog:RS_FlowPointsRecorded ,
+        backlog:RS_ForecastDiscussed ,
+        backlog:RS_GovernanceRequired ,
+        backlog:RS_ImpedimentNamesWhatItBlocks ,
+        backlog:RS_ImpedimentsKnown ,
+        backlog:RS_IndependentVerification ,
+        backlog:RS_ObligationsFollowStatus ,
+        backlog:RS_PackagesRequired ,
+        backlog:RS_PlanBeforeStart ,
+        backlog:RS_PlannedDates ,
+        backlog:RS_ReadinessChecked ,
+        backlog:RS_RepairReprioritises ,
+        backlog:RS_ReviewNeedsControlRun ,
+        backlog:RS_ScopeItemsAnswered ,
+        backlog:RS_StateReflectsEvidence ,
+        backlog:RS_StatusHistoryRecorded ,
+        backlog:RS_VerifierSession .
+pcl:Lineage05 a backlog:Lineage ; rdfs:label "Lineage 5: IPage's page rules refuse a page that breaks them"@en ;
+    backlog:lineageOrdinal 5 ;
+    backlog:lineageForMission pcl:Mission_L5 ;
+    backlog:lineageArchived false ;
+    backlog:hasLineageStatus backlog:LS_Opened ;
+    backlog:hasLineageRole backlog:LR_Production ;
+    backlog:hasLineageDepthLevel backlog:Depth_FullChain ; backlog:hasLineageArtifactDomain backlog:Domain_Ontology .
+pcl:Mission_L5 a backlog:Mission ; rdfs:label "Mission 5: IPage's page rules refuse a page that breaks them"@en ;
+    backlog:belongsToLineage pcl:Lineage05 ;
+    backlog:hasMissionStatement "Every one of IPage's 28 page rules refuses a page that breaks it and names the rule, and RDODI receives in its own inbox what it needs to take up the stories moved to its agenda."^^xsd:string ;
+    backlog:missionFor pcl:Backlog ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:hasMissionOrigin backlog:Origin_Derived ;
+    backlog:hasMissionOutcome backlog:Out_InFlight ;
+    backlog:missionSource "Derived by the IPage session (box 3 of Lineage 4, story D6, analysis 05-lineage/box4_3_D6_analysis_v1_0_0.md) from: the closure report of Lineage 3 (Closure_L3, archive 1.2.0); the Owner-decided partial-scope declaration PSD3_OutRDODI, which moved stories S6, S7, S8, S10 and S11 to RDODI's agenda; the Owner's ruling IP-R1 of 2026-11-08 (Lineage 3 is concluded and its open work carried forward to narrow lineages, the repair of the rule shapes first); and the clause of Lineage 4's mission, accepted by the Owner on 2026-11-08, that the work carried forward from Lineage 3 is laid out as a roadmap of narrow Delivery lineages, the repair of the rule checks first."^^xsd:string ;
+    prov:wasDerivedFrom pcl:Story3_S5 , pcl:Story3_S13 , pcl:Closure_L3 , pcl:PSD3_OutRDODI .
+pcl:Lineage06 backlog:openedWithProfile backlog:Profile_AgenticAdaptive ;
+    backlog:openedUnderRevision backlog:Pr_17 ;
+    backlog:humanApprovalLevel 3 ;
+    backlog:adoptionRecordedAtOpen true ;
+    backlog:adoptsRuleSet
+        backlog:RS_AgentAccountability ,
+        backlog:RS_CancellationAssessed ,
+        backlog:RS_CeremonyKinds ,
+        backlog:RS_ChainBothWays ,
+        backlog:RS_ChangeSupportsMission ,
+        backlog:RS_ConcurrentLineages ,
+        backlog:RS_DecompositionStateAgrees ,
+        backlog:RS_DigestTable_v5 ,
+        backlog:RS_FlowPointsRecorded ,
+        backlog:RS_ForecastDiscussed ,
+        backlog:RS_GovernanceRequired ,
+        backlog:RS_ImpedimentNamesWhatItBlocks ,
+        backlog:RS_ImpedimentsKnown ,
+        backlog:RS_IndependentVerification ,
+        backlog:RS_ObligationsFollowStatus ,
+        backlog:RS_PackagesRequired ,
+        backlog:RS_PlanBeforeStart ,
+        backlog:RS_PlannedDates ,
+        backlog:RS_ReadinessChecked ,
+        backlog:RS_RepairReprioritises ,
+        backlog:RS_ReviewNeedsControlRun ,
+        backlog:RS_ScopeItemsAnswered ,
+        backlog:RS_StateReflectsEvidence ,
+        backlog:RS_StatusHistoryRecorded ,
+        backlog:RS_VerifierSession .
+pcl:Lineage06 a backlog:Lineage ; rdfs:label "Lineage 6: IPage's releases reproduce their measurements"@en ;
+    backlog:lineageOrdinal 6 ;
+    backlog:lineageForMission pcl:Mission_L6 ;
+    backlog:lineageArchived false ;
+    backlog:hasLineageStatus backlog:LS_Opened ;
+    backlog:hasLineageRole backlog:LR_Production ;
+    backlog:hasLineageDepthLevel backlog:Depth_FullChain ; backlog:hasLineageArtifactDomain backlog:Domain_Infrastructure .
+pcl:Mission_L6 a backlog:Mission ; rdfs:label "Mission 6: IPage's releases reproduce their measurements"@en ;
+    backlog:belongsToLineage pcl:Lineage06 ;
+    backlog:hasMissionStatement "Every IPage release re-runs its measurements from a fresh clone and gets the figures recorded for that release."^^xsd:string ;
+    backlog:missionFor pcl:Backlog ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:hasMissionOrigin backlog:Origin_Derived ;
+    backlog:hasMissionOutcome backlog:Out_InFlight ;
+    backlog:missionSource "Derived by the IPage session (box 3 of Lineage 4, story D6, analysis 05-lineage/box4_3_D6_analysis_v1_0_0.md) from: the closure report of Lineage 3 (Closure_L3, archive 1.2.0); the Owner-decided partial-scope declaration PSD3_OutRDODI, which moved stories S6, S7, S8, S10 and S11 to RDODI's agenda; the Owner's ruling IP-R1 of 2026-11-08 (Lineage 3 is concluded and its open work carried forward to narrow lineages, the repair of the rule shapes first); and the clause of Lineage 4's mission, accepted by the Owner on 2026-11-08, that the work carried forward from Lineage 3 is laid out as a roadmap of narrow Delivery lineages, the repair of the rule checks first."^^xsd:string ;
+    prov:wasDerivedFrom pcl:Story3_S12 , pcl:Closure_L3 , pcl:PSD3_OutRDODI .
+pcl:Appr_Lineage05_Lineage_1 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage05 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "047d7f5447a283cf618032cabdd726e36033a34fb16476e9fcc919e93539cdf4" ; backlog:approvedAt "2026-12-01T23:24:10Z"^^xsd:dateTime .
+pcl:Appr_Lineage06_Lineage_1 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage06 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "4a032b06bda2eae3c463d23536fd7f3995a956a5e23c3d1018a4a64f5603e2fb" ; backlog:approvedAt "2026-12-01T23:24:11Z"^^xsd:dateTime .
+pcl:Appr_Lineage04_Lineage_10 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "3b19722002c936d673ac3996955b119533f2d7d8c35cb5d5f98bdef10c59125f" ; backlog:approvedAt "2026-12-01T23:24:12Z"^^xsd:dateTime .
