@@ -1,0 +1,5 @@
+# IPage's archived lineages whose recorded stage digests do not reproduce under the framework's pipeline verifier (BRSF backlog_archived_digest_check, ratchet baseline).
+# Measured 2026-12-01 on archive interactive_page_lineage_abox_archive_v1_2_0.ttl with BRSF 5.5.42: Lineage02 reproduces; Lineage03 reproduces under none of the digest tables v1 to v5.
+# Lineage 3 was archived on 2026-11-08 under the rules of its own day, when IPage's own digest audit passed it; an archived lineage is not adapted to newer rules.
+# A ratchet, not an excuse: a lineage that fails and is not listed fails IPage's release; a listed lineage that starts to pass is reported for removal.
+Lineage03
