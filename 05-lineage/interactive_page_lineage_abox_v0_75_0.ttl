@@ -9554,3 +9554,5 @@ pcl:Out4_Scope5 backlog:closedAtCommit "ab36730afa0b4aca72693b09e0c8ce3de1524c20
 pcl:Out4_Goal4 a backlog:StageOutput ; backlog:belongsToLineage pcl:Lineage04 ; backlog:outputOfStage backlog:Stage_Goal ; backlog:consumesOutput pcl:Out4_Scope5 ;
     backlog:hasRationale "Goal stage of Lineage 4 rebuilt by the restart of ruling IP-R16; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
     backlog:hasStateDigest "a93ca7bdacfce20a8432703f1ab6465b37d8ce365972c41cbb7de9bc4b31ddca"^^xsd:string .
+
+pcl:Out4_Goal4 backlog:closedAtCommit "273c186f93983f1941241f55935ed32ff9d0ff29"^^xsd:string .
