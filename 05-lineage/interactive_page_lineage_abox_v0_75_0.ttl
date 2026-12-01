@@ -6026,3 +6026,24 @@ pcl:Ckp_4_8_2 a backlog:DailyCheckpoint ; rdfs:comment "Defect4_R2: Design, buil
     backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_8_Sprint_3 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8e199b5efb868fd0cb5712125e6db5b83ea2d5438999f977144222cd780baabb" ; backlog:approvedAt "2026-12-01T07:48:36Z"^^xsd:dateTime .
+
+# ---- 2026-12-01: ruling IP-R15 and the fourth stage revision of Lineage 4 (retraction; the rebuild follows, one commit per stage) ----
+pcl:Ruling_IP15 a backlog:GovernanceRuling ;
+    rdfs:label "Lineage 4 is revised from its Scope stage: the late domain entity enters the rebuilt Scope stage, and objectives measured by stored SPARQL queries replace the script-measured ones"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R15"^^xsd:string ;
+    backlog:hasRulingStatement "The two repairs blocked in box 8 are made by Lineage 4's own change route, not by waiting on the framework: a stage revision rebuilds the chain from the Scope stage. The outputs of the Scope, Goal, Objective and Backlog stages are retracted, never edited; the domain entity added after the Scope stage closed enters the rebuilt Scope stage; the 28 objectives measured by IPage's own script are withdrawn and replaced by objectives with the same goals, metrics and targets whose measurement is a stored SPARQL query; the work items re-enter through the rebuilt Backlog stage. The two requests made to the framework for these repairs are withdrawn."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-01, about 11:13 Istanbul: asked 'Why don't you try change request instead of asking BRSF?' (10:56), then chose 'Revise from Scope (Recommended)' to the session's question, after a test drive on a copy in which all five stages reproduced under the framework's verifier and the validator found no violation."^^xsd:string .
+
+pcl:SRev4_4 a backlog:StageRevision ;
+    rdfs:label "Fourth stage revision of Lineage 4: the Scope stage holds its domain entity, and the objectives are measured by stored queries"@en ;
+    backlog:decidedBy backlog:Owner ;
+    backlog:retractsOutput pcl:Out4_Scope3 , pcl:Out4_Goal2 , pcl:Out4_Objective , pcl:Out4_Backlog ;
+    backlog:revisesFromStage backlog:Stage_Scope ;
+    backlog:revisesLineage pcl:Lineage04 ;
+    backlog:revisionReason "The Owner ruled on 2026-12-01 (IP-R15). Two faults lie below the Mission stage. First, the domain entity the stories cover (A Delivery lineage of IPage) was added in IPage 1.16.0 after the Scope stage had closed, with no change record, so the framework's verifier finds the Scope, Goal, Objective and Backlog stages not reproducing (defect R3). Second, the 28 objectives were measured by IPage's own script, which the lineage's Definition of Done forbids and the framework's measurement runner refuses; a released objective cannot take a new query (defect R1). The Scope stage is rebuilt with the entity, the Goal stage is rebuilt unchanged in content, the Objective stage is rebuilt with objectives measured by stored SPARQL queries, and the Backlog stage is rebuilt admitting the items."^^xsd:string ;
+    backlog:revisedAtCommit "the commit that records this revision on branch lineage4-work (witnessed by git, not asserted)"^^xsd:string .
+pcl:Out4_Scope3 backlog:outputRetracted true .
+pcl:Out4_Goal2 backlog:outputRetracted true .
+pcl:Out4_Objective backlog:outputRetracted true .
+pcl:Out4_Backlog backlog:outputRetracted true .
