@@ -1,0 +1,48 @@
+shapes      : backlog_shacl_v1_236_0.ttl (sha256 a93d2b24d730542f)
+data        : interactive_page_lineage_abox_v0_75_0.ttl
+tooling     : pyshacl 0.40.2, rdflib 7.6.0, advanced mode ON
+results     : 0 Violation, 201 Warning, 0 Info
+advisory    : 201 result(s) across 20 distinct message(s)
+    51 x [Warning] Advisory: no property names this class as a range and no individual is of this type, so nothing 
+            on: AdaptationGate, ArchiveConformanceRecord, BaselineReference, Budget, …
+    42 x [Warning] Advisory: every item that can move this objective's metric also pursues it, and no other work do
+            on: Obj4_A_Artifacts, Obj4_A_Phases, Obj4_A_Planning, Obj4_Execution, …
+    28 x [Warning] Advisory: this forecast's completion date has passed and the register still holds open work. The
+            on: Fc4_A_Artifacts, Fc4_A_Phases, Fc4_A_Planning, Fc4_Branches, …
+    18 x [Warning] Advisory (G136): this task records a start and no executor brief was recorded for it, so what th
+            on: T_4_Defect4_R1_Validation, T_4_Defect4_R2_Validation, T_4_Story4_D1_Build, T_4_Story4_D1_Design, …
+    17 x [Warning] Advisory: an observation taken on or after this checkpoint's date has not reached the expected v
+            on: CP4_A_Artifacts, CP4_A_Phases, CP4_A_Planning, CP4_Execution, …
+    15 x [Warning] Advisory: every work item satisfying this deliverable is still open, so the boundary is met by I
+            on: Del4_D10, Del4_D11, Del4_D12, Del4_D13, …
+     7 x [Warning] Advisory: this observation was taken at or after the review that closed metric-moving work for t
+            on: Obs_Obj4v2_H_Archive_Q20261201082200_5d319f26, Obs_Obj4v2_H_Epic_Q20261201082159_5d319f26, Obs_Obj4v2_H_PageVersion_Q20261201082201_5d319f26, Obs_Obj4v2_H_ProfileFormat_Q20261201082201_5d319f26, …
+     5 x [Warning] Advisory: this story is Done and no test case exercises any of its criteria. Test analysis belon
+            on: Story4_D1, Story4_D2, Story4_D3, Story4_D4, …
+     4 x [Warning] Advisory: this story was groomed for a design concern, but none of the tasks planned from it per
+            on: Story4_D2, Story4_D3, Story4_D4, Story4_D5
+     2 x [Warning] Advisory (G136): this planning event puts work into an iteration after the iteration started, an
+            on: Plan_4_8_Defect4_R1, Plan_4_8_Defect4_R2
+     2 x [Warning] Advisory: every acceptance criterion on this user-facing story reads as an enumeration of files,
+            on: Defect4_R1, Defect4_R2
+     2 x [Warning] Advisory: some individual is typed as this class and is not a member of its own owl:oneOf list. 
+            on: DesignConcern, InvestmentCategory
+     1 x [Warning] Advisory: every area and deliverable of this scope sits in one layer. That may be right — some b
+            on: Scope4
+     1 x [Warning] Advisory: every deployment in this register was selected on a basis other than score. Scoring ma
+            on: Backlog
+     1 x [Warning] Advisory: this epic satisfies no scope deliverable. It may still be right, and it is reported be
+            on: Epic4_Execution
+     1 x [Warning] Advisory: this framework-shipped term names neither an external source nor a framework-original 
+            on: Concern_Interface_UI
+     1 x [Warning] Advisory: this mission was drafted by a session rather than stated by the owner. That is a legit
+            on: Mission_G4
+     1 x [Warning] Advisory: this package's sprint count diverges sharply from its siblings in the same lineage, wi
+            on: Pkg4_P2
+     1 x [Warning] Advisory: this review closed a story that metricMovableBy names as actually capable of shifting 
+            on: Review_4_1
+     1 x [Warning] Advisory: this task performed architecture or design definition and records no model artefact. I
+            on: T_4_Story4_D1_Design
+VERDICT     : CONFORMANT (0 violations at sh:Violation severity; advisory results above are not conformance failures)
+
+lineages not holding clean: 

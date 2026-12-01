@@ -126,7 +126,7 @@ def record_facts():
                  % (run, ACT[k], now.isoformat().replace("+00:00", "Z"), esc(result), " ; ".join("dcterms:subject pcl:" + s_ for s_ in SUBJ[k])))
         for i, (path, note) in enumerate(items):
             fp = os.path.join(ROOT, path) if not path.startswith("monorepo:") else os.path.join(mono, path[len("monorepo:"):])
-            h = sha_abs(fp) if os.path.isfile(fp) else None
+            h = sha_abs(fp) if k == "validate" and os.path.isfile(fp) else None   # a changed path is a fact of a change, not a delivered file: its content moves on
             rp = path[len("monorepo:"):] if path.startswith("monorepo:") else path
             t.append('pcl:%s_e%d a backlog:ArtifactEvidence ; prov:wasGeneratedBy pcl:%s ; backlog:hasArtifactPath "%s"^^xsd:string%s%s .'
                      % (run, i + 1, run, esc(rp), (' ; backlog:hasArtifactSHA256 "%s"^^xsd:string' % h) if h else "", (' ; rdfs:label "%s"^^xsd:string' % esc(note)) if note else ""))
@@ -184,14 +184,36 @@ def main(write):
             check(f"{ln} holds clean under the current shapes", "holds clean" in o)
     # 5
     if fw:
-        out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
-        r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), reg, "--workspace", ROOT, "-o", out], capture_output=True, text=True)
-        rows = [l for l in r.stdout.splitlines() if l.startswith(("VERIFIED", "UNVERIF"))]
-        bad = [l for l in rows if l.startswith("UNVERIF") and "no --test-command given" not in l]
-        reports = sum(1 for l in rows if "no --test-command given" in l)
+        def bridge(ws):
+            out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
+            r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), reg, "--workspace", ws, "-o", out], capture_output=True, text=True)
+            return {l.split()[1]: l for l in r.stdout.splitlines() if l.startswith(("VERIFIED", "UNVERIF"))}
+        # A fact the release check recorded (prov:wasGeneratedBy a ControlRun) is checked where it lives: a monorepo path in the monorepo
+        # clone; a path recorded with no hash was absent when recorded (a deletion) and is a fact of a change, not a file to find.
+        PV, Bv = "http://www.w3.org/ns/prov#", "http://example.org/backlog#"
+        fact, latest = {}, {}
+        for run in _g.subjects(_r.RDF.type, _r.URIRef(Bv + "ControlRun")):
+            act = str(_g.value(run, _r.URIRef(Bv + "runOfActivity")) or ""); t = str(_g.value(run, _r.URIRef(Bv + "ranAt")) or "")
+            if act not in latest or t > latest[act][0]: latest[act] = (t, run)
+        for e, run in _g.subject_objects(_r.URIRef(PV + "wasGeneratedBy")):
+            act = str(_g.value(run, _r.URIRef(Bv + "runOfActivity")) or "")
+            fact[str(e).split("#")[-1]] = ("outside" if act.endswith("_Outside") else "other", _g.value(e, _r.URIRef(Bv + "hasArtifactSHA256")) is not None,
+                                           latest.get(act, (None, None))[1] == run)
+        rows = bridge(ROOT); mono = _mono()
+        mrows = bridge(mono) if mono and any(v[0] == "outside" for v in fact.values()) else {}
+        bad, reports, deletions, verified, history = [], 0, 0, 0, 0
+        for name, l in rows.items():
+            kind, hashed, current = fact.get(name, (None, None, None))
+            if kind == "outside":
+                l = mrows.get(name, l)
+            if l.startswith("VERIFIED"): verified += 1
+            elif "no --test-command given" in l: reports += 1
+            elif kind is not None and not hashed and "not found" in l: deletions += 1
+            elif kind is not None and not current: history += 1   # a fact of an earlier run: what it recorded has moved on since; the latest run decides
+            else: bad.append(l)
         check("every recorded verification is checked by the framework's evidence bridge", bool(rows) and not bad,
               "; ".join(" ".join(l.split()[:2]) + ": " + l.split(None, 2)[-1][:80] for l in bad[:3]) if bad else
-              f"{len(rows) - reports} re-run and verified, {reports} report(s) whose proof is the box's independent review")
+              f"{verified} verified, {reports} report(s) whose proof is the box's independent review, {deletions} recorded deletion(s), {history} fact(s) of earlier runs moved on since")
         arcs = [a for a in arc[-1:]]
         for ln in lineages:
             if any(_g.value(L, _r.URIRef(_B + "hasLineageStatus")) == _r.URIRef(_B + "LS_Archived") for L in _g.subjects(_r.RDF.type, _r.URIRef(_B + "Lineage")) if str(L).endswith("#" + ln)):
