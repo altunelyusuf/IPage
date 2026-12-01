@@ -1,6 +1,6 @@
 # Box 8, defect R1 — analysis: what each of Lineage 4's 28 objectives counts, and which records show it
 
-IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.0.0, 2026-12-01.
+IPage, Lineage 4 (Governance), box 8, analysis task of defect R1. Version 1.1.0, 2026-12-01 (1.0.0 in git history; corrected after the box's independent review, see section 5).
 Read on the register `05-lineage/interactive_page_lineage_abox_v0_75_0.ttl` (branch lineage4-work), with BRSF 5.5.42 vendored in `packages/backlog-roadmap-framework-v5_5_42/`.
 
 ## 1. What is measured today, and why it must change
@@ -33,7 +33,7 @@ Every objective counts what is still missing; every target is 0 (direction: decr
 
 The script calls a gate deliverable "met" when a probe register `05-lineage/probes/probe_<Dn>_*.ttl` exists and the release gate exits 2 on it. In the register the same condition is the story that satisfies the deliverable being Done. A story of Lineage 4 is Done only when its acceptance criterion holds on the release that carries it (each gate story's criterion asks for the planted-fault probe) and every criterion of the Definition of Done holds (evidence exists, a verifier who did not build it reproduced it). Read this way, a deliverable is met when every story that satisfies it is Done. Epics also carry `satisfiesDeliverable` (for example Epic4_X_Enforcement on D10); an epic is Done only when its stories are, so stories alone decide. The three repairs R1–R3 are typed as stories too, so D10 is met only when D10, R2 and R3 are all Done. That is the true condition today, because the release gate cannot pass without them.
 
-Difference from the script: the script re-runs the probe at every reading, so a gate that later stops refusing would read again as not met. A Done story does not move back by itself. The re-check is kept where the lineage keeps it: the release check runs the probes at every release, and a regression is raised as an obstacle.
+Difference from the script: the script re-runs the probe at every reading, so a gate that later stops refusing would read again as not met. A Done story does not move back by itself. No re-check of a met gate deliverable exists today (corrected in 1.1.0, see section 5).
 
 ### 2.2 Hand-overs (5 objectives): facts in the register, settled in box 1
 
@@ -91,3 +91,9 @@ The obstacle is raised in the register (refusal by a rule, blocking R1). The rou
 - 4 (Conf, Contained, Product, Outside) need run or file records first.
 - Two readings change meaning and are stated, not hidden: Mission counts the scope's deliverables as its label says, and a gate deliverable is read from its Done story, not a fresh probe run.
 - The build is blocked until BRSF offers a way to give a released objective a new query.
+
+## 5. Correction (1.1.0, after the box's independent review)
+
+Version 1.0.0 said, in section 2.1, that "the release check runs the probes at every release". That is false. No version of IPage's release check runs probes, and the folder `05-lineage/probes/` does not exist. The probes are what the gate stories D7–D19 are to build.
+
+So a gate objective read from its Done story has no later re-check: a gate that stopped refusing its fault would still read as met. This limit holds until the gate stories put their probes in the release check. It goes to the box's retrospective as a finding, so that each gate story's criterion asks for its probe to run at every release.
