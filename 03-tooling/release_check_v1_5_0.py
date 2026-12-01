@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""release_check_v1_4_0.py - the gate every IPage release passes before it is committed and pushed.
+"""release_check_v1_5_0.py - the gate every IPage release passes before it is committed and pushed.
 
-  python3 03-tooling/release_check_v1_4_0.py                   run every check; exit 0 only if all pass
-  python3 03-tooling/release_check_v1_4_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
+  python3 03-tooling/release_check_v1_5_0.py                   run every check; exit 0 only if all pass
+  python3 03-tooling/release_check_v1_5_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
 
 Checks, in order:
   1. one live version: each file name stem in 01-ontologies, 02-shacl-safeguards, 03-tooling, 05-lineage and 06-page-measure has one version
@@ -13,7 +13,12 @@ Checks, in order:
   5. every recorded verification in the register is checked by the framework's evidence bridge, and every closed stage still holds what it
      closed on: live lineages by the framework's pipeline verifier, archived lineages by its archived digest check and IPage's ratchet baseline;
   6. VERSION.txt names a version that has its changelog;
-  7. MANIFEST_SHA256.txt lists every tracked file with its SHA-256, and every hash matches.
+  7. MANIFEST_SHA256.txt lists every tracked file with its SHA-256, and every hash matches;
+  8. (1.5.0, story D7) the framework's order check reads every live lineage of the register in order, and refuses the planted probe
+     05-lineage/probes/probe_D7_v*.ttl (a Delivery lineage whose Backlog stage output precedes its Objective stage output);
+  9. (1.5.0, story D10) the framework's release item check passes on the span from the previous release tag (IPage-vX.Y.Z, the newest
+     tag that is an ancestor of HEAD and not the version being released) to HEAD, and refuses a planted span built in a scratch
+     repository at each run: a governed file changed, no item moved, and a changelog whose unplanned-work line is "None".
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -22,6 +27,8 @@ checks of live records must read the archive too). The register as a whole is st
 v1.2.0 (2026-11-08): every lineage of the register with a recorded stage output is audited, not only Lineage 3: each holds clean under the
 current shapes and each closed stage still holds what it closed on (Lineage 4, the Governance lineage, closes its stages from 1.8.0 on).
 v1.3.0 (2026-11-08): the evidence and digest audits are found by their name pattern (the newest version), not by a fixed file name.
+v1.5.0 (2026-12-01, Lineage 4 box 2, stories D7 and D10): checks 8 and 9, the framework's order check and release item check, each with its
+planted fault run at every release.
 v1.4.0 (2026-12-01, Lineage 4 box 8, defect R2): the framework decides, not IPage's own scripts. The framework is read from the vendored copy
 (packages/backlog-roadmap-framework-v*, the newest), BRSF_ROOT overriding. Evidence: backlog_evidence_bridge on the live register. A verification
 report with no command (the box tool's report, proven by the box's independent review) is accepted and printed as such. Of the facts this
@@ -247,6 +254,47 @@ def main(write):
         rows = dict((l.split("  ", 1)[1].strip(), l.split("  ", 1)[0]) for l in open(mf) if l.strip())
         files = tracked(); missing = [f for f in files if f not in rows]; wrong = [f for f, h in rows.items() if not os.path.isfile(os.path.join(ROOT, f)) or sha(f) != h]
         check("the manifest matches", not missing and not wrong, f"unlisted {missing[:3]}, mismatched {wrong[:3]}" if missing or wrong else f"{len(rows)} files")
+    # 8 (story D7): the framework's order check on the register, and its planted probe
+    if fw:
+        oc = tool(fw, "backlog_lineage_order_check")
+        r = subprocess.run([sys.executable, oc, reg], capture_output=True, text=True, cwd=ROOT)
+        v = [l for l in r.stdout.splitlines() if l.startswith("VERDICT")]
+        check("every live lineage reads in order under the framework's order check", r.returncode == 0, v[-1][:160] if v else r.stderr.strip()[-200:])
+        probes = sorted(glob.glob(os.path.join(ROOT, "05-lineage", "probes", "probe_D7_v*.ttl")), key=vk)
+        wits = sorted(glob.glob(os.path.join(ROOT, "05-lineage", "probes", "probe_D7_witness_v*.json")), key=vk)
+        if probes and wits:
+            r = subprocess.run([sys.executable, oc, probes[-1], "--witness", wits[-1]], capture_output=True, text=True, cwd=ROOT)
+            check("the order check refuses the planted probe of story D7", r.returncode == 2, "exit %d" % r.returncode)
+        else:
+            check("the order check refuses the planted probe of story D7", False, "no probe in 05-lineage/probes/")
+    # 9 (story D10): the framework's release item check on this release's span, and a planted span it must refuse
+    if fw:
+        ric = tool(fw, "backlog_release_item_check")
+        ver = open(os.path.join(ROOT, "VERSION.txt")).read().strip()
+        tags = subprocess.run(["git", "-C", ROOT, "tag", "--merged", "HEAD", "--list", "IPage-v*"], capture_output=True, text=True).stdout.split()
+        tags = sorted([t for t in tags if t != "IPage-v" + ver and re.match(r"IPage-v\d+\.\d+\.\d+$", t)], key=lambda t: [int(x) for x in t[7:].split(".")])
+        args = ["--register", "05-lineage/interactive_page_lineage_abox_v*.ttl", "--governed", "01-ontologies,02-shacl-safeguards,03-tooling,05-lineage,06-page-measure,08-default-format", "--changelog", "04-documentation/CHANGELOG_v*.md"]
+        if tags:
+            r = subprocess.run([sys.executable, ric, ROOT, tags[-1]] + args, capture_output=True, text=True, cwd=ROOT)
+            v = [l for l in r.stdout.splitlines() if l.startswith("VERDICT")]
+            check("the framework's release item check passes from %s" % tags[-1], bool(v) and "PASS" in v[-1], v[-1][:160] if v else r.stderr.strip()[-200:])
+        else:
+            check("the framework's release item check passes", False, "no earlier IPage-v* release tag in this clone (the tags are local to the session's clone)")
+        import tempfile, shutil
+        tmp = tempfile.mkdtemp()
+        def g(*a): return subprocess.run(["git", "-C", tmp] + list(a), capture_output=True, text=True)
+        g("init", "-q"); g("config", "user.email", "probe@ipage"); g("config", "user.name", "probe")
+        os.makedirs(os.path.join(tmp, "03-tooling")); os.makedirs(os.path.join(tmp, "05-lineage")); os.makedirs(os.path.join(tmp, "04-documentation"))
+        shutil.copy(reg, os.path.join(tmp, "05-lineage", os.path.basename(reg)))
+        open(os.path.join(tmp, "03-tooling", "tool_v1_0_0.py"), "w").write("print(1)\n")
+        g("add", "-A"); g("commit", "-qm", "base"); g("tag", "IPage-v0.0.1")
+        open(os.path.join(tmp, "03-tooling", "tool_v1_0_0.py"), "w").write("print(2)\n")
+        open(os.path.join(tmp, "04-documentation", "CHANGELOG_v0_0_2.md"), "w").write("# probe\n\n**Unplanned work:** None.\n")
+        g("add", "-A"); g("commit", "-qm", "a governed change with no item moved")
+        r = subprocess.run([sys.executable, ric, tmp, "IPage-v0.0.1"] + args, capture_output=True, text=True, cwd=tmp)
+        v = [l for l in r.stdout.splitlines() if l.startswith("VERDICT")]
+        check("the release item check refuses the planted span of story D10", bool(v) and "PASS" not in v[-1], v[-1][:160] if v else "no verdict: " + r.stderr.strip()[-160:])
+        shutil.rmtree(tmp, ignore_errors=True)
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 

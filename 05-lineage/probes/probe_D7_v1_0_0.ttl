@@ -1,0 +1,14 @@
+# Planted fault of story D7 (Lineage 4, box 2): a Delivery lineage whose Backlog stage output appears before its
+# Objective stage output. The release check runs the framework's order check on it at every release, with the
+# witness map beside it (probe_D7_witness_v1_0_0.json), and fails unless the order check refuses it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix ex: <http://example.org/ipage-probe-d7#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:L5 a backlog:Lineage ; rdfs:label "A Delivery lineage of IPage (planted fault)"@en ; backlog:lineageOrdinal 5 ; backlog:lineageArchived false .
+ex:M5 a backlog:Mission ; backlog:belongsToLineage ex:L5 .
+ex:O_Mission a backlog:StageOutput ; backlog:outputOfStage backlog:Stage_Mission ; backlog:belongsToLineage ex:L5 ; backlog:closedAtCommit "c1" ; backlog:hasStateDigest "d1" .
+ex:O_Scope a backlog:StageOutput ; backlog:outputOfStage backlog:Stage_Scope ; backlog:belongsToLineage ex:L5 ; backlog:consumesOutput ex:O_Mission ; backlog:closedAtCommit "c2" ; backlog:hasStateDigest "d2" .
+ex:O_Goal a backlog:StageOutput ; backlog:outputOfStage backlog:Stage_Goal ; backlog:belongsToLineage ex:L5 ; backlog:consumesOutput ex:O_Scope ; backlog:closedAtCommit "c3" ; backlog:hasStateDigest "d3" .
+ex:O_Backlog a backlog:StageOutput ; backlog:outputOfStage backlog:Stage_Backlog ; backlog:belongsToLineage ex:L5 ; backlog:consumesOutput ex:O_Objective ; backlog:closedAtCommit "c4" ; backlog:hasStateDigest "d5" .
+ex:O_Objective a backlog:StageOutput ; backlog:outputOfStage backlog:Stage_Objective ; backlog:belongsToLineage ex:L5 ; backlog:consumesOutput ex:O_Goal ; backlog:closedAtCommit "c5" ; backlog:hasStateDigest "d4" .
+ex:S1 a backlog:Story ; backlog:hasIdentifier "S1" ; backlog:hasState backlog:Ready ; backlog:belongsToLineage ex:L5 .
