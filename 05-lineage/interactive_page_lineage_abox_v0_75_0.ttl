@@ -6060,3 +6060,11 @@ pcl:Ev8_Defect4_R3_Withdraw a backlog:TransitionEvent ;
     backlog:viaTransition backlog:T_WithdrawProposed .
 pcl:Appr_Defect4_R3_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Defect4_R3 ; backlog:approvalOnControlLevel backlog:CL_Story ;
     backlog:approvedByControl "backlog_step_check keep: the focused check of what differs from the last commit" ; backlog:coversContentDigest "1474edf7dac8012685d60d2e84006aed764b708e5deb167568c4343b6b357ef8" ; backlog:approvedAt "2026-12-01T08:15:11Z"^^xsd:dateTime .
+
+pcl:Out4_Scope4 a backlog:StageOutput ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:closedAtCommit "the commit that records this output on branch lineage4-work, after the revision's retraction (witnessed by git, not asserted)"^^xsd:string ;
+    backlog:consumesOutput pcl:Out4_Mission ;
+    backlog:hasRationale "Scope stage of Lineage 4 rebuilt by the fourth stage revision (ruling IP-R15): the scope's areas, deliverables and exclusions as they stand, with the domain entity the stories cover (A Delivery lineage of IPage) now inside the stage; the digest is the framework's own state_digest over this stage's element types (table v5)."^^xsd:string ;
+    backlog:hasStateDigest "95c45412b006f9c17f2169e86ced61d3c62b9f5b5d1ebbdc02835bf6d86eeb54"^^xsd:string ;
+    backlog:outputOfStage backlog:Stage_Scope .
