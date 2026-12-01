@@ -2753,7 +2753,7 @@ pcl:Story4_D6 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D6 ;
     backlog:hasReach 5.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:Cancelled ;
     backlog:hasTitle "Queue the Delivery lineages to come, each at Opened with its mission, the rule-check repair first"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_3,
@@ -3605,7 +3605,7 @@ pcl:Story4_D8 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D8 ;
     backlog:hasReach 4.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:Cancelled ;
     backlog:hasTitle "The release gate refuses a queue whose order is broken or that runs two unconnected Delivery lineages at once"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_3,
@@ -3632,7 +3632,7 @@ pcl:Story4_D9 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D9 ;
     backlog:hasReach 5.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:Cancelled ;
     backlog:hasTitle "The release gate refuses a Delivery lineage that opens a box before its packages are chosen and its forecast discussed"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_3,
@@ -10583,3 +10583,249 @@ pcl:Run4_outside_20261201T230015Z_e18 a backlog:ArtifactEvidence ; prov:wasGener
 pcl:Run4_outside_20261201T230015Z_e19 a backlog:ArtifactEvidence ; prov:wasGeneratedBy pcl:Run4_outside_20261201T230015Z ; backlog:hasArtifactPath "backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_run-facts-of-the-first-governing-lineage_v1_0_0.md"^^xsd:string ; rdfs:label "changed by 7f37d961 Handover from IPage: facts of the first run of a governing lineage"^^xsd:string .
 pcl:Run4_outside_20261201T230015Z_e20 a backlog:ArtifactEvidence ; prov:wasGeneratedBy pcl:Run4_outside_20261201T230015Z ; backlog:hasArtifactPath "backlog-roadmap-framework/07-handover-inbox/pending/HANDOVER_ipage_to_backlog-roadmap-framework_seven-points-found-preparing-box-1_v1_1_0.md"^^xsd:string ; rdfs:label "changed by ffa63895 IPage handover to BRSF v1.1.0: seven points found preparing box 1 (replaces v1.0.0)"^^xsd:string .
 pcl:Run4_outside_20261201T230015Z_e21 a backlog:ArtifactEvidence ; prov:wasGeneratedBy pcl:Run4_outside_20261201T230015Z ; backlog:hasArtifactPath "backlog-roadmap-framework/07-handover-inbox/pending/RESPONSE_ipage_to_backlog-roadmap-framework_reply-to-status-report_v1_0_0.md"^^xsd:string ; rdfs:label "changed by 0c791f86 Reply from IPage to the BRSF session's status report: inbox location, box tool v2.0.0 tried on IPage's register (open refused), full texts attached"^^xsd:string .
+
+# ---- box 3 grooming (rulings IP-R13 and IP-R17): successors of stories D6, D8 and D9, read by the objectives' stored queries and the framework's checks, depending on the replacement of story D10 ----
+pcl:Tool_BRSF_RunMeasures a backlog:ToolScript ;
+    rdfs:label "backlog_run_measures: the framework's runner of an objective's stored measurement query"@en ;
+    backlog:acceptsGraphPath true ;
+    backlog:scriptFileName "packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_run_measures_v1_1_0.py"^^xsd:string .
+pcl:Tool_BRSF_Validate a backlog:ToolScript ;
+    rdfs:label "backlog_validate: the framework's validator of a register against its shapes"@en ;
+    backlog:acceptsGraphPath true ;
+    backlog:scriptFileName "packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_validate_v1_22_0.py"^^xsd:string .
+pcl:Story4_D6_2 a backlog:Story ;
+    rdfs:label "Queue the Delivery lineages to come, each at Opened with its mission, the rule-check repair first"@en ;
+    backlog:hasTitle "Queue the Delivery lineages to come, each at Opened with its mission, the rule-check repair first"@en ;
+    backlog:hasIdentifier "IPG4-S-D6-2"^^xsd:string ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 2.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.9 ;
+    backlog:hasPriorityScore pcl:Score4_D6_2 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_D6_2 ;
+    backlog:pursuesObjective pcl:Obj4v2_Roadmap, pcl:Obj4v2_Mission ;
+    backlog:satisfiesDeliverable pcl:Del4_D6 ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_Creation ;
+    backlog:hasApplicableConcern backlog:Concern_Data ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P3 , pcl:It4_3 ;
+    prov:wasRevisionOf pcl:Story4_D6 ;
+    prov:wasDerivedFrom pcl:Find_4_CriteriaNameScript .
+pcl:AC4_D6_2 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given the register, When the framework's measurement runner (backlog_run_measures) reads the stored query of the objective Obj4v2_Roadmap on the release that carries the story, Then it reads 0: at least one Delivery lineage after Lineage 4 is recorded at Opened with its mission, holds the framework's production lineage role, is governed by Lineage 4 (governsLineage), and takes its carried-forward deliverables in the recorded order, the repair of the rule checks first; the framework's validator holds the register conformant, and the framework's order check reads the queued lineage as ordered, or as unwitnessed and disclosed."^^xsd:string ;
+    backlog:measuredWithTool pcl:Tool_BRSF_RunMeasures , pcl:Tool_BRSF_Validate , pcl:Tool_BRSF_OrderCheck ;
+    backlog:measuredWithVersion "the vendored framework 5.5.49"^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_3_D6_verification_v1_0_0.md"^^xsd:string .
+pcl:Score4_D6_2 a backlog:PriorityScore ;
+    rdfs:label "Score of the successor story at grooming"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 5.0 ; backlog:hasConfidence 0.9 ; backlog:hasEffort 2.0 ;
+    backlog:hasScoreValue 11.25 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, the values of the story it succeeds, unchanged: the deliverable, its reach and its impact are the same; only the criterion's reading changed."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Epic4_Roadmap backlog:decomposesInto pcl:Story4_D6_2 .
+pcl:Refine4_D6_2 a backlog:RefinementEvent ;
+    backlog:refines pcl:Story4_D6_2 ;
+    backlog:groomsForIteration pcl:It4_3 ;
+    backlog:addressesConcern backlog:Concern_Data ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 3 under rulings IP-R13 and IP-R17, as the successor of story D6, whose criterion read IPage's own measurement script (box 8 finding CriteriaNameScript). Concern: data, because the work is records of the register (the queued lineage, its mission, its role and its governing link). Tasks planned: analysis (which verified gaps give the queued lineage its mission, and which carried-forward deliverables it takes, in which order), design (the records and their links), build (the records, written with the framework's lineage steps), verification (the stored query reads 0; validator and order check), validation (an independent review against the Definition of Done)."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+pcl:Obj4v2_Roadmap backlog:metricMovableBy pcl:Story4_D6_2 .
+pcl:Obj4v2_Mission backlog:metricMovableBy pcl:Story4_D6_2 .
+pcl:Story4_D6 backlog:hasRationale "Withdrawn on 2026-12-02 before it started, under rulings IP-R13 and IP-R17 (box 8 finding CriteriaNameScript): its criterion reads IPage's own measurement script, which the Definition of Done forbids (DoD4_7), and a released criterion cannot be edited; it is succeeded by pcl:Story4_D6_2, which keeps its deliverable, score and box and is read by the objectives' stored queries and the framework's checks."^^xsd:string .
+pcl:Ev3_Story4_D6_Withdraw a backlog:TransitionEvent ; backlog:transitionedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run4_Builder0 ; backlog:transitionedItem pcl:Story4_D6 ; backlog:viaTransition backlog:T_WithdrawProposed .
+pcl:Story4_D8_2 a backlog:Story ;
+    rdfs:label "The release gate refuses a queue whose order is broken or that runs two unconnected Delivery lineages at once"@en ;
+    backlog:hasTitle "The release gate refuses a queue whose order is broken or that runs two unconnected Delivery lineages at once"@en ;
+    backlog:hasIdentifier "IPG4-S-D8-2"^^xsd:string ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 3.0 ; backlog:hasReach 4.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ;
+    backlog:hasPriorityScore pcl:Score4_D8_2 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_D8_2 ;
+    backlog:pursuesObjective pcl:Obj4v2_X_Order, pcl:Obj4v2_Execution, pcl:Obj4v2_Mission ;
+    backlog:satisfiesDeliverable pcl:Del4_D8 ;
+    backlog:dependsOn pcl:Story4_D10_2 ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_Creation ;
+    backlog:hasApplicableConcern backlog:Concern_Architecture ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P3 , pcl:It4_3 ;
+    prov:wasRevisionOf pcl:Story4_D8 ;
+    prov:wasDerivedFrom pcl:Find_4_CriteriaNameScript , pcl:Find_4_ProbeRoleByLabel , pcl:Find_4_ProbeReadsNoVersion .
+pcl:AC4_D8_2 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given IPage's release check, IPage's shapes and the register, When the release check runs at a release, Then a rule in IPage's shapes, run by the release check, refuses a queue of Delivery lineages (lineages holding the framework's production role, not named so by label) whose order is broken or in which two run at once with no link between their items; a planted probe register holding each of the two faults runs at every release and makes the release check fail, the step requiring the rule's own refusal in its words; the live register passes; the stored query of the objective Obj4v2_X_Order, read by the framework's measurement runner, reads 0 on the release that carries the story."^^xsd:string ;
+    backlog:measuredWithTool pcl:Tool_ReleaseCheck , pcl:Tool_BRSF_Validate , pcl:Tool_BRSF_RunMeasures ;
+    backlog:measuredWithVersion "release_check: the version that first carries this step; the vendored framework 5.5.49"^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_3_D8_verification_v1_0_0.md"^^xsd:string .
+pcl:Score4_D8_2 a backlog:PriorityScore ;
+    rdfs:label "Score of the successor story at grooming"@en ;
+    backlog:hasReach 4.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 3.0 ;
+    backlog:hasScoreValue 4.27 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, the values of the story it succeeds, unchanged: the deliverable, its reach and its impact are the same; only the criterion's reading changed."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Epic4_X_Order backlog:decomposesInto pcl:Story4_D8_2 .
+pcl:Refine4_D8_2 a backlog:RefinementEvent ;
+    backlog:refines pcl:Story4_D8_2 ;
+    backlog:groomsForIteration pcl:It4_3 ;
+    backlog:addressesConcern backlog:Concern_Architecture ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 3 under rulings IP-R13 and IP-R17, as the successor of story D8, whose criterion read IPage's own measurement script (box 8 finding CriteriaNameScript) and which depended on story D10, withdrawn; the successor depends on its replacement, D10 (successor). Concern: architecture, because the rule is a new shape of IPage beside the framework's and the release check runs it. Carries box 2's findings ProbeRoleByLabel (the probes use the production role, and the D7 probe's next version takes it) and ProbeReadsNoVersion (each probe requires the rule's own refusal). Tasks planned: analysis (what the framework already checks of a lineage queue, and the gap), design (the shape and the two probes), build (the shape, the probes, the release check's step), integration (the shape run by the release check), verification (the gate fails each probe and passes the register; X_Order reads 0), validation (an independent review against the Definition of Done)."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+pcl:Obj4v2_X_Order backlog:metricMovableBy pcl:Story4_D8_2 .
+pcl:Obj4v2_Execution backlog:metricMovableBy pcl:Story4_D8_2 .
+pcl:Obj4v2_Mission backlog:metricMovableBy pcl:Story4_D8_2 .
+pcl:Story4_D8 backlog:hasRationale "Withdrawn on 2026-12-02 before it started, under rulings IP-R13 and IP-R17 (box 8 finding CriteriaNameScript): its criterion reads IPage's own measurement script, which the Definition of Done forbids (DoD4_7), and a released criterion cannot be edited; it also depends on story D10, withdrawn, and a live story that depends on cancelled work cannot finish under the framework's rules; it is succeeded by pcl:Story4_D8_2, which keeps its deliverable, score and box and is read by the objectives' stored queries and the framework's checks."^^xsd:string .
+pcl:Ev3_Story4_D8_Withdraw a backlog:TransitionEvent ; backlog:transitionedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run4_Builder0 ; backlog:transitionedItem pcl:Story4_D8 ; backlog:viaTransition backlog:T_WithdrawProposed .
+pcl:Story4_D9_2 a backlog:Story ;
+    rdfs:label "The release gate refuses a Delivery lineage that opens a box before its packages are chosen and its forecast discussed"@en ;
+    backlog:hasTitle "The release gate refuses a Delivery lineage that opens a box before its packages are chosen and its forecast discussed"@en ;
+    backlog:hasIdentifier "IPG4-S-D9-2"^^xsd:string ;
+    backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasState backlog:Proposed ;
+    backlog:hasEffort 3.0 ; backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ;
+    backlog:hasPriorityScore pcl:Score4_D9_2 ;
+    backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
+    backlog:hasExecutionModality backlog:Mode_Automated ;
+    backlog:appliesDefinitionOfDone pcl:DoD4 ;
+    backlog:hasAcceptanceCriterion pcl:AC4_D9_2 ;
+    backlog:pursuesObjective pcl:Obj4v2_A_Planning, pcl:Obj4v2_Execution, pcl:Obj4v2_Mission ;
+    backlog:satisfiesDeliverable pcl:Del4_D9 ;
+    backlog:dependsOn pcl:Story4_D10_2 ;
+    backlog:coversEntity pcl:DomainEntity_DeliveryLineage ;
+    backlog:coversStage backlog:Stage_ActiveUse ;
+    backlog:hasApplicableConcern backlog:Concern_Architecture ;
+    backlog:responsible pcl:Run4_Builder0 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P3 , pcl:It4_3 ;
+    prov:wasRevisionOf pcl:Story4_D9 ;
+    prov:wasDerivedFrom pcl:Find_4_CriteriaNameScript , pcl:Find_4_ProbeReadsNoVersion .
+pcl:AC4_D9_2 a backlog:AcceptanceCriterion ;
+    backlog:hasGherkinText "Given IPage's release check, the framework's shapes, IPage's shapes and the register, When the release check runs at a release, Then it refuses a Delivery lineage (by the framework's production role) whose first box opens before the packages it plans are chosen, or whose forecast carries no record that it was discussed with the Owner (the framework's rule on forecast discussion), or whose box has no base plan read against it at the box's end; a planted probe register holding each fault runs at every release and makes the release check fail, the step requiring the refusal in the rule's own words; the live register passes; the stored query of the objective Obj4v2_A_Planning, read by the framework's measurement runner, reads one less on the release that carries the story than before it."^^xsd:string ;
+    backlog:measuredWithTool pcl:Tool_ReleaseCheck , pcl:Tool_BRSF_Validate , pcl:Tool_BRSF_RunMeasures ;
+    backlog:measuredWithVersion "release_check: the version that first carries this step; the vendored framework 5.5.49"^^xsd:string ;
+    backlog:satisfiedByArtifact "05-lineage/box4_3_D9_verification_v1_0_0.md"^^xsd:string .
+pcl:Score4_D9_2 a backlog:PriorityScore ;
+    rdfs:label "Score of the successor story at grooming"@en ;
+    backlog:hasReach 5.0 ; backlog:hasImpact 4.0 ; backlog:hasConfidence 0.8 ; backlog:hasEffort 3.0 ;
+    backlog:hasScoreValue 5.33 ;
+    backlog:hasScoreRationale "reach x impact x confidence / effort, the values of the story it succeeds, unchanged: the deliverable, its reach and its impact are the same; only the criterion's reading changed."^^xsd:string ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RICE .
+pcl:Epic4_X_Planning backlog:decomposesInto pcl:Story4_D9_2 .
+pcl:Refine4_D9_2 a backlog:RefinementEvent ;
+    backlog:refines pcl:Story4_D9_2 ;
+    backlog:groomsForIteration pcl:It4_3 ;
+    backlog:addressesConcern backlog:Concern_Architecture ;
+    backlog:hasWorkKind backlog:WorkKind_Preparation ;
+    backlog:hasRefinementOutcome "Groomed for box 3 under rulings IP-R13 and IP-R17, as the successor of story D9, whose criterion read IPage's own measurement script (box 8 finding CriteriaNameScript) and which depended on story D10, withdrawn; the successor depends on its replacement, D10 (successor). Concern: architecture, because the gate combines the framework's forecast-discussion rule with a shape of IPage for packages chosen before the first box. Carries box 2's finding ProbeReadsNoVersion (each probe requires the rule's own refusal). Tasks planned: analysis (which of the three faults the framework's rules already refuse, and the gap), design (the shape and the probes), build (the shape, the probes, the release check's step), integration (the rules run by the release check), verification (the gate fails each probe and passes the register; A_Planning reads one less), validation (an independent review against the Definition of Done)."^^xsd:string ;
+    backlog:refinedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:refinedBy backlog:Builder .
+pcl:Obj4v2_A_Planning backlog:metricMovableBy pcl:Story4_D9_2 .
+pcl:Obj4v2_Execution backlog:metricMovableBy pcl:Story4_D9_2 .
+pcl:Obj4v2_Mission backlog:metricMovableBy pcl:Story4_D9_2 .
+pcl:Story4_D9 backlog:hasRationale "Withdrawn on 2026-12-02 before it started, under rulings IP-R13 and IP-R17 (box 8 finding CriteriaNameScript): its criterion reads IPage's own measurement script, which the Definition of Done forbids (DoD4_7), and a released criterion cannot be edited; it also depends on story D10, withdrawn, and a live story that depends on cancelled work cannot finish under the framework's rules; it is succeeded by pcl:Story4_D9_2, which keeps its deliverable, score and box and is read by the objectives' stored queries and the framework's checks."^^xsd:string .
+pcl:Ev3_Story4_D9_Withdraw a backlog:TransitionEvent ; backlog:transitionedAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run4_Builder0 ; backlog:transitionedItem pcl:Story4_D9 ; backlog:viaTransition backlog:T_WithdrawProposed .
+pcl:Story4_D12 backlog:dependsOn pcl:Story4_D8_2 , pcl:Story4_D9_2 .
+pcl:Score4_Roadmap_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, box 3 grooming"@en ;
+    backlog:hasEffort 4.0 ;
+    backlog:hasScoreValue 11.25 ;
+    backlog:hasScoreRationale "The roll-up of G229 after the successor joined the epic: (11.25 x 2 for D6, withdrawn and still scored + 11.25 x 2 for D6's successor) / 4."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_Roadmap_RollUp1 ;
+    backlog:rescoreDecidedBy pcl:Find_4_CriteriaNameScript ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_Roadmap backlog:hasPriorityScore pcl:Score4_Roadmap_RollUp2 .
+pcl:Score4_X_Order_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, box 3 grooming"@en ;
+    backlog:hasEffort 6.0 ;
+    backlog:hasScoreValue 4.27 ;
+    backlog:hasScoreRationale "The roll-up of G229 after the successor joined the epic: (4.27 x 3 for D8, withdrawn and still scored + 4.27 x 3 for D8's successor) / 6."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_X_Order_RollUp1 ;
+    backlog:rescoreDecidedBy pcl:Find_4_CriteriaNameScript ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_X_Order backlog:hasPriorityScore pcl:Score4_X_Order_RollUp2 .
+pcl:Score4_X_Planning_RollUp2 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, box 3 grooming"@en ;
+    backlog:hasEffort 15.0 ;
+    backlog:hasScoreValue 5.064 ;
+    backlog:hasScoreRationale "The roll-up of G229 after the successor joined the epic: (5.33 x 3 for D9, withdrawn and still scored + 5.33 x 3 for D13 + 5.33 x 3 for D14 + 4.0 x 3 for D18 + 5.33 x 3 for D9's successor) / 15."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_X_Planning_RollUp1 ;
+    backlog:rescoreDecidedBy pcl:Find_4_CriteriaNameScript ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_X_Planning backlog:hasPriorityScore pcl:Score4_X_Planning_RollUp2 .
+pcl:Score4_Execution_RollUp4 a backlog:PriorityScore ;
+    rdfs:label "Score of the epic collected from its children, box 3 grooming"@en ;
+    backlog:hasEffort 42.0 ;
+    backlog:hasScoreValue 5.2416 ;
+    backlog:hasScoreRationale "The roll-up of G229 after the successor joined the epic: (5.33 x 6 + 5.33 x 3 + 6.601 x 3 + 3.63 x 6 + 4.27 x 3 + 6.335 x 9 + 5.064 x 12) / 42, each child weighted by the effort it carries as released; only the planning epic's live score changed (4.9975 to 5.064)."^^xsd:string ;
+    backlog:replacesScore pcl:Score4_Execution_RollUp3 ;
+    backlog:rescoreDecidedBy pcl:Find_4_CriteriaNameScript ;
+    backlog:scoredAt "2026-12-01T23:08:27+00:00"^^xsd:dateTime ;
+    backlog:scoredByMethod backlog:Method_RollUp .
+pcl:Epic4_Execution backlog:hasPriorityScore pcl:Score4_Execution_RollUp4 .
+pcl:Refused_Lineage04_20261201T230956Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage04 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-01T23:09:56Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:refusedByRule "the lineage: - Violation http://example.org/rdodi/page-conditions-lineage#Rst4_1: L1: this restart retracts the chain that ordered EVERY item of its lineage, yet an item of that lineage (or of one of its parts) carries no preLineageItem true. Retraction un-orders the whole lineage," .
+pcl:Refused_Lineage04_20261201T231031Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage04 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-01T23:10:31Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:refusedByRule "the lineage: - Violation http://example.org/rdodi/page-conditions-lineage#Rst4_1: L1: this restart retracts the chain that ordered EVERY item of its lineage, yet an item of that lineage (or of one of its parts) carries no preLineageItem true. Retraction un-orders the whole lineage," .
+pcl:Refused_Lineage04_20261201T231106Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage04 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-01T23:11:06Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps adapt" ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:refusedByRule "the lineage: - Violation http://example.org/rdodi/page-conditions-lineage#Rst4_1: L1: this restart retracts the chain that ordered EVERY item of its lineage, yet an item of that lineage (or of one of its parts) carries no preLineageItem true. Retraction un-orders the whole lineage," .
+
+# the successors are items of the restarted lineage: pre-lineage from the restart on, they enter by admission (the rule of the restart)
+pcl:Story4_D6_2 backlog:preLineageItem true .
+pcl:Story4_D8_2 backlog:preLineageItem true .
+pcl:Story4_D9_2 backlog:preLineageItem true .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_6> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 8's retrospective found the criterion of story D6 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4v2_Roadmap> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_6> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_6> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 2 point(s) of recorded effort; serves objective Obj4v2_Roadmap; computed from the register at 2026-12-01T23:11:49Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_6> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_6> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Box 8's retrospective found the criterion of story D6 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul) and ruling IP-R17 (Owner, 2026-12-02, 01:53 Istanbul), recorded in this register as Ruling_IP13 and Ruling_IP17: what is incomplete is replanned into the next sprints, and the lineage's own ways are used first." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Story4_D6_2> .
+pcl:Appr_Lineage04_Lineage_7 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T23:12:16Z"^^xsd:dateTime .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_7> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 8's retrospective found the criterion of story D8 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4v2_X_Order> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_7> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_7> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 3 point(s) of recorded effort; serves objective Obj4v2_X_Order; computed from the register at 2026-12-01T23:12:17Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_7> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_7> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Box 8's retrospective found the criterion of story D8 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul) and ruling IP-R17 (Owner, 2026-12-02, 01:53 Istanbul), recorded in this register as Ruling_IP13 and Ruling_IP17: what is incomplete is replanned into the next sprints, and the lineage's own ways are used first." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Story4_D8_2> .
+pcl:Appr_Lineage04_Lineage_8 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T23:12:44Z"^^xsd:dateTime .
+
+<http://example.org/rdodi/page-conditions-lineage#CR_8> a backlog:ChangeRequest ; backlog:requestsChangeTo <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:hasChangeDirection backlog:Direction_Grow ; backlog:hasChangeRequestRationale "Box 8's retrospective found the criterion of story D9 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10." ;
+    backlog:hasDisposition backlog:Disp_Accepted ; backlog:supportsObjective <http://example.org/rdodi/page-conditions-lineage#Obj4v2_A_Planning> ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> .
+<http://example.org/rdodi/page-conditions-lineage#IA_8> a backlog:ImpactAssessment ; backlog:analyzesRequest <http://example.org/rdodi/page-conditions-lineage#CR_8> ; backlog:hasImpactStatement "1 item(s) added to Lineage04, 3 point(s) of recorded effort; serves objective Obj4v2_A_Planning; computed from the register at 2026-12-01T23:12:45Z." .
+<http://example.org/rdodi/page-conditions-lineage#SC_8> a backlog:ScopeChange ; backlog:fulfillsRequest <http://example.org/rdodi/page-conditions-lineage#CR_8> ; backlog:changesScope <http://example.org/rdodi/page-conditions-lineage#Scope4> ; backlog:decidedBy backlog:Owner ; backlog:belongsToLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    backlog:hasScopeChangeRationale "Box 8's retrospective found the criterion of story D9 reading IPage's own measurement script, which the Definition of Done forbids (DoD4_7); a released criterion cannot be edited. The story is withdrawn and succeeded by a story that keeps its deliverable, score and box, read by the objective's stored query and the framework's checks, and depending on the replacement of story D10 where it depended on D10. Owner decision: Ruling IP-R13 (Owner, 2026-12-01, 09:22 Istanbul) and ruling IP-R17 (Owner, 2026-12-02, 01:53 Istanbul), recorded in this register as Ruling_IP13 and Ruling_IP17: what is incomplete is replanned into the next sprints, and the lineage's own ways are used first." ;
+    backlog:admitsItem <http://example.org/rdodi/page-conditions-lineage#Story4_D9_2> .
+pcl:Appr_Lineage04_Lineage_9 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps adapt: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "d9ef539b3b18f35f9305bbdc7277324b1487f8a530c028e22e4da927f630a366" ; backlog:approvedAt "2026-12-01T23:13:14Z"^^xsd:dateTime .
+pcl:Appr_Story4_D6_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D6 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "e88854014a360256da4be6a175f8d0ad4f80c3299d9f369d7cd9dbfe3f04d90c" ; backlog:approvedAt "2026-12-01T23:13:38Z"^^xsd:dateTime .
+pcl:Appr_Story4_D8_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D8 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "672c2ba7e6d0697db49bd5bba222a54cb43da0c0fa1356b7e5a23a861b2c8c4b" ; backlog:approvedAt "2026-12-01T23:13:39Z"^^xsd:dateTime .
+pcl:Appr_Story4_D9_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D9 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "f0f7db11aa71916c0d955ecb0091132aae7965a473f386984840462827975957" ; backlog:approvedAt "2026-12-01T23:13:40Z"^^xsd:dateTime .
+pcl:Appr_Story4_D6_2_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D6_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "ef0cd7547e1419cef59b9f0a706a8bed620928f9b491ca05866514cc5bb67c6a" ; backlog:approvedAt "2026-12-01T23:13:41Z"^^xsd:dateTime .
+pcl:Appr_Story4_D8_2_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D8_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "ca482c19ac42a268e82f269edcc2ce9217e4fc02757dd7d3f26a8c571a637083" ; backlog:approvedAt "2026-12-01T23:13:42Z"^^xsd:dateTime .
+pcl:Appr_Story4_D9_2_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D9_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 3 grooming: three stories withdrawn and succeeded (rulings IP-R13, IP-R17); the records beside the change were checked and 16 current approval(s) of the lineage were relied on" ; backlog:coversContentDigest "48d70d14bfa7b8ed71697ef71d4cf8dd5796f3585603141900e8f79f36ebf5f2" ; backlog:approvedAt "2026-12-01T23:13:43Z"^^xsd:dateTime .
