@@ -5009,3 +5009,11 @@ pcl:Ruling_IP13 a backlog:GovernanceRuling ;
     <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
     <http://example.org/backlog#hasImpedimentStatement> "The box tool's close refuses the two hand-overs moved into the accepted folder inside box 1 (commit e0eeed1, 2026-12-01 05:59 UTC) as governed files changed before the box opened: it judges a file's age by its modification time, and a move keeps the time the file had in November. Found by a trial close on an exact copy." ;
     <http://example.org/backlog#raisedAt> "2026-12-01T06:32:15Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+# ---- 2026-12-01: ruling IP-R14 (the two moved hand-overs carry the time they were moved) ----
+pcl:Ruling_IP14 a backlog:GovernanceRuling ;
+    rdfs:label "The two hand-overs moved into the accepted folder in box 1 carry the time they were moved"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R14"^^xsd:string ;
+    backlog:hasRulingStatement "The box tool judges a governed file's age by its modification time, which a move keeps. The two hand-overs moved into the accepted folder inside box 1 kept the times they had in November. Their modification times are set to the moment they were moved, the commit e0eeed1 at 2026-12-01T05:59:43Z, so the close reads them by the time they took their place. The tool fault stays recorded as the impediment Imp_4_2, goes to the box's retrospective, and is handed to the framework."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-01, about 09:35 Istanbul, choosing 'Set true move time (Recommended)' to the session's question: set the two files' times to the moment they were moved (the commit that moved them), record that and the tool fault, close now; the fault goes to the retrospective and to the framework."^^xsd:string .
