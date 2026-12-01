@@ -5924,3 +5924,69 @@ pcl:T_4_Defect4_R2_Verification backlog:integrityLevel 2 .
 pcl:T_4_Defect4_R2_Validation backlog:integrityLevel 2 .
 pcl:Appr_It4_8_Sprint_1 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step open: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "8e199b5efb868fd0cb5712125e6db5b83ea2d5438999f977144222cd780baabb" ; backlog:approvedAt "2026-12-01T07:29:40Z"^^xsd:dateTime .
+
+# ---- box 8: what each executor was told (executor briefs), and the test cases of R1 and R2, recorded after the opening ----
+pcl:Brief_4_8_R1_Analysis a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the analysis task of defect R1"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R1_Analysis ;
+    backlog:briefCriterion pcl:AC4_R1 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "For each of the 28 objectives of Lineage 4, state the condition its metric names and the register or file facts that show it, and how a measurement query is given to a released objective without editing a committed record."^^xsd:string .
+pcl:Brief_4_8_R1_Design a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the design task of defect R1"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R1_Design ;
+    backlog:briefCriterion pcl:AC4_R1 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Design the evidence records for facts held in files and the SPARQL SELECT of each objective, one number each."^^xsd:string .
+pcl:Brief_4_8_R1_Build a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the build task of defect R1"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R1_Build ;
+    backlog:briefCriterion pcl:AC4_R1 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Append the evidence records and the queries to the register; edit no committed record."^^xsd:string .
+pcl:Brief_4_8_R1_Verification a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the verification task of defect R1"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R1_Verification ;
+    backlog:briefCriterion pcl:AC4_R1 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Run the framework's measurement runner on all 28 objectives; each reproduces the last reading; plant each fact and see its reading move as the metric defines; record it in the box's verification report."^^xsd:string .
+pcl:Brief_4_8_R2_Design a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the design task of defect R2"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R2_Design ;
+    backlog:briefCriterion pcl:AC4_R2 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Decide which framework check replaces each of IPage's two audit scripts (digest, evidence) and how an archived lineage is read under the rules of its own day."^^xsd:string .
+pcl:Brief_4_8_R2_Build a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the build task of defect R2"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R2_Build ;
+    backlog:briefCriterion pcl:AC4_R2 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Write the release check's next version; remove earlier versions of box files from the tree so one version of each is live."^^xsd:string .
+pcl:Brief_4_8_R2_Integration a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the integration task of defect R2"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R2_Integration ;
+    backlog:briefCriterion pcl:AC4_R2 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Call the vendored framework tools (pipeline verifier, evidence bridge) from the release check."^^xsd:string .
+pcl:Brief_4_8_R2_Verification a backlog:ExecutorBrief ;
+    rdfs:label "Brief of the verification task of defect R2"@en ;
+    backlog:briefFor pcl:T_4_Defect4_R2_Verification ;
+    backlog:briefCriterion pcl:AC4_R2 ;
+    backlog:briefedExecutorInstance pcl:Run_4_8_Builder ;
+    rdfs:comment "Run the release check: every check passes except the reproduction of Lineage 4's own sealed stages, reported by name; a tampered stage digest and a removed evidence file each make it fail; record it in the box's verification report."^^xsd:string .
+pcl:TC4_R1_Reproduce a backlog:TestCase ;
+    rdfs:label "Every objective of Lineage 4 is read by its stored query and reproduces its last reading"@en ;
+    backlog:exercisesCriterion pcl:AC4_R1 ;
+    backlog:runsOnData "the register of Lineage 4 as released with the repair, and its archive"^^xsd:string .
+pcl:TC4_R1_PlantedFact a backlog:TestCase ;
+    rdfs:label "A planted fact moves each objective's reading as its metric defines"@en ;
+    backlog:exercisesCriterion pcl:AC4_R1 ;
+    backlog:runsOnData "a scratch copy of the register with one fact planted per objective (a deliverable left unmet, a hand-over put back in pending, a shape violation)"^^xsd:string .
+pcl:TC4_R2_Passes a backlog:TestCase ;
+    rdfs:label "The release check runs the framework's checks and passes, reporting Lineage 4's stage digests by name"@en ;
+    backlog:exercisesCriterion pcl:AC4_R2 ;
+    backlog:runsOnData "the release that carries the repair"^^xsd:string .
+pcl:TC4_R2_PlantedFault a backlog:TestCase ;
+    rdfs:label "A tampered stage digest and a removed evidence file each make the release check fail"@en ;
+    backlog:exercisesCriterion pcl:AC4_R2 ;
+    backlog:runsOnData "a scratch copy of the release with one recorded stage digest changed, and one with a verified evidence file removed"^^xsd:string .
