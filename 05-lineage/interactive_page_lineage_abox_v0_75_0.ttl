@@ -9619,3 +9619,11 @@ pcl:Appr_It4_2_Sprint_3 a backlog:StepApproval ; backlog:approvesItem pcl:It4_2 
     <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
     <http://example.org/backlog#hasImpedimentStatement> "The close of box 2 is refused by the framework's derivation of external blockers: the two withdrawn stories, Cancelled, stay members of the box from its earlier planning, and their published dependency on the cancelled repair of box 8 is read as unfinished work outside the box, so the closed box is called not deployable. Neither a cancelled member nor a cancelled dependency is unfinished work; the rule refuses a correct register. The only way to satisfy it in the step would be a false membership. The way: change the rule through change management, the framework's shape, by a handover with the case kept as a probe." ;
     <http://example.org/backlog#raisedAt> "2026-12-01T14:35:25Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+
+# ---- 2026-12-02: ruling IP-R17 (take up the framework's fixes; the lineage's own armed remedies first) ----
+pcl:Ruling_IP17 a backlog:GovernanceRuling ;
+    rdfs:label "Take up the framework's fixes and use the lineage's own armed remedies before asking the framework"@en ;
+    backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
+    backlog:hasRulingIdentifier "IP-R17"^^xsd:string ;
+    backlog:hasRulingStatement "IPage takes up the framework's release 5.5.49, which repairs the rule that refused the close of box 2, and continues under it. For a failure, the session first applies the ways the framework already gives for it (the impediment's listed ways, change requests, revisions, withdrawals and restarts in the running lineage) and asks the framework only when none of them applies."^^xsd:string ;
+    backlog:rulingSource "Owner, 2026-12-02, 01:53 Istanbul: 'Check the BRSF fixes. I suggest you the adapt the armored remedies for the lineage rather than asking BRSF for every failure.'"^^xsd:string .
