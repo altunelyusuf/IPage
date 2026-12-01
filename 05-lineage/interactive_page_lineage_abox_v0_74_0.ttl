@@ -2727,7 +2727,7 @@ pcl:Story4_D5 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D5 ;
     backlog:hasReach 1.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ;
     backlog:hasTitle "Verify that Lineage 2 stays set down in the archive with every item closed"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_1,
@@ -3179,7 +3179,7 @@ pcl:Story4_D1 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D1 ;
     backlog:hasReach 2.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ;
     backlog:hasTitle "Hand over the question on closing an epic to the framework's own inbox, and retire IPage's copy"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_1,
@@ -3268,7 +3268,7 @@ pcl:Story4_D2 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D2 ;
     backlog:hasReach 3.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ;
     backlog:hasTitle "Hand over the archive tool's three flaws, with their evidence, to the framework's own inbox"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_1,
@@ -3294,7 +3294,7 @@ pcl:Story4_D3 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D3 ;
     backlog:hasReach 2.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ;
     backlog:hasTitle "Settle the hand-over on a profile's own page format as scope of its Delivery lineage"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_1,
@@ -3320,7 +3320,7 @@ pcl:Story4_D4 a backlog:Story ;
     backlog:hasInvestmentCategory backlog:Cat_Maintenance ;
     backlog:hasPriorityScore pcl:Score4_D4 ;
     backlog:hasReach 2.0 ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ;
     backlog:hasTitle "Settle the hand-over on a page's version as scope of its Delivery lineage"@en ;
     backlog:memberOfContainer pcl:Backlog,
         pcl:It4_1,
@@ -3943,7 +3943,7 @@ pcl:It4_1 a backlog:Iteration ;
     backlog:hasCapacity 9.0 ;
     backlog:hasIdentifier "IPG4-BOX-1"^^xsd:string ;
     backlog:hasSprintGoal "Its stories meet their criteria; with the other boxes of package 1 the package is complete and can be deployed"@en ;
-    backlog:hasState backlog:Proposed ;
+    backlog:hasState backlog:InProgress ; backlog:iterationStart "2026-12-01T05:50:16Z"^^xsd:dateTime ;
     backlog:hasTitle "Box 1, package 1: D3, D4, D1, D2, D5"@en .
 
 pcl:Obj4_A_Phases a backlog:Objective ;
@@ -4330,7 +4330,7 @@ pcl:Lineage04 a backlog:Lineage ;
         backlog:RS_VerifierSession ;
     backlog:hasLineageArtifactDomain backlog:Domain_Infrastructure ;
     backlog:hasLineageDepthLevel backlog:Depth_FullChain ;
-    backlog:hasLineageStatus backlog:LS_Backlogged ;
+    backlog:hasLineageStatus backlog:LS_InProgress ;
     backlog:humanApprovalLevel 3 ;
     backlog:lineageArchived false ;
     backlog:lineageForMission pcl:Mission_G4 ;
@@ -4626,3 +4626,320 @@ pcl:Lineage04 backlog:governsWorkPath "05-lineage/box4_*"^^xsd:string ,
         "07-handover-inbox/deferred/**"^^xsd:string ,
         "07-handover-inbox/rejected/**"^^xsd:string ,
         "07-handover-inbox/HANDOVER_LOG.md"^^xsd:string .
+
+<http://example.org/report#Run_20261201T084950> a backlog:RoadmapReport ; backlog:hasRunTimestamp "2026-12-01T05:49:50Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; backlog:reportOf <http://example.org/rdodi/page-conditions-lineage#Backlog> ;
+    backlog:hasSection <http://example.org/backlog#Section_FlaggedItems> ;
+    backlog:hasSection <http://example.org/backlog#Section_LaunchReadiness> ;
+    backlog:hasSection <http://example.org/backlog#Section_LifecycleWorkflow> ;
+    backlog:hasSection <http://example.org/backlog#Section_NextLaunchScoped> ;
+    backlog:hasSection <http://example.org/backlog#Section_NextThroughput> ;
+    backlog:hasSection <http://example.org/backlog#Section_OrphanCoverageCheck> ;
+    backlog:hasSection <http://example.org/backlog#Section_PackageRanking> ;
+    backlog:hasSection <http://example.org/backlog#Section_RankedBacklog> ;
+    backlog:hasSection <http://example.org/backlog#Section_SilentGapCheck> .
+<http://example.org/rdodi/page-conditions-lineage#KickOff_1> a backlog:KickOff ; backlog:kicksOffLineage <http://example.org/rdodi/page-conditions-lineage#Lineage04> ; backlog:kickOffFor <http://example.org/rdodi/page-conditions-lineage#Backlog> ; backlog:kickedOffAt "2026-12-01T05:49:50Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; backlog:hasKickOffMode backlog:KickOff_Declared ; backlog:decidedBy backlog:Builder ; backlog:activatesReport <http://example.org/report#Run_20261201T084950> .
+pcl:Appr_Lineage04_Lineage_1 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps plan: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "1c6ed53232c5154243f3fa81b0289358d29bf46e8fe925e89d8f3f56a518c30f" ; backlog:approvedAt "2026-12-01T05:50:04Z"^^xsd:dateTime .
+
+# ---- box 1 of pcl:Lineage04: opened 2026-12-01T05:50:16Z by backlog_box_step ----
+pcl:Exec_Builder a backlog:Executor_SingleAgent ; rdfs:label "The builder agent: the session that does the work of a box"@en .
+pcl:Exec_Overseer a backlog:Executor_SingleAgent ; rdfs:label "The overseeing agent: the agent monitor, which reads the register and reports what needs attention"@en .
+pcl:Exec_Verifier a backlog:Executor_SingleAgent ; rdfs:label "The verifying agent: an agent that did not do the work and judges it against the evidence"@en .
+pcl:Exec_Approver a backlog:Executor_SingleAgent ; rdfs:label "The approving agent: the register validator, which accepts the box only if the register holds no new violation"@en .
+pcl:Run_4_1_Builder a backlog:ExecutorInstance , backlog:Executor_SingleAgent ; backlog:instanceOf pcl:Exec_Builder ; backlog:instantiatedFromVersion "3.6.0" ; backlog:instantiatedAt "2026-12-01T05:50:16Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D3_T_Refine a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D3 ; backlog:viaTransition backlog:T_Refine ; backlog:transitionedAt "2026-12-01T05:50:05Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder ; backlog:hasTransitionNote "Made ready for box 1 from the grooming the register already holds." .
+pcl:Chk_4_1_Story4_D3 a backlog:ReadinessCheck ; rdfs:label "Readiness of the story Story4_D3"@en ;
+    backlog:checksReadinessOf pcl:Story4_D3 ; backlog:readinessCheckedAt "2026-12-01T05:50:06Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_Story4_D3_AC , pcl:K_4_1_Story4_D3_Size , pcl:K_4_1_Story4_D3_Dep , pcl:K_4_1_Story4_D3_Input .
+pcl:K_4_1_Story4_D3_AC a backlog:ReadinessCriterion ; rdfs:label "The acceptance criterion reads as a test the validator can run"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D3_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D3_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D3_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_ST_4_Story4_D4_T_Refine a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D4 ; backlog:viaTransition backlog:T_Refine ; backlog:transitionedAt "2026-12-01T05:50:07Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder ; backlog:hasTransitionNote "Made ready for box 1 from the grooming the register already holds." .
+pcl:Chk_4_1_Story4_D4 a backlog:ReadinessCheck ; rdfs:label "Readiness of the story Story4_D4"@en ;
+    backlog:checksReadinessOf pcl:Story4_D4 ; backlog:readinessCheckedAt "2026-12-01T05:50:08Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_Story4_D4_AC , pcl:K_4_1_Story4_D4_Size , pcl:K_4_1_Story4_D4_Dep , pcl:K_4_1_Story4_D4_Input .
+pcl:K_4_1_Story4_D4_AC a backlog:ReadinessCriterion ; rdfs:label "The acceptance criterion reads as a test the validator can run"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D4_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D4_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D4_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_ST_4_Story4_D1_T_Refine a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D1 ; backlog:viaTransition backlog:T_Refine ; backlog:transitionedAt "2026-12-01T05:50:09Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder ; backlog:hasTransitionNote "Made ready for box 1 from the grooming the register already holds." .
+pcl:Chk_4_1_Story4_D1 a backlog:ReadinessCheck ; rdfs:label "Readiness of the story Story4_D1"@en ;
+    backlog:checksReadinessOf pcl:Story4_D1 ; backlog:readinessCheckedAt "2026-12-01T05:50:10Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_Story4_D1_AC , pcl:K_4_1_Story4_D1_Size , pcl:K_4_1_Story4_D1_Dep , pcl:K_4_1_Story4_D1_Input .
+pcl:K_4_1_Story4_D1_AC a backlog:ReadinessCriterion ; rdfs:label "The acceptance criterion reads as a test the validator can run"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D1_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D1_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D1_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_ST_4_Story4_D2_T_Refine a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D2 ; backlog:viaTransition backlog:T_Refine ; backlog:transitionedAt "2026-12-01T05:50:11Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder ; backlog:hasTransitionNote "Made ready for box 1 from the grooming the register already holds." .
+pcl:Chk_4_1_Story4_D2 a backlog:ReadinessCheck ; rdfs:label "Readiness of the story Story4_D2"@en ;
+    backlog:checksReadinessOf pcl:Story4_D2 ; backlog:readinessCheckedAt "2026-12-01T05:50:12Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_Story4_D2_AC , pcl:K_4_1_Story4_D2_Size , pcl:K_4_1_Story4_D2_Dep , pcl:K_4_1_Story4_D2_Input .
+pcl:K_4_1_Story4_D2_AC a backlog:ReadinessCriterion ; rdfs:label "The acceptance criterion reads as a test the validator can run"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D2_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D2_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D2_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_ST_4_Story4_D5_T_Refine a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D5 ; backlog:viaTransition backlog:T_Refine ; backlog:transitionedAt "2026-12-01T05:50:13Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder ; backlog:hasTransitionNote "Made ready for box 1 from the grooming the register already holds." .
+pcl:Chk_4_1_Story4_D5 a backlog:ReadinessCheck ; rdfs:label "Readiness of the story Story4_D5"@en ;
+    backlog:checksReadinessOf pcl:Story4_D5 ; backlog:readinessCheckedAt "2026-12-01T05:50:14Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_Story4_D5_AC , pcl:K_4_1_Story4_D5_Size , pcl:K_4_1_Story4_D5_Dep , pcl:K_4_1_Story4_D5_Input .
+pcl:K_4_1_Story4_D5_AC a backlog:ReadinessCriterion ; rdfs:label "The acceptance criterion reads as a test the validator can run"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D5_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D5_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_Story4_D5_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:DPlan_4_1 a backlog:DeploymentPlan ; backlog:hasWorkKind backlog:WorkKind_Planning ; backlog:deploymentPlanForBox pcl:It4_1 ; backlog:plansDeploymentUnit pcl:Rel_4_1 ; backlog:deploymentPlannedAt "2026-12-01T05:50:15Z"^^xsd:dateTime .
+pcl:Ceremony_4_Planning1 a backlog:SprintPlanningCeremony ; backlog:hasWorkKind backlog:WorkKind_Planning ; backlog:ceremonyFor pcl:It4_1 ; backlog:heldAt "2026-12-01T05:50:17Z"^^xsd:dateTime ;
+    backlog:includesPlanningEvent pcl:Plan_4_1_Story4_D3 , pcl:Plan_4_1_Story4_D4 , pcl:Plan_4_1_Story4_D1 , pcl:Plan_4_1_Story4_D2 , pcl:Plan_4_1_Story4_D5 .
+pcl:Plan_4_1_Story4_D3 a backlog:PlanningEvent ; rdfs:label "Story Story4_D3 planned into box 1"@en ;
+    backlog:plansItem pcl:Story4_D3 ; backlog:plannedInto pcl:It4_1 ; backlog:plannedAt "2026-12-01T05:50:18Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Story4_D3_Analysis , pcl:T_4_Story4_D3_Build , pcl:T_4_Story4_D3_Verification , pcl:T_4_Story4_D3_Validation .
+pcl:T_4_Story4_D3_Analysis a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D3-ANALYSIS" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_SystemAnalysis ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:22Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D3_Analysis a backlog:ReadinessCheck ; rdfs:label "Readiness of the analysis task of story Story4_D3"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D3_Analysis ; backlog:readinessCheckedAt "2026-12-01T05:50:20Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D3_Analysis_AC , pcl:K_4_1_T_Story4_D3_Analysis_Size , pcl:K_4_1_T_Story4_D3_Analysis_Dep , pcl:K_4_1_T_Story4_D3_Analysis_Input .
+pcl:K_4_1_T_Story4_D3_Analysis_AC a backlog:ReadinessCriterion ; rdfs:label "The task analyses what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Analysis_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Analysis_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Analysis_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D3_Analysis_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Analysis ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:19Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Analysis_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Analysis ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:21Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Analysis_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Analysis ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:22Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D3_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D3-BUILD" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Implementation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:27Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D3 a backlog:ReadinessCheck ; rdfs:label "Readiness of the task of story Story4_D3"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D3_Build ; backlog:readinessCheckedAt "2026-12-01T05:50:25Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D3_AC , pcl:K_4_1_T_Story4_D3_Size , pcl:K_4_1_T_Story4_D3_Dep , pcl:K_4_1_T_Story4_D3_Input .
+pcl:K_4_1_T_Story4_D3_AC a backlog:ReadinessCriterion ; rdfs:label "The task builds what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D3_Build_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Build ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:24Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Build_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Build ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:26Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Build_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Build ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:27Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D3_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D3-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:32Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D3_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Story4_D3"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D3_Verification ; backlog:readinessCheckedAt "2026-12-01T05:50:30Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D3_Verification_AC , pcl:K_4_1_T_Story4_D3_Verification_Size , pcl:K_4_1_T_Story4_D3_Verification_Dep , pcl:K_4_1_T_Story4_D3_Verification_Input .
+pcl:K_4_1_T_Story4_D3_Verification_AC a backlog:ReadinessCriterion ; rdfs:label "The task verifies what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Verification_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Verification_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Verification_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D3_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:29Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:31Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:32Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D3_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D3-VALIDATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:37Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D3_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Story4_D3"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D3_Validation ; backlog:readinessCheckedAt "2026-12-01T05:50:35Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D3_Validation_AC , pcl:K_4_1_T_Story4_D3_Validation_Size , pcl:K_4_1_T_Story4_D3_Validation_Dep , pcl:K_4_1_T_Story4_D3_Validation_Input .
+pcl:K_4_1_T_Story4_D3_Validation_AC a backlog:ReadinessCriterion ; rdfs:label "The task validates that what the acceptance criterion tests meets the need"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Validation_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Validation_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D3_Validation_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D3_Validation_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Validation ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:34Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Validation_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Validation ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:36Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D3_Validation_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D3_Validation ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:37Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Story4_D3 backlog:decomposesInto pcl:T_4_Story4_D3_Analysis , pcl:T_4_Story4_D3_Build , pcl:T_4_Story4_D3_Verification , pcl:T_4_Story4_D3_Validation ; backlog:memberOfContainer pcl:It4_1 ; backlog:startedAt "2026-12-01T05:50:38Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D3_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D3 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:38Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Plan_4_1_Story4_D4 a backlog:PlanningEvent ; rdfs:label "Story Story4_D4 planned into box 1"@en ;
+    backlog:plansItem pcl:Story4_D4 ; backlog:plannedInto pcl:It4_1 ; backlog:plannedAt "2026-12-01T05:50:39Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Story4_D4_Analysis , pcl:T_4_Story4_D4_Build , pcl:T_4_Story4_D4_Verification , pcl:T_4_Story4_D4_Validation .
+pcl:T_4_Story4_D4_Analysis a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D4-ANALYSIS" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_SystemAnalysis ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:43Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D4_Analysis a backlog:ReadinessCheck ; rdfs:label "Readiness of the analysis task of story Story4_D4"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D4_Analysis ; backlog:readinessCheckedAt "2026-12-01T05:50:41Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D4_Analysis_AC , pcl:K_4_1_T_Story4_D4_Analysis_Size , pcl:K_4_1_T_Story4_D4_Analysis_Dep , pcl:K_4_1_T_Story4_D4_Analysis_Input .
+pcl:K_4_1_T_Story4_D4_Analysis_AC a backlog:ReadinessCriterion ; rdfs:label "The task analyses what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Analysis_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Analysis_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Analysis_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D4_Analysis_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Analysis ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:40Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Analysis_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Analysis ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:42Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Analysis_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Analysis ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:43Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D4_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D4-BUILD" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Implementation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:48Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D4 a backlog:ReadinessCheck ; rdfs:label "Readiness of the task of story Story4_D4"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D4_Build ; backlog:readinessCheckedAt "2026-12-01T05:50:46Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D4_AC , pcl:K_4_1_T_Story4_D4_Size , pcl:K_4_1_T_Story4_D4_Dep , pcl:K_4_1_T_Story4_D4_Input .
+pcl:K_4_1_T_Story4_D4_AC a backlog:ReadinessCriterion ; rdfs:label "The task builds what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D4_Build_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Build ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:45Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Build_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Build ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:47Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Build_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Build ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:48Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D4_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D4-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:53Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D4_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Story4_D4"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D4_Verification ; backlog:readinessCheckedAt "2026-12-01T05:50:51Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D4_Verification_AC , pcl:K_4_1_T_Story4_D4_Verification_Size , pcl:K_4_1_T_Story4_D4_Verification_Dep , pcl:K_4_1_T_Story4_D4_Verification_Input .
+pcl:K_4_1_T_Story4_D4_Verification_AC a backlog:ReadinessCriterion ; rdfs:label "The task verifies what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Verification_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Verification_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Verification_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D4_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:50Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:52Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:53Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D4_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D4-VALIDATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:50:58Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D4_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Story4_D4"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D4_Validation ; backlog:readinessCheckedAt "2026-12-01T05:50:56Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D4_Validation_AC , pcl:K_4_1_T_Story4_D4_Validation_Size , pcl:K_4_1_T_Story4_D4_Validation_Dep , pcl:K_4_1_T_Story4_D4_Validation_Input .
+pcl:K_4_1_T_Story4_D4_Validation_AC a backlog:ReadinessCriterion ; rdfs:label "The task validates that what the acceptance criterion tests meets the need"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Validation_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Validation_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D4_Validation_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D4_Validation_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Validation ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:50:55Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Validation_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Validation ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:50:57Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D4_Validation_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D4_Validation ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:58Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Story4_D4 backlog:decomposesInto pcl:T_4_Story4_D4_Analysis , pcl:T_4_Story4_D4_Build , pcl:T_4_Story4_D4_Verification , pcl:T_4_Story4_D4_Validation ; backlog:memberOfContainer pcl:It4_1 ; backlog:startedAt "2026-12-01T05:50:59Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D4_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D4 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:50:59Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Plan_4_1_Story4_D1 a backlog:PlanningEvent ; rdfs:label "Story Story4_D1 planned into box 1"@en ;
+    backlog:plansItem pcl:Story4_D1 ; backlog:plannedInto pcl:It4_1 ; backlog:plannedAt "2026-12-01T05:51:00Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Story4_D1_Design , pcl:T_4_Story4_D1_Build , pcl:T_4_Story4_D1_Verification , pcl:T_4_Story4_D1_Validation .
+pcl:T_4_Story4_D1_Design a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D1-DESIGN" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_DesignDefinition ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:04Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D1_Design a backlog:ReadinessCheck ; rdfs:label "Readiness of the design task of story Story4_D1"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D1_Design ; backlog:readinessCheckedAt "2026-12-01T05:51:02Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D1_Design_AC , pcl:K_4_1_T_Story4_D1_Design_Size , pcl:K_4_1_T_Story4_D1_Design_Dep , pcl:K_4_1_T_Story4_D1_Design_Input .
+pcl:K_4_1_T_Story4_D1_Design_AC a backlog:ReadinessCriterion ; rdfs:label "The task designs what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Design_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Design_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Design_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D1_Design_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Design ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:01Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Design_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Design ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:03Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Design_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Design ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:04Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D1_Build a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D1-BUILD" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Implementation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:09Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D1 a backlog:ReadinessCheck ; rdfs:label "Readiness of the task of story Story4_D1"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D1_Build ; backlog:readinessCheckedAt "2026-12-01T05:51:07Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D1_AC , pcl:K_4_1_T_Story4_D1_Size , pcl:K_4_1_T_Story4_D1_Dep , pcl:K_4_1_T_Story4_D1_Input .
+pcl:K_4_1_T_Story4_D1_AC a backlog:ReadinessCriterion ; rdfs:label "The task builds what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D1_Build_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Build ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:06Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Build_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Build ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:08Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Build_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Build ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:09Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D1_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D1-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:14Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D1_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Story4_D1"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D1_Verification ; backlog:readinessCheckedAt "2026-12-01T05:51:12Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D1_Verification_AC , pcl:K_4_1_T_Story4_D1_Verification_Size , pcl:K_4_1_T_Story4_D1_Verification_Dep , pcl:K_4_1_T_Story4_D1_Verification_Input .
+pcl:K_4_1_T_Story4_D1_Verification_AC a backlog:ReadinessCriterion ; rdfs:label "The task verifies what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Verification_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Verification_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Verification_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D1_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:11Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:13Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:14Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D1_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D1-VALIDATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:19Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D1_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Story4_D1"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D1_Validation ; backlog:readinessCheckedAt "2026-12-01T05:51:17Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D1_Validation_AC , pcl:K_4_1_T_Story4_D1_Validation_Size , pcl:K_4_1_T_Story4_D1_Validation_Dep , pcl:K_4_1_T_Story4_D1_Validation_Input .
+pcl:K_4_1_T_Story4_D1_Validation_AC a backlog:ReadinessCriterion ; rdfs:label "The task validates that what the acceptance criterion tests meets the need"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Validation_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Validation_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D1_Validation_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D1_Validation_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Validation ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:16Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Validation_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Validation ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:18Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D1_Validation_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D1_Validation ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:19Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Story4_D1 backlog:decomposesInto pcl:T_4_Story4_D1_Design , pcl:T_4_Story4_D1_Build , pcl:T_4_Story4_D1_Verification , pcl:T_4_Story4_D1_Validation ; backlog:memberOfContainer pcl:It4_1 ; backlog:startedAt "2026-12-01T05:51:20Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D1_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D1 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:20Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Plan_4_1_Story4_D2 a backlog:PlanningEvent ; rdfs:label "Story Story4_D2 planned into box 1"@en ;
+    backlog:plansItem pcl:Story4_D2 ; backlog:plannedInto pcl:It4_1 ; backlog:plannedAt "2026-12-01T05:51:21Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Story4_D2_Verification , pcl:T_4_Story4_D2_Validation .
+pcl:T_4_Story4_D2_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D2-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:25Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D2_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Story4_D2"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D2_Verification ; backlog:readinessCheckedAt "2026-12-01T05:51:23Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D2_Verification_AC , pcl:K_4_1_T_Story4_D2_Verification_Size , pcl:K_4_1_T_Story4_D2_Verification_Dep , pcl:K_4_1_T_Story4_D2_Verification_Input .
+pcl:K_4_1_T_Story4_D2_Verification_AC a backlog:ReadinessCriterion ; rdfs:label "The task verifies what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Verification_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Verification_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Verification_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D2_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:22Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D2_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:24Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D2_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:25Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D2_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D2-VALIDATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:30Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D2_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Story4_D2"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D2_Validation ; backlog:readinessCheckedAt "2026-12-01T05:51:28Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D2_Validation_AC , pcl:K_4_1_T_Story4_D2_Validation_Size , pcl:K_4_1_T_Story4_D2_Validation_Dep , pcl:K_4_1_T_Story4_D2_Validation_Input .
+pcl:K_4_1_T_Story4_D2_Validation_AC a backlog:ReadinessCriterion ; rdfs:label "The task validates that what the acceptance criterion tests meets the need"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Validation_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Validation_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D2_Validation_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D2_Validation_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Validation ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:27Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D2_Validation_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Validation ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:29Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D2_Validation_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D2_Validation ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:30Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Story4_D2 backlog:decomposesInto pcl:T_4_Story4_D2_Verification , pcl:T_4_Story4_D2_Validation ; backlog:memberOfContainer pcl:It4_1 ; backlog:startedAt "2026-12-01T05:51:31Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D2_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D2 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:31Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Plan_4_1_Story4_D5 a backlog:PlanningEvent ; rdfs:label "Story Story4_D5 planned into box 1"@en ;
+    backlog:plansItem pcl:Story4_D5 ; backlog:plannedInto pcl:It4_1 ; backlog:plannedAt "2026-12-01T05:51:32Z"^^xsd:dateTime ; backlog:plannedBy backlog:Builder ; backlog:producesTask pcl:T_4_Story4_D5_Verification , pcl:T_4_Story4_D5_Validation .
+pcl:T_4_Story4_D5_Verification a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D5-VERIFICATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Verification ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:36Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D5_Verification a backlog:ReadinessCheck ; rdfs:label "Readiness of the verification task of story Story4_D5"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D5_Verification ; backlog:readinessCheckedAt "2026-12-01T05:51:34Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D5_Verification_AC , pcl:K_4_1_T_Story4_D5_Verification_Size , pcl:K_4_1_T_Story4_D5_Verification_Dep , pcl:K_4_1_T_Story4_D5_Verification_Input .
+pcl:K_4_1_T_Story4_D5_Verification_AC a backlog:ReadinessCriterion ; rdfs:label "The task verifies what the acceptance criterion tests"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Verification_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Verification_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Verification_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D5_Verification_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Verification ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:33Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D5_Verification_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Verification ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:35Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D5_Verification_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Verification ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:36Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:T_4_Story4_D5_Validation a backlog:ExecutionTask ; backlog:hasIdentifier "T-4-STORY4_D5-VALIDATION" ; backlog:hasState backlog:InProgress ;
+    backlog:hasTaskType backlog:Task_Validation ; backlog:responsible pcl:Run_4_1_Builder ; backlog:memberOfContainer pcl:It4_1 ; backlog:appliesDefinitionOfDone pcl:DoD4 ; backlog:belongsToLineage pcl:Lineage04 ;
+    backlog:hasExecutionModality backlog:Mode_Automated ; backlog:startedAt "2026-12-01T05:51:41Z"^^xsd:dateTime .
+pcl:Chk_4_1_T_Story4_D5_Validation a backlog:ReadinessCheck ; rdfs:label "Readiness of the validation task of story Story4_D5"@en ;
+    backlog:checksReadinessOf pcl:T_4_Story4_D5_Validation ; backlog:readinessCheckedAt "2026-12-01T05:51:39Z"^^xsd:dateTime ;
+    backlog:hasReadinessCriterion pcl:K_4_1_T_Story4_D5_Validation_AC , pcl:K_4_1_T_Story4_D5_Validation_Size , pcl:K_4_1_T_Story4_D5_Validation_Dep , pcl:K_4_1_T_Story4_D5_Validation_Input .
+pcl:K_4_1_T_Story4_D5_Validation_AC a backlog:ReadinessCriterion ; rdfs:label "The task validates that what the acceptance criterion tests meets the need"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Validation_Size a backlog:ReadinessCriterion ; rdfs:label "The effort is estimated and fits the box"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Validation_Dep a backlog:ReadinessCriterion ; rdfs:label "Nothing it depends on is open"@en ; backlog:criterionMet true .
+pcl:K_4_1_T_Story4_D5_Validation_Input a backlog:ReadinessCriterion ; rdfs:label "No decision of the Owner is waited on"@en ; backlog:criterionMet true .
+pcl:Ev1_T_4_Story4_D5_Validation_T_Decompose a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Validation ; backlog:viaTransition backlog:T_Decompose ; backlog:transitionedAt "2026-12-01T05:51:38Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D5_Validation_T_RefinedToReady a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Validation ; backlog:viaTransition backlog:T_RefinedToReady ; backlog:transitionedAt "2026-12-01T05:51:40Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Ev1_T_4_Story4_D5_Validation_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:T_4_Story4_D5_Validation ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:41Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Story4_D5 backlog:decomposesInto pcl:T_4_Story4_D5_Verification , pcl:T_4_Story4_D5_Validation ; backlog:memberOfContainer pcl:It4_1 ; backlog:startedAt "2026-12-01T05:51:42Z"^^xsd:dateTime .
+pcl:Ev1_ST_4_Story4_D5_T_Start a backlog:TransitionEvent ; backlog:transitionedItem pcl:Story4_D5 ; backlog:viaTransition backlog:T_Start ; backlog:transitionedAt "2026-12-01T05:51:42Z"^^xsd:dateTime ; backlog:transitionedBy backlog:Builder ; backlog:transitionedByExecutor pcl:Run_4_1_Builder .
+pcl:Act_4_1_Validate a backlog:ControlActivity ; rdfs:label "Validate the register and run the probes before the box is reviewed"@en ;
+    backlog:hasWorkKind backlog:WorkKind_Control ; backlog:plannedInBox pcl:It4_1 .
+pcl:Story4_D3 backlog:responsible pcl:Run_4_1_Builder ; backlog:integrityLevel 2 .
+pcl:T_4_Story4_D3_Analysis backlog:integrityLevel 2 .
+pcl:T_4_Story4_D3_Build backlog:integrityLevel 2 .
+pcl:T_4_Story4_D3_Verification backlog:integrityLevel 2 .
+pcl:T_4_Story4_D3_Validation backlog:integrityLevel 2 .
+pcl:Story4_D4 backlog:responsible pcl:Run_4_1_Builder ; backlog:integrityLevel 2 .
+pcl:T_4_Story4_D4_Analysis backlog:integrityLevel 2 .
+pcl:T_4_Story4_D4_Build backlog:integrityLevel 2 .
+pcl:T_4_Story4_D4_Verification backlog:integrityLevel 2 .
+pcl:T_4_Story4_D4_Validation backlog:integrityLevel 2 .
+pcl:Story4_D1 backlog:responsible pcl:Run_4_1_Builder ; backlog:integrityLevel 2 .
+pcl:T_4_Story4_D1_Design backlog:integrityLevel 2 .
+pcl:T_4_Story4_D1_Build backlog:integrityLevel 2 .
+pcl:T_4_Story4_D1_Verification backlog:integrityLevel 2 .
+pcl:T_4_Story4_D1_Validation backlog:integrityLevel 2 .
+pcl:Story4_D2 backlog:responsible pcl:Run_4_1_Builder ; backlog:integrityLevel 2 .
+pcl:T_4_Story4_D2_Verification backlog:integrityLevel 2 .
+pcl:T_4_Story4_D2_Validation backlog:integrityLevel 2 .
+pcl:Story4_D5 backlog:responsible pcl:Run_4_1_Builder ; backlog:integrityLevel 2 .
+pcl:T_4_Story4_D5_Verification backlog:integrityLevel 2 .
+pcl:T_4_Story4_D5_Validation backlog:integrityLevel 2 .
+pcl:Appr_It4_1_Sprint_1 a backlog:StepApproval ; backlog:approvesItem pcl:It4_1 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step open: the tool's guarded validation of the register before and after the step" ; backlog:coversContentDigest "b538c1b8c5b083e8e393cb45aebc721a0fa06780ea2d2a14c4dbdfe50f93d936" ; backlog:approvedAt "2026-12-01T05:51:56Z"^^xsd:dateTime .
