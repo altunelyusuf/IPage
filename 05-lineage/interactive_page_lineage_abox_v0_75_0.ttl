@@ -7846,3 +7846,7 @@ pcl:Run4_outside_20261201T082304Z_e19 a backlog:ArtifactEvidence ; prov:wasGener
 
 # Impediment resolved 2026-12-01T08:25:53Z
 <http://example.org/rdodi/page-conditions-lineage#Imp_4_4> <http://example.org/backlog#resolvedAt> "2026-12-01T08:25:53Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; <http://example.org/backlog#clearedBy> <http://example.org/backlog#Mth_ChangeThroughManagement> .
+pcl:Ckp_4_8_3 a backlog:DailyCheckpoint ; rdfs:comment "Defect4_R1: Build and verification done through the fourth stage revision the Owner decided: the 28 rebuilt objectives are read by their stored queries with the framework's runner, planted facts move each reading, and nothing published is edited"@en ; backlog:hasWorkKind backlog:WorkKind_Monitoring ; backlog:checkpointOfBox pcl:It4_8 ; backlog:checkpointAt "2026-12-01T08:27:45Z"^^xsd:dateTime ;
+    backlog:openItemCount 0 ; backlog:inProgressItemCount 2 ; backlog:doneItemCount 0 .
+pcl:Appr_It4_8_Sprint_4 a backlog:StepApproval ; backlog:approvesItem pcl:It4_8 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
+    backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "8e199b5efb868fd0cb5712125e6db5b83ea2d5438999f977144222cd780baabb" ; backlog:approvedAt "2026-12-01T08:27:51Z"^^xsd:dateTime .
