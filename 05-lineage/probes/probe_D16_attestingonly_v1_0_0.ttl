@@ -1,0 +1,11 @@
+# Probe of story D16 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's third review (defect M2): a Done story with a hashed ArtifactEvidence for VERSION.txt, while the TestEvidence attesting its acceptance criterion, linked only through the criterion, names another file. IPage's rule IPD_EVIDENCE must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:S1 a backlog:Story ; rdfs:label "Probe story, Done, its attesting evidence unhashed" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:hasAcceptanceCriterion pr:AC1 ; backlog:hasEvidence pr:E2 .
+pr:AC1 a backlog:AcceptanceCriterion ; rdfs:label "Probe criterion" .
+pr:E1 a backlog:TestEvidence ; backlog:evidenceVerified true ; backlog:attestsCriterion pr:AC1 ; backlog:hasTestSpec "README.md"^^xsd:string .
+pr:E2 a backlog:ArtifactEvidence ; backlog:hasArtifactPath "VERSION.txt"^^xsd:string ; backlog:hasArtifactSHA256 "6169104f6ef34c75d82b6afe4a11d9ead4ce2fa70c80af6ef337eacceb62d01e"^^xsd:string .

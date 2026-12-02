@@ -1,0 +1,10 @@
+# Probe of story D16 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's third review: a Done story whose criterion rests on TestEvidence naming one file, beside a hashed ArtifactEvidence for another file (defect M2). IPage's rule IPD_EVIDENCE must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:S1 a backlog:Story ; rdfs:label "Probe story, Done, its hash on an unrelated file" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:hasEvidence pr:E1, pr:E2 .
+pr:E1 a backlog:TestEvidence ; backlog:evidenceVerified true ; backlog:hasTestSpec "README.md"^^xsd:string .
+pr:E2 a backlog:ArtifactEvidence ; backlog:hasArtifactPath "VERSION.txt"^^xsd:string ; backlog:hasArtifactSHA256 "6169104f6ef34c75d82b6afe4a11d9ead4ce2fa70c80af6ef337eacceb62d01e"^^xsd:string .

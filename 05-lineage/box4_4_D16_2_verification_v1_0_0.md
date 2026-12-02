@@ -53,3 +53,9 @@ RELEASE CHECK: FAIL
 FAIL IPage's rule IPD_EVIDENCE refuses the planted probe D16_testhashed
 RELEASE CHECK: FAIL
 ```
+
+**After the box's third review (defect M2, observation O4).** IPD_EVIDENCE now requires a hashed `ArtifactEvidence` for every file the item's evidence names, including evidence attesting its criteria; check 5 keeps the unverified line of evidence typed with two kinds.
+
+8. **Release check on a copy of the repaired tree** (`--write-manifest`): 52 PASS lines, no FAIL, among them the refusals of `D16_unrelatedhash` and `D16_attestingonly`, `D16_hashed_ok` accepted, and `check 5 keeps the unverified line of evidence of two kinds (probe D16_dualkind)`.
+9. **Planted fault in the live register.** A Done story of Lineage 5 whose TestEvidence names README.md, beside a hashed ArtifactEvidence for VERSION.txt (the third review's case R2): refused with `IPD_EVIDENCE:`. The third review's plants D1 and N1 in the live register: refused.
+10. **Planted faults in the gate.** With the attesting-evidence branch removed: `FAIL IPage's rule IPD_EVIDENCE refuses the planted probe D16_attestingonly`, `RELEASE CHECK: FAIL`. With check 5 back to keeping the last line: `FAIL check 5 keeps the unverified line of evidence of two kinds (probe D16_dualkind)`, `RELEASE CHECK: FAIL`.

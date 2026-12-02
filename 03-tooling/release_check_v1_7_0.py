@@ -43,9 +43,15 @@ Checks, in order:
      change to its file could not be found; IPD_EVIDENCE), probe_D16_testhashed (a Done item whose only hash sits on TestEvidence, which
      the bridge never compares; IPD_EVIDENCE), probe_D17_noreview (a closed box no review names; IPR_NOREVIEW), and probe_D17_carry,
      probe_D17_carry_noscore, probe_D17_carry_noplan, probe_D17_carry_intodone and probe_D17_carry_intoearlier (work carried over and not
-     re-ranked, or not re-planned after the review into a later box, that is one not Done and not started at or before the reviewed box;
+     re-ranked, or not re-planned after the review into a later box, defined below;
      IPR_CARRY); and probe_D17_carry_ok, carried-over work re-ranked and re-planned into a later box, which IPR_CARRY must accept. A
-     missing probe fails the step.
+     missing probe fails the step. After the box's third review: IPD_EVIDENCE also refuses probe_D16_unrelatedhash (the hash on an
+     unrelated file) and probe_D16_attestingonly (the evidence attesting the criterion, linked only through it, names a file with no hashed
+     ArtifactEvidence), and accepts probe_D16_hashed_ok; a later box is of the same lineage, Proposed, Ready or In Progress, and either
+     started after the reviewed box or not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start), so
+     IPR_CARRY also refuses probe_D17_carry_nostartopen, probe_D17_carry_otherlineage, probe_D17_carry_intocancelled and
+     probe_D17_carry_plannedbefore, and accepts probe_D17_carry_ok_started; and for evidence typed with two kinds, check 5 keeps the
+     unverified line (probe_D16_dualkind, run through check 5's bridge reader).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -230,10 +236,15 @@ def main(write):
             check(f"{ln} holds clean under the current shapes", "holds clean" in o)
     # 5
     if fw:
-        def bridge(ws):
+        def bridge(ws, src=None):
             out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
-            r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), reg, "--workspace", ws, "-o", out], capture_output=True, text=True)
-            return {l.split()[1]: l for l in r.stdout.splitlines() if l.startswith(("VERIFIED", "UNVERIF"))}
+            r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), src or reg, "--workspace", ws, "-o", out], capture_output=True, text=True)
+            rows = {}
+            for l in r.stdout.splitlines():   # one line per evidence and kind; for evidence of two kinds, an unverified line wins (third review, O4)
+                if l.startswith(("VERIFIED", "UNVERIF")):
+                    k = l.split()[1]
+                    if k not in rows or not rows[k].startswith("UNVERIF"): rows[k] = l
+            return rows
         # A fact the release check recorded (prov:wasGeneratedBy a ControlRun) is checked where it lives: a monorepo path in the monorepo
         # clone. Every fact the bridge verifies counts as verified, whatever run recorded it. Of the rest: a validator fact fails (its saved
         # output is missing or changed); a changed path of an earlier run that the bridge cannot find, or whose recorded hash no longer matches,
@@ -402,16 +413,24 @@ def main(write):
         out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
         r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), p, "--workspace", ROOT, "-o", out], capture_output=True, text=True)
         check("the framework's evidence bridge leaves the planted changed file unverified", any(l.startswith("UNVERIF") and "hash mismatch" in l for l in r.stdout.splitlines()))
-    for name, code in (("D16_unhashed", "IPD_EVIDENCE"), ("D16_testhashed", "IPD_EVIDENCE"), ("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY"), ("D17_carry_noscore", "IPR_CARRY"), ("D17_carry_noplan", "IPR_CARRY"), ("D17_carry_intodone", "IPR_CARRY"), ("D17_carry_intoearlier", "IPR_CARRY")):
+    for name, code in (("D16_unhashed", "IPD_EVIDENCE"), ("D16_testhashed", "IPD_EVIDENCE"), ("D16_unrelatedhash", "IPD_EVIDENCE"), ("D16_attestingonly", "IPD_EVIDENCE"),
+                       ("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY"), ("D17_carry_noscore", "IPR_CARRY"), ("D17_carry_noplan", "IPR_CARRY"),
+                       ("D17_carry_intodone", "IPR_CARRY"), ("D17_carry_intoearlier", "IPR_CARRY"), ("D17_carry_nostartopen", "IPR_CARRY"),
+                       ("D17_carry_otherlineage", "IPR_CARRY"), ("D17_carry_intocancelled", "IPR_CARRY"), ("D17_carry_plannedbefore", "IPR_CARRY")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
         check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
-    p = probe("D17_carry_ok")
-    if p is None: check("IPage's rule IPR_CARRY accepts the planted probe D17_carry_ok", False, "probe missing")
-    else:
+    for name, code in (("D17_carry_ok", "IPR_CARRY"), ("D17_carry_ok_started", "IPR_CARRY"), ("D16_hashed_ok", "IPD_EVIDENCE")):
+        p = probe(name)
+        if p is None: check("IPage's rule %s accepts the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
-        check("IPage's rule IPR_CARRY accepts the planted probe D17_carry_ok", "IPR_CARRY:" not in text)
+        check("IPage's rule %s accepts the planted probe %s" % (code, name), (code + ":") not in text)
+    p = probe("D16_dualkind")
+    if p is None or not fw: check("check 5 keeps the unverified line of evidence of two kinds (probe D16_dualkind)", False, "probe or framework missing")
+    else:
+        rows = bridge(ROOT, p)
+        check("check 5 keeps the unverified line of evidence of two kinds (probe D16_dualkind)", rows.get("E1", "").startswith("UNVERIF") and "hash mismatch" in rows.get("E1", ""))
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 
