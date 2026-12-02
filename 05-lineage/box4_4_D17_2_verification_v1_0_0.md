@@ -67,3 +67,9 @@ RELEASE CHECK: FAIL
 
 11. **Release check on a copy of the repaired tree**: 62 PASS lines, no FAIL, among them the refusals of `D17_closesother`, `D17_twostart`, `D17_heldbefore` and `D17_stringtime` with `IPW_FORM:`.
 12. **The fifth review's plants in the live register.** q1 and q3 (a review for one box closing another), b_twostart (a reviewed box with two starts) and b_twoheld: each refused with `IPW_FORM:`.
+
+**After the box's sixth review (defects U1, U3, U5).**
+
+13. **Release check on a copy of the repaired tree** (`--write-manifest`): 66 PASS lines, no FAIL, among them the refusals of `D17_untypedreview`, `D17_wsjfscore`, `D17_untypedscore` and `D17_nostatebox` with `IPW_FORM:`.
+14. **The sixth review's plants in the live register.** u0, u1, u1b (an untyped node closing a box and flagging carry-over), u3 and u3untyped (a score with two times), u5 and u5r (a box with no state), u7: refused with `IPW_FORM:`; u6, u8, u9: refused with `IPR_CARRY:`. Its controls u1ok, u1okb, u1none and u3single are accepted.
+15. **Planted faults in the gate.** With scores found by class only: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_wsjfscore` and `... D17_untypedscore`. Without a box's required state: `FAIL ... D17_nostatebox`. `RELEASE CHECK: FAIL` each time.

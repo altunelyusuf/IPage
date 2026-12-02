@@ -361,7 +361,7 @@ ipo:DeliveryBoxReviewedShape a sh:NodeShape ;
 ipo:DeliveryCarryOverShape a sh:NodeShape ;
     rdfs:label "Work a review carries over is re-ranked and planned into a later box (IPR_CARRY)"@en ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
-        sh:select "SELECT ?this WHERE { ?this a backlog:SprintReviewCeremony ; backlog:flagsForCarryOver ?s }" ] ;
+        sh:select "SELECT ?this WHERE { ?this backlog:flagsForCarryOver ?s }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
         sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event, made at or after the review, into a later box: a box of the same lineage, Proposed, Ready or In Progress (not Done, not dissolved), that either records a start after the reviewed box's start or has not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start). Carried-over work is re-ranked and planned into a later sprint." ;
@@ -372,7 +372,7 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
                   || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t)
-                      ?it2 backlog:belongsToLineage ?lin ; backlog:hasState ?st2 . FILTER (?st2 IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
+                      ?it2 a backlog:Iteration ; backlog:belongsToLineage ?lin ; backlog:hasState ?st2 . FILTER (?st2 IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
                       ?it backlog:iterationStart ?s1 .
                       FILTER ( EXISTS { ?it2 backlog:iterationStart ?s2 . FILTER (?s2 > ?s1) }
                             || ( NOT EXISTS { ?it2 backlog:iterationStart ?s3 } && ?st2 IN (backlog:Proposed, backlog:Ready)
@@ -410,15 +410,21 @@ ipo:DeliveryEvidenceHashedShape a sh:NodeShape ;
 # properties the vocabulary means as single-valued and typed, while no shape enforced it, so a record with two values, a string time, or a
 # review naming one box and closing another could satisfy a rule while the fault it guards stood. These shapes pin every property the rules
 # IPR_CARRY, IPR_NOREVIEW and IPD_EVIDENCE and check 5 read (IPW_FORM). They hold on the whole register: every record it holds today meets them.
+# After the sixth review (U1, U3, U5): each shape finds its records by every property the framework reads on them, not by class alone
+# (sh:targetSubjectsOf / sh:targetObjectsOf, following each property's domain and range in the framework's vocabulary), and requires the
+# class where the vocabulary has no subclasses (a box, a review); a box records exactly one state.
 ipo:FormIterationShape a sh:NodeShape ;
-    rdfs:label "A box records at most one start, state and lineage; its start is a date-time (IPW_FORM)"@en ;
-    sh:targetClass backlog:Iteration ; sh:severity sh:Violation ;
+    rdfs:label "A box is typed a box, records exactly one state and at most one start and lineage; its start is a date-time (IPW_FORM)"@en ;
+    sh:targetClass backlog:Iteration ; sh:targetSubjectsOf backlog:iterationStart ;
+    sh:targetObjectsOf backlog:closesIteration, backlog:ceremonyFor, backlog:plannedInto ; sh:severity sh:Violation ;
+    sh:class backlog:Iteration ;
     sh:property [ sh:path backlog:iterationStart ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a box records at most one start, as an xsd:dateTime." ] ,
-                [ sh:path backlog:hasState ; sh:maxCount 1 ; sh:message "IPW_FORM: a box records at most one state." ] ,
+                [ sh:path backlog:hasState ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a box records exactly one state, so a rule reading its state reads what the framework derives." ] ,
                 [ sh:path backlog:belongsToLineage ; sh:maxCount 1 ; sh:message "IPW_FORM: a box belongs to at most one lineage." ] .
 ipo:FormReviewShape a sh:NodeShape ;
     rdfs:label "A review names one box and one time, closes no other box, and is held after its box started (IPW_FORM)"@en ;
-    sh:targetClass backlog:SprintReviewCeremony ; sh:severity sh:Violation ;
+    sh:targetClass backlog:SprintReviewCeremony ; sh:targetSubjectsOf backlog:closesIteration, backlog:flagsForCarryOver ; sh:severity sh:Violation ;
+    sh:class backlog:SprintReviewCeremony ;
     sh:property [ sh:path backlog:ceremonyFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a review is for exactly one box." ] ,
                 [ sh:path backlog:heldAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a review is held at exactly one xsd:dateTime." ] ,
                 [ sh:path backlog:closesIteration ; sh:maxCount 1 ; sh:message "IPW_FORM: a review closes at most one box." ] ;
@@ -432,21 +438,23 @@ ipo:FormReviewShape a sh:NodeShape ;
         sh:select """SELECT $this WHERE { $this backlog:ceremonyFor ?it ; backlog:heldAt ?t . ?it backlog:iterationStart ?s . FILTER (?t < ?s) }""" ] .
 ipo:FormPlanningShape a sh:NodeShape ;
     rdfs:label "A planning event plans one item into at most one box at most at one time (IPW_FORM)"@en ;
-    sh:targetClass backlog:PlanningEvent ; sh:severity sh:Violation ;
+    sh:targetClass backlog:PlanningEvent ; sh:targetSubjectsOf backlog:plansItem, backlog:plannedInto, backlog:plannedAt ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:plansItem ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a planning event plans exactly one item." ] ,
                 [ sh:path backlog:plannedInto ; sh:maxCount 1 ; sh:message "IPW_FORM: a planning event plans into at most one box." ] ,
                 [ sh:path backlog:plannedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning event is made at most at one xsd:dateTime." ] .
 ipo:FormPlanningCeremonyShape a sh:NodeShape ;
-    rdfs:label "A planning ceremony is held at one time (IPW_FORM)"@en ;
-    sh:targetClass backlog:SprintPlanningCeremony ; sh:severity sh:Violation ;
+    rdfs:label "A ceremony (planning, review, retrospective, any node with a time held) is held at most at one time (IPW_FORM)"@en ;
+    sh:targetClass backlog:SprintPlanningCeremony ; sh:targetSubjectsOf backlog:heldAt ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:heldAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning ceremony is held at most at one xsd:dateTime." ] .
 ipo:FormScoreShape a sh:NodeShape ;
     rdfs:label "A score is made at one time (IPW_FORM)"@en ;
-    sh:targetClass backlog:PriorityScore ; sh:severity sh:Violation ;
+    sh:targetClass backlog:PriorityScore ; sh:targetObjectsOf backlog:hasPriorityScore ; sh:targetSubjectsOf backlog:scoredAt ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:scoredAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a score is made at most at one xsd:dateTime." ] .
 ipo:FormEvidenceShape a sh:NodeShape ;
     rdfs:label "An evidence record names at most one file and one hash (IPW_FORM)"@en ;
-    sh:targetClass backlog:Evidence, backlog:ArtifactEvidence, backlog:TestEvidence, backlog:ReviewEvidence, backlog:ReleaseEvidence ; sh:severity sh:Violation ;
+    sh:targetClass backlog:Evidence, backlog:ArtifactEvidence, backlog:TestEvidence, backlog:ReviewEvidence, backlog:ReleaseEvidence ;
+    sh:targetObjectsOf backlog:hasEvidence ;
+    sh:targetSubjectsOf backlog:attestsCriterion, backlog:hasArtifactPath, backlog:hasArtifactSHA256, backlog:hasTestSpec, backlog:hasReviewRecordRef ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:hasArtifactPath ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record names at most one artifact path; the evidence bridge compares only one." ] ,
                 [ sh:path backlog:hasArtifactSHA256 ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record carries at most one hash." ] ,
                 [ sh:path backlog:hasTestSpec ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record names at most one test spec." ] ,

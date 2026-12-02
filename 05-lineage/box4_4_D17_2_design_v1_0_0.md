@@ -16,3 +16,6 @@ IPage, Lineage 4, box 4, design task of the story "The release gate refuses a sp
 
 
 **After the fifth review (Q1, Q2, Q3).** IPage's rule IPW_FORM pins what IPR_CARRY reads: a box has at most one start, state and lineage; a review is for exactly one box, held at exactly one xsd:dateTime, closes no box but the one it is for, and is held after that box started; a planning event plans one item into at most one box at most at one time; a score has at most one time. Probes `probe_D17_closesother`, `probe_D17_twostart`, `probe_D17_heldbefore` and `probe_D17_stringtime` are refused with `IPW_FORM:`.
+
+
+**After the sixth review (U1, U3, U5).** IPW_FORM finds its records by every property the framework reads on them: a node that closes a box or flags carry-over must be a typed review (`probe_D17_untypedreview`); a score is any object of hasPriorityScore or subject of scoredAt, whatever its subclass, with at most one time (`probe_D17_wsjfscore`, `probe_D17_untypedscore`); a box is any node typed a box or used as one, and records exactly one state, so a box the framework derives Done has an asserted Done that IPR_NOREVIEW reads (`probe_D17_nostatebox`). IPR_CARRY reads every node that flags carry-over, and its later box must be typed a box (sixth review, O2). Each probe is refused with `IPW_FORM:`.

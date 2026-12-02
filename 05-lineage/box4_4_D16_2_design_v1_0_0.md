@@ -21,3 +21,6 @@ A missing probe fails the step. The register itself passes these rules in check 
 
 
 **After the fifth review (P1, P2).** IPage's rule IPW_FORM (`ipo:FormEvidenceShape` and its siblings) allows an evidence record at most one path, hash, test spec and review record, so the bridge compares the only file a record names (`probe_D16_twopaths`, refused). Check 5 gives an item's evidence the "replaced by a newer version" exemption only when the named file is in git history, with the recorded hash when one is recorded (`probe_D16_replaced`, counted as a failure). Root cause of the reviews' later defects: the rules read properties the vocabulary means as single-valued and typed while no shape enforced it; IPW_FORM now pins every property the two rules and check 5 read, and the whole register meets it.
+
+
+**After the sixth review (U1, U3, U5).** IPW_FORM now finds its records by every property the framework reads on them, not by class alone: an evidence record is any object of hasEvidence or subject of attestsCriterion or of a path, hash, spec or review-record property.

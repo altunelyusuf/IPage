@@ -63,6 +63,10 @@ Checks, in order:
      lineage, a review's box, time and closed box, a planning event's item, box and time, a score's time, an evidence record's path, hash,
      test spec and review record: at most one each, times as xsd:dateTime, a review closing only the box it is for and held after that box
      started), refusing probe_D16_twopaths, probe_D17_closesother, probe_D17_twostart, probe_D17_heldbefore and probe_D17_stringtime.
+     After the sixth review: IPW_FORM finds its records by every property the framework reads on them (a node closing a box or flagging
+     carry-over is a typed review; a score is any object of hasPriorityScore or subject of scoredAt, whatever its subclass; any node with a
+     time held), and a box records exactly one state; it refuses probe_D17_untypedreview, probe_D17_wsjfscore, probe_D17_untypedscore and
+     probe_D17_nostatebox. IPR_CARRY reads every node that flags carry-over, and its later box must be typed a box.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -461,7 +465,8 @@ def main(write):
                        ("D17_carry_intodone", "IPR_CARRY"), ("D17_carry_intoearlier", "IPR_CARRY"), ("D17_carry_nostartopen", "IPR_CARRY"),
                        ("D17_carry_otherlineage", "IPR_CARRY"), ("D17_carry_intocancelled", "IPR_CARRY"), ("D17_carry_plannedbefore", "IPR_CARRY"),
                        ("D16_twopaths", "IPW_FORM"), ("D17_closesother", "IPW_FORM"), ("D17_twostart", "IPW_FORM"), ("D17_heldbefore", "IPW_FORM"),
-                       ("D17_stringtime", "IPW_FORM")):
+                       ("D17_stringtime", "IPW_FORM"), ("D17_untypedreview", "IPW_FORM"), ("D17_wsjfscore", "IPW_FORM"), ("D17_untypedscore", "IPW_FORM"),
+                       ("D17_nostatebox", "IPW_FORM")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)

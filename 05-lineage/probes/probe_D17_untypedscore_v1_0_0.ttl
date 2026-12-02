@@ -1,0 +1,16 @@
+# Probe of story D17 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's sixth review: a carried story re-ranked by one untyped score with two times, one before the review (defect U3). IPage's rule IPW_FORM must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-02T08:00:00Z"^^xsd:dateTime .
+pr:Box0 a backlog:Iteration ; rdfs:label "Probe earlier box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done .
+pr:Box2 a backlog:Iteration ; rdfs:label "Probe later box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Proposed .
+pr:S1 a backlog:Story ; rdfs:label "Probe story, carried over" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress ; backlog:memberOfContainer pr:Box1 .
+pr:Plan1 a backlog:SprintPlanningCeremony ; backlog:ceremonyFor pr:Box1 ; backlog:heldAt "2026-12-02T08:00:00Z"^^xsd:dateTime .
+pr:Rev1 a backlog:SprintReviewCeremony ; backlog:ceremonyFor pr:Box1 ; backlog:heldAt "2026-12-02T12:00:00Z"^^xsd:dateTime ; backlog:reviewsCeremony pr:Plan1 ; backlog:flagsForCarryOver pr:S1 .
+
+pr:S1 backlog:hasPriorityScore pr:Sc2 . pr:Sc2 backlog:hasScoreValue 5.0 ; backlog:scoredAt "2026-12-02T13:00:00Z"^^xsd:dateTime, "2026-12-01T13:00:00Z"^^xsd:dateTime .
+pr:Pe2 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box2 ; backlog:plannedAt "2026-12-02T13:00:00Z"^^xsd:dateTime .
