@@ -42,3 +42,14 @@ RELEASE CHECK: FAIL
 4. **The objective.** X_Done reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
 
 **Result.** Each part of the criterion holds on these runs. One IPage rule, IPD_EVIDENCE, covers the part the framework does not check (analysis).
+
+**After the box's second review (defect N1), at 94c3dea.** IPD_EVIDENCE now requires `ArtifactEvidence`, the only kind whose recorded hash the framework's evidence bridge compares.
+
+5. **Clean clone of 94c3dea**, `release_check_v1_7_0.py --write-manifest`: 43 PASS lines, no FAIL, among them `PASS IPage's rule IPD_EVIDENCE refuses the planted probe D16_testhashed`.
+6. **Planted fault in the live register.** A Done story of Lineage 5 whose only evidence is a `TestEvidence` with a path and a hash (the second review's case C3): IPage's shapes refuse it with `IPD_EVIDENCE:`. The live register alone holds.
+7. **Planted fault: IPD_EVIDENCE back to any kind of evidence.** In a copy, with the `ArtifactEvidence` condition removed:
+
+```
+FAIL IPage's rule IPD_EVIDENCE refuses the planted probe D16_testhashed
+RELEASE CHECK: FAIL
+```

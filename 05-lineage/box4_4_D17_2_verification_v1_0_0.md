@@ -45,3 +45,14 @@ RELEASE CHECK: FAIL
 4. **The objective.** X_Review reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
 
 **Result.** Each part of the criterion holds on these runs.
+
+**After the box's second review (defect N2), at 94c3dea.** IPR_CARRY now requires the box planned into to be a later box: not Done, and not started at or before the reviewed box.
+
+5. **Clean clone of 94c3dea**, `release_check_v1_7_0.py --write-manifest`: 43 PASS lines, no FAIL, among them the refusals of `D17_carry_intodone` and `D17_carry_intoearlier`, and `D17_carry_ok` accepted.
+6. **Planted fault in the live register.** A carried-over story of Lineage 5, re-ranked after the review and re-planned after it only into an earlier box already Done (the second review's case C5): IPage's shapes refuse it with `IPR_CARRY:`.
+7. **Planted fault: the Done condition removed.** In a copy:
+
+```
+FAIL IPage's rule IPR_CARRY refuses the planted probe D17_carry_intodone
+RELEASE CHECK: FAIL
+```
