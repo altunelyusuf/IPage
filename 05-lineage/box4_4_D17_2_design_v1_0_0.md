@@ -13,3 +13,6 @@ IPage, Lineage 4, box 4, design task of the story "The release gate refuses a sp
   - Each step requires its rule's own words. The register passes IPage's shapes in check 10.
 
 **What moves.** X_Review counts deliverable D17 while it is unmet. It reads 0 when this story is Done.
+
+
+**After the fifth review (Q1, Q2, Q3).** IPage's rule IPW_FORM pins what IPR_CARRY reads: a box has at most one start, state and lineage; a review is for exactly one box, held at exactly one xsd:dateTime, closes no box but the one it is for, and is held after that box started; a planning event plans one item into at most one box at most at one time; a score has at most one time. Probes `probe_D17_closesother`, `probe_D17_twostart`, `probe_D17_heldbefore` and `probe_D17_stringtime` are refused with `IPW_FORM:`.

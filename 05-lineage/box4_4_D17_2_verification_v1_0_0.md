@@ -62,3 +62,8 @@ RELEASE CHECK: FAIL
 8. **Release check on a copy of the repaired tree** (`--write-manifest`): 52 PASS lines, no FAIL, among them the refusals of `D17_carry_nostartopen`, `D17_carry_otherlineage`, `D17_carry_intocancelled` and `D17_carry_plannedbefore`, and `D17_carry_ok` and `D17_carry_ok_started` accepted.
 9. **Planted faults in the live register.** The third review's plants M1a (an open box with no start, planned the day before), M1b (a box of Lineage 4) and M1c (a dissolved box), with its D2 and N2: each review refused with `IPR_CARRY:`.
 10. **Planted fault in the gate.** With the same-lineage condition removed: `FAIL IPage's rule IPR_CARRY refuses the planted probe D17_carry_otherlineage`, `RELEASE CHECK: FAIL`.
+
+**After the box's fifth review (defects Q1, Q2, Q3).**
+
+11. **Release check on a copy of the repaired tree**: 62 PASS lines, no FAIL, among them the refusals of `D17_closesother`, `D17_twostart`, `D17_heldbefore` and `D17_stringtime` with `IPW_FORM:`.
+12. **The fifth review's plants in the live register.** q1 and q3 (a review for one box closing another), b_twostart (a reviewed box with two starts) and b_twoheld: each refused with `IPW_FORM:`.
