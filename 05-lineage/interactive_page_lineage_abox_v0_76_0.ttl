@@ -10,7 +10,7 @@
 
 pcl:ArchiveEntry_Lineage02 a backlog:LineageArchiveEntry ;
     backlog:archivalTrigger "Retired whole by backlog_lineage_archive_v2_0_0: mission Out_Abandoned, closure report present, every item Done or Cancelled, not frozen. Everything the lineage owned -- its Lineage individual, its Mission, its closure report, its stage outputs, findings and items -- moved to the archive file; this entry is the only thing that remains, and it is a record, not a lineage (G92)." ;
-    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_2_0.ttl" ;
+    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
     backlog:archivedAt "2026-11-08T18:06:11+00:00"^^xsd:dateTime ;
     backlog:entryForLineage pcl:Lineage02 ;
     backlog:entryForMission pcl:Mission ;
@@ -19,7 +19,7 @@ pcl:ArchiveEntry_Lineage02 a backlog:LineageArchiveEntry ;
 
 pcl:ArchiveEntry_Lineage03 a backlog:LineageArchiveEntry ;
     backlog:archivalTrigger "Retired whole by backlog_lineage_archive_v2_0_0: mission Out_Abandoned, closure report present, every item Done or Cancelled, not frozen. Everything the lineage owned -- its Lineage individual, its Mission, its closure report, its stage outputs, findings and items -- moved to the archive file; this entry is the only thing that remains, and it is a record, not a lineage (G92)." ;
-    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_2_0.ttl" ;
+    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
     backlog:archivedAt "2026-11-08T10:33:56+00:00"^^xsd:dateTime ;
     backlog:entryForLineage pcl:Lineage03 ;
     backlog:entryForMission pcl:Mission_R2 ;
@@ -604,9 +604,9 @@ pcl:SRev4_3 a backlog:StageRevision ;
 <http://example.org/rdodi/page-conditions-lineage/register> a owl:Ontology ;
     rdfs:comment "BRSF register of Lineage 3 (one ontology of interactive pages), kept in the IPage repository from 2026-11-05. Its first version here is every statement of Lineage 3 in the RDODI register rdodi_overview_page_lineage_abox_v0_39_0.ttl, published by the Ontologies monorepo commit d3c1c30028cc48830c2b391c9be8e89dd15765cb, copied unchanged; that register keeps the whole history, and the evidence recorded there is re-run against the monorepo. From here the lineage writes only to this file."@en ;
     owl:imports <http://example.org/backlog> ;
-    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.74.0> ;
-    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.75.0> ;
-    owl:versionInfo "0.75.0" ;
+    owl:priorVersion <http://example.org/rdodi/page-conditions-lineage/register/0.75.0> , <http://example.org/rdodi/page-conditions-lineage/register/0.74.0> ;
+    owl:versionIRI <http://example.org/rdodi/page-conditions-lineage/register/0.76.0> ;
+    owl:versionInfo "0.76.0" ;
     prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> .
 
 pcl:AC4_D1 a backlog:AcceptanceCriterion ;
@@ -1570,14 +1570,14 @@ pcl:Goal4_X_Trace a backlog:Goal ;
     rdfs:comment "Accepted by the Owner on 2026-11-08 about 20:50 Istanbul (ruling IP-R4)."@en .
 
 pcl:Lineage02 backlog:archivalTrigger "Found achieved and un-archived by backlog_lineage_archive_v2_1_0: mission Out_Achieved, closure report present, every item Done or Cancelled, not frozen. Owner's rule 2026-09-09: an achieved lineage found triggers the archival activity." ;
-    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_2_0.ttl" ;
+    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
     backlog:archivedAt "2026-11-08T18:06:11+00:00"^^xsd:dateTime ;
     backlog:hasLineageStatus backlog:LS_Archived ;
     backlog:lineageArchived true ;
     rdfs:comment "Correction appended 2026-11-08: the archival trigger above is the archive tool's standard text and says the mission was Achieved. It was not: the mission of Lineage 2 is Abandoned (replaced on 2026-11-04), its closure report marked Cancelled; its items were cancelled on the Owner's ruling IP-R5 before it was set down."@en .
 
 pcl:Lineage03 backlog:archivalTrigger "Found achieved and un-archived by backlog_lineage_archive_v2_1_0: mission Out_Achieved, closure report present, every item Done or Cancelled, not frozen. Owner's rule 2026-09-09: an achieved lineage found triggers the archival activity." ;
-    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_2_0.ttl" ;
+    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
     backlog:archivedAt "2026-11-08T10:33:56+00:00"^^xsd:dateTime ;
     backlog:hasLineageStatus backlog:LS_Archived ;
     backlog:lineageArchived true ;
@@ -11220,56 +11220,8 @@ pcl:Mission_L5 a backlog:Mission ; rdfs:label "Mission 5: IPage's page rules ref
     backlog:hasMissionOutcome backlog:Out_InFlight ;
     backlog:missionSource "Derived by the IPage session (box 3 of Lineage 4, story D6, analysis 05-lineage/box4_3_D6_analysis_v1_0_0.md) from: the closure report of Lineage 3 (Closure_L3, archive 1.2.0); the Owner-decided partial-scope declaration PSD3_OutRDODI, which moved stories S6, S7, S8, S10 and S11 to RDODI's agenda; the Owner's ruling IP-R1 of 2026-11-08 (Lineage 3 is concluded and its open work carried forward to narrow lineages); the closure report's 'the repair of the rule shapes first'; and the clause of Lineage 4's mission, accepted by the Owner on 2026-11-08, that the work carried forward from Lineage 3 is laid out as a roadmap of narrow Delivery lineages, the repair of the rule checks first."^^xsd:string ;
     prov:wasDerivedFrom pcl:Story3_S5 , pcl:Story3_S13 , pcl:Closure_L3 , pcl:PSD3_OutRDODI .
-pcl:Lineage06 backlog:openedWithProfile backlog:Profile_AgenticAdaptive ;
-    backlog:openedUnderRevision backlog:Pr_17 ;
-    backlog:humanApprovalLevel 3 ;
-    backlog:adoptionRecordedAtOpen true ;
-    backlog:adoptsRuleSet
-        backlog:RS_AgentAccountability ,
-        backlog:RS_CancellationAssessed ,
-        backlog:RS_CeremonyKinds ,
-        backlog:RS_ChainBothWays ,
-        backlog:RS_ChangeSupportsMission ,
-        backlog:RS_ConcurrentLineages ,
-        backlog:RS_DecompositionStateAgrees ,
-        backlog:RS_DigestTable_v5 ,
-        backlog:RS_FlowPointsRecorded ,
-        backlog:RS_ForecastDiscussed ,
-        backlog:RS_GovernanceRequired ,
-        backlog:RS_ImpedimentNamesWhatItBlocks ,
-        backlog:RS_ImpedimentsKnown ,
-        backlog:RS_IndependentVerification ,
-        backlog:RS_ObligationsFollowStatus ,
-        backlog:RS_PackagesRequired ,
-        backlog:RS_PlanBeforeStart ,
-        backlog:RS_PlannedDates ,
-        backlog:RS_ReadinessChecked ,
-        backlog:RS_RepairReprioritises ,
-        backlog:RS_ReviewNeedsControlRun ,
-        backlog:RS_ScopeItemsAnswered ,
-        backlog:RS_StateReflectsEvidence ,
-        backlog:RS_StatusHistoryRecorded ,
-        backlog:RS_VerifierSession .
-pcl:Lineage06 a backlog:Lineage ; rdfs:label "Lineage 6: IPage's releases reproduce their measurements"@en ;
-    backlog:lineageOrdinal 6 ;
-    backlog:lineageForMission pcl:Mission_L6 ;
-    backlog:lineageArchived false ;
-    backlog:hasLineageStatus backlog:LS_Opened ;
-    backlog:hasLineageRole backlog:LR_Production ;
-    backlog:hasLineageDepthLevel backlog:Depth_FullChain ; backlog:hasLineageArtifactDomain backlog:Domain_Infrastructure .
-pcl:Mission_L6 a backlog:Mission ; rdfs:label "Mission 6: IPage's releases reproduce their measurements"@en ;
-    backlog:belongsToLineage pcl:Lineage06 ;
-    backlog:hasMissionStatement "Every IPage release re-runs its measurements from a fresh clone and gets the figures recorded for that release."^^xsd:string ;
-    backlog:missionFor pcl:Backlog ;
-    backlog:decidedBy backlog:Owner ;
-    backlog:hasMissionOrigin backlog:Origin_Derived ;
-    backlog:hasMissionOutcome backlog:Out_InFlight ;
-    backlog:missionSource "Derived by the IPage session (box 3 of Lineage 4, story D6, analysis 05-lineage/box4_3_D6_analysis_v1_0_0.md) from: the closure report of Lineage 3 (Closure_L3, archive 1.2.0); the Owner-decided partial-scope declaration PSD3_OutRDODI, which moved stories S6, S7, S8, S10 and S11 to RDODI's agenda; the Owner's ruling IP-R1 of 2026-11-08 (Lineage 3 is concluded and its open work carried forward to narrow lineages); the closure report's 'the repair of the rule shapes first'; and the clause of Lineage 4's mission, accepted by the Owner on 2026-11-08, that the work carried forward from Lineage 3 is laid out as a roadmap of narrow Delivery lineages, the repair of the rule checks first."^^xsd:string ;
-    prov:wasDerivedFrom pcl:Story3_S12 , pcl:Closure_L3 , pcl:PSD3_OutRDODI .
 pcl:Appr_Lineage05_Lineage_1 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage05 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
     backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "047d7f5447a283cf618032cabdd726e36033a34fb16476e9fcc919e93539cdf4" ; backlog:approvedAt "2026-12-01T23:24:10Z"^^xsd:dateTime .
-pcl:Appr_Lineage06_Lineage_1 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage06 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
-    backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "4a032b06bda2eae3c463d23536fd7f3995a956a5e23c3d1018a4a64f5603e2fb" ; backlog:approvedAt "2026-12-01T23:24:11Z"^^xsd:dateTime .
 pcl:Appr_Lineage04_Lineage_10 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage04 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
     backlog:approvedByControl "box 3, story D6: two Delivery lineages queued at Opened with their missions, governed by Lineage 4" ; backlog:coversContentDigest "3b19722002c936d673ac3996955b119533f2d7d8c35cb5d5f98bdef10c59125f" ; backlog:approvedAt "2026-12-01T23:24:12Z"^^xsd:dateTime .
 
@@ -12325,7 +12277,7 @@ pcl:Ruling_IP18 a backlog:GovernanceRuling ;
     backlog:enforcedByShape backlog:OwnerRulingDatedShape ;
     backlog:hasRulingIdentifier "IP-R18"^^xsd:string ;
     backlog:hasRulingStatement "A governance lineage and the production (delivery) lineage it governs are open at the same time under the framework's conventions (the duality of lineages, G227). Rather than opening separate successor lineages for the work carried forward from Lineage 3, the two queued production lineages are unified into one production lineage governed by Lineage 4: Lineage 5 takes the carried-forward work of both, its mission widened to include the work of Lineage 6, and Lineage 6, which never started, is cancelled. Further lineages are opened later under the discipline of the project, program and portfolio management methodology, not ad hoc."^^xsd:string ;
-    backlog:rulingSource "Owner, 2026-12-02, 03:42 Istanbul: 'A governance and a production (also named as delivery) lineages can be open at the same time under BRSF conventions. Later, when we complete the project, program and portfolio management, more lineages would be opened but they will be under discipline of the methodology not ad hoc. Instead of opening successor lineages my advise is to unify two production lineages under the same governance lineage.'"^^xsd:string .
+    backlog:rulingSource "Owner, 2026-12-02, 03:42 Istanbul: 'A governance and a production (also named as delivery) lineages can be open at the same time under BRSF conventions. Later, when we complete the project, program and portfolio management, more lineages would be opened but they will be under discipline of the methodology not ad hoc. Instead of opening successor lineages my advise is to unify two production lineages under the same governance lineage.' Owner, 2026-12-02, 04:10 Istanbul, on the cancelling of Lineage 6: 'A lineage can be cancelled. There should be examples. Write a note and close the lineage.'"^^xsd:string .
 pcl:MA5_1 a backlog:MissionAmendment ;
     rdfs:label "Mission amendment 1 of Lineage 5: the work of Lineage 6 unified into it"@en ;
     backlog:amendedBy backlog:Owner ;
@@ -12335,14 +12287,28 @@ pcl:MA5_1 a backlog:MissionAmendment ;
     backlog:amendsMission pcl:Mission_L5 .
 pcl:Mission_L5 prov:wasDerivedFrom pcl:Story3_S12 .
 
-<http://example.org/rdodi/page-conditions-lineage#AsIs_1> a backlog:AsIsAssessment ; backlog:assessesLineage <http://example.org/rdodi/page-conditions-lineage#Lineage06> ;
-    backlog:assessedAt "2026-12-02T00:45:17Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
-    backlog:hasFitGapStatement "As-is on 2026-12-02: Lineage 6 is at Opened, queued second behind Lineage 5 by story D6 of Lineage 4; it holds its mission and its opening block only, and no stage output, item, box or record of work. Fit: nothing was built under it. Gap: its mission (every IPage release re-runs its measurements from a fresh clone and gets the figures recorded for that release, Lineage 3's story S12) is not achieved." ;
-    backlog:hasImpactStatement "Cancelling it loses nothing built. Its mission is not dropped: under ruling IP-R18 it joins the mission of Lineage 5 by the amendment MA5_1, so the work of Lineage 3's story S12 is carried by Lineage 5, governed by Lineage 4. The queue of production lineages under Lineage 4 becomes one lineage; the queue-order rule and the roadmap objective still hold (Lineage 5 is at Opened with its mission)." .
-pcl:Appr_Lineage06_Lineage_2 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage06 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
-    backlog:approvedByControl "backlog_lineage_steps assess: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "4a032b06bda2eae3c463d23536fd7f3995a956a5e23c3d1018a4a64f5603e2fb" ; backlog:approvedAt "2026-12-02T00:45:32Z"^^xsd:dateTime .
-pcl:Refused_Lineage06_20261202T004551Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage06 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-02T00:45:51Z"^^xsd:dateTime ;
-    backlog:refusedInStep "backlog_lineage_steps close" ; backlog:belongsToLineage pcl:Lineage06 ;
-    backlog:refusedByRule "Lineage06: RNP_LINEAGE_NOPKG: this lineage adopts RS_PackagesRequired and is In progress, yet it has no package. Even the simplest lineage has at least one package: the one that delivers all of its deliverables." ,
-        "Mission_L6: L2: no goal advances this mission, so nothing in the register is accountable to it." ,
-        "Closure_1: L1: a closure report must report on at least one real objective; a dashboard with no measures is a summary, not a dashboard." .
+
+# ---- 2026-12-02: Lineage 6 closed with a note (ruling IP-R18; the Owner: "A lineage can be cancelled. Write a note and close the lineage.") ----
+
+#################################################################
+#  2026-12-02T00:53:58Z -- ARCHIVAL by backlog_lineage_archive_v2_0_0: 7 subjects of
+#  Lineage06 set down into archive/interactive_page_lineage_abox_archive_v1_3_0.ttl; the lineage,
+#  its mission and its closure report stay here as the record that points in.
+#################################################################
+
+# The record each retired lineage leaves in the live register: a LineageArchiveEntry, not a
+# Lineage -- no shape targeting Lineage, Mission or any stage element fires on retired work (G92).
+pcl:ArchiveEntry_Lineage06 a backlog:LineageArchiveEntry ;
+    backlog:entryForLineage <http://example.org/rdodi/page-conditions-lineage#Lineage06> ;
+    backlog:entryForMission <http://example.org/rdodi/page-conditions-lineage#Mission_L6> ;
+    backlog:entryOutcome backlog:Out_Abandoned ;
+    backlog:entryOrdinal 6 ;
+    backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
+    backlog:archivedAt "2026-12-02T00:53:58Z"^^xsd:dateTime ;
+    backlog:archivalTrigger "Retired whole by backlog_lineage_archive_v2_0_0: mission Out_Abandoned, closure report present, every item Done or Cancelled, not frozen. Everything the lineage owned -- its Lineage individual, its Mission, its closure report, its stage outputs, findings and items -- moved to the archive file; this entry is the only thing that remains, and it is a record, not a lineage (G92)." .
+pcl:Lineage06 backlog:lineageArchived true ; backlog:archiveFile "archive/interactive_page_lineage_abox_archive_v1_3_0.ttl" ;
+    backlog:archivedAt "2026-12-02T00:53:58Z"^^xsd:dateTime ; backlog:hasLineageStatus backlog:LS_Archived ;
+    backlog:archivalTrigger "Found abandoned and un-archived by backlog_lineage_archive_v2_13_0: mission Out_Abandoned, closure report Closure_L6 present naming 0 cancelled item(s), every item Done or Cancelled, not frozen. Owner's rule 2026-09-09: a settled lineage found un-archived triggers the archival activity." .
+
+# The governing link of Lineage 4 stays live (published); the archived Lineage 6 keeps its role on its live record so the link reads true (G227).
+pcl:Lineage06 backlog:hasLineageRole backlog:LR_Production .
