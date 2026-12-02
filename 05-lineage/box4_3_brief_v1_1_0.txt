@@ -1,7 +1,7 @@
-Brief for the independent review of box 3 of Lineage 4 (IPage's Governance lineage)
+Brief for the second independent review of box 3 of Lineage 4 (IPage's Governance lineage)
 
-You review work you did not do. You were not part of building it. Write your findings in one file:
-  /home/claude/ipage/05-lineage/box4_3_review_v1_0_0.md
+You review work you did not do. You were not part of building it, and you are not the first reviewer. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_3_review_v1_1_0.md
 Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push, checkout, revert, stash, tag). Scratch work goes under /tmp only.
 
 WHERE THINGS ARE
@@ -11,7 +11,10 @@ WHERE THINGS ARE
 - The box's work: `git log --stat a183a34..HEAD`, and the grooming before it: `git show 88ef7ef`.
 - Artifacts: 05-lineage/box4_3_D6_{analysis,design,verification}_v1_0_0.md, box4_3_D8_{analysis,design,verification}_v1_0_0.md, box4_3_D9_{analysis,design,verification}_v1_0_0.md; 03-tooling/release_check_v1_6_0.py (step 10 and its description); 02-shacl-safeguards/interactive_page_ontology_shacl_v1_4_0.ttl (the queue-order rule at its end); the probes 05-lineage/probes/probe_D8_*_v1_0_0.ttl and probe_D9_*_v1_0_0.ttl; the queued lineages pcl:Lineage05 and pcl:Lineage06 with pcl:Mission_L5 and pcl:Mission_L6 in the register.
 
+- The first review, verdict NOT CLOSEABLE with five defects and observations, is in git: `git show b03731b:05-lineage/box4_3_review_v1_0_0.md`. The repairs are in `git diff 29b2df5..HEAD`.
+
 WHAT TO JUDGE
+0. Whether each of the first review's five defects is repaired, with evidence. For defect 1, plant faults against IPage's new planning rules (IPP_FORECAST_OWNER, IPP_BASEPLAN, IPP_PACKAGE) in the live register of a copy and see the release check fail.
 1. Run the release check yourself on a clean clone of HEAD under /tmp, with the tags copied in: `ONTOLOGIES_ROOT=/home/claude/ontologies python3 03-tooling/release_check_v1_6_0.py --write-manifest`. Report every FAIL line, or that there is none.
 2. Plant your own faults in copies (not the ones the reports used, where you can), and see the release check fail: at least one for the queue order, one for two unconnected active lineages, and one for each of the three planning rules.
 3. Read every sentence of the nine artifacts, of the release check's description of step 10, and of the two missions against the code, the register, the archive and git as they stand. List each claim that is false today. A false claim about the present, or an undated one, is a defect; a dated account of a past state that says so is not.
@@ -24,4 +27,4 @@ DEFECT AGAINST OBSERVATION
 - OBSERVATION: nothing is broken, but something could be better.
 
 WHAT TO WRITE
-Keep it short. At the top: the time you started (date -u +%FT%TZ) and the model you are. Then items 1 to 6 in order, each with the commands you ran and the lines of output that decide it. Then the defects and the observations, each with its evidence. At the end, a verdict: CLOSEABLE or NOT CLOSEABLE. Under ruling IP-R13 a box is closeable when every story's criterion holds and no false claim stands; findings with a remedy go to the retrospective.
+Keep it short. At the top: the time you started (date -u +%FT%TZ) and the model you are. Then items 0 to 6 in order, each with the commands you ran and the lines of output that decide it. Then the defects and the observations, each with its evidence. At the end, a verdict: CLOSEABLE or NOT CLOSEABLE. Under ruling IP-R13 a box is closeable when every story's criterion holds and no false claim stands; findings with a remedy go to the retrospective.
