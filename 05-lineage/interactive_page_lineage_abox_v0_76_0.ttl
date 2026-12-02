@@ -13285,3 +13285,9 @@ pcl:Appr_Story4_D15_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:
     backlog:approvedByControl "box 4 planning: D15's successor moved to box 6 beside D11 of the same epic, box 4's capacity being 9 points" ; backlog:coversContentDigest "a85fc91f18c777526990eb5672cdc0963bc9dbb2160b5d048a8fc347b624eb39" ; backlog:approvedAt "2026-12-02T10:50:58Z"^^xsd:dateTime .
 pcl:Appr_Story4_D8_2_Story_6 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D8_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
     backlog:approvedByControl "box 4 planning: D15's successor moved to box 6 beside D11 of the same epic, box 4's capacity being 9 points" ; backlog:coversContentDigest "7d735972ccca3fb360f3016b4f8b63f37eb8b031e94acfa63927b24ba6e6d006" ; backlog:approvedAt "2026-12-02T10:50:59Z"^^xsd:dateTime .
+
+# ---- box 4 planning: the packages take the moved and the added work (appended; the packages' earlier statements stand) ----
+pcl:Pkg4_P4 backlog:deliversDeliverable pcl:Del4_D10 ;
+    rdfs:comment "Appended 2026-12-02 at box 4's planning: the package also takes the framework take-up story, which keeps deliverable D10 (the gate runs the rule sets every live lineage adopted) current; story D15's successor moved to package 6, beside story D11 of the same epic."^^xsd:string .
+pcl:Pkg4_P6 backlog:deliversDeliverable pcl:Del4_D15 ;
+    rdfs:comment "Appended 2026-12-02 at box 4's planning: the package also takes D15's successor, beside D11 of the same epic."^^xsd:string .
