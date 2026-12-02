@@ -37,8 +37,11 @@ Checks, in order:
      Done story with no evidence), probe_D16_unattested (a Done story whose criterion no verified evidence attests), probe_D16_nodod (a story
      no Definition of Done governs), probe_D17_uncleaned (a review that closes its box with a member neither Done nor carried). By the
      framework's evidence bridge: probe_D16_changedfile (an evidence record whose file has another hash) is left unverified for a hash
-     mismatch, the case the check above treats as a failure. By IPage's shapes: probe_D17_noreview (a closed box no review names;
-     IPR_NOREVIEW) and probe_D17_carry (work carried over and never re-ranked or planned again; IPR_CARRY). A missing probe fails the step.
+     mismatch, which check 5 counts as a failure for any record but a fact of an earlier release-check run. By IPage's shapes:
+     probe_D16_unhashed (a Done item whose evidence records no hash, so a later change to its file could not be found; IPD_EVIDENCE),
+     probe_D17_noreview (a closed box no review names; IPR_NOREVIEW), and probe_D17_carry, probe_D17_carry_noscore and
+     probe_D17_carry_noplan (work carried over and not re-ranked, or not re-planned after the review into another box; IPR_CARRY); and
+     probe_D17_carry_ok, carried-over work re-ranked and re-planned, which IPR_CARRY must accept. A missing probe fails the step.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -395,11 +398,16 @@ def main(write):
         out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
         r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), p, "--workspace", ROOT, "-o", out], capture_output=True, text=True)
         check("the framework's evidence bridge leaves the planted changed file unverified", any(l.startswith("UNVERIF") and "hash mismatch" in l for l in r.stdout.splitlines()))
-    for name, code in (("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY")):
+    for name, code in (("D16_unhashed", "IPD_EVIDENCE"), ("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY"), ("D17_carry_noscore", "IPR_CARRY"), ("D17_carry_noplan", "IPR_CARRY")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
         check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
+    p = probe("D17_carry_ok")
+    if p is None: check("IPage's rule IPR_CARRY accepts the planted probe D17_carry_ok", False, "probe missing")
+    else:
+        ok, text = ipage_shapes(p)
+        check("IPage's rule IPR_CARRY accepts the planted probe D17_carry_ok", "IPR_CARRY:" not in text)
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 

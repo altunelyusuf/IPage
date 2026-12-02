@@ -11,7 +11,7 @@ IPage, Lineage 4, box 4, analysis task of the story "The release gate runs the f
 - **Tools.**
   - The story step (1.4.0) refuses the finish of a non-build task that changed a tool, the shapes or the vocabulary (story CT-S30).
   - The urgency tool (1.5.0) reads the archive.
-  - Three probes have new versions.
+  - Four of the framework's own probes have new versions (finding kind, lineage scope, story step, urgency tool).
   - None of these is a tool IPage's gate calls. The validator, the order check, the release item check, the measurement runner, the box tool, the work guard and its hooks keep their versions.
 - **How to take a release up (practice guide 1.2.1).** Copy four files of one release together: the validator, the shapes, the vocabulary and the reference register. A newer validator alone applies no newer rule.
 

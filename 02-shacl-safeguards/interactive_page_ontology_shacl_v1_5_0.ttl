@@ -21,7 +21,7 @@
     owl:versionInfo "1.5.0" ;
     owl:priorVersion <http://example.org/rdodi/interactive-page-ontology/shacl/1.4.0> ;
     prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
-    rdfs:comment "v1.4.0 (2026-12-02, Lineage 4 box 3, story D8): the queue-order rule of IPage's lineages (IPQ_ORDER), the part of a Delivery-lineage queue the backlog framework does not check; and (story D9) three planning rules for the parts the framework does not check: a Delivery lineage's forecast is discussed with the Owner (IPP_FORECAST_OWNER), every box it opens, its only box included, has a base plan (IPP_BASEPLAN), and every box it opens is targeted by a package placed on a roadmap (IPP_PACKAGE). They read the lineage register, not the page ontology. v1.5.0 (2026-12-02, Lineage 4 box 4, story D17): a closed box of a governed Delivery lineage has a review (IPR_NOREVIEW), and work a review carries over is re-ranked and planned into a later box (IPR_CARRY), the parts the backlog framework does not check."@en .
+    rdfs:comment "v1.4.0 (2026-12-02, Lineage 4 box 3, story D8): the queue-order rule of IPage's lineages (IPQ_ORDER), the part of a Delivery-lineage queue the backlog framework does not check; and (story D9) three planning rules for the parts the framework does not check: a Delivery lineage's forecast is discussed with the Owner (IPP_FORECAST_OWNER), every box it opens, its only box included, has a base plan (IPP_BASEPLAN), and every box it opens is targeted by a package placed on a roadmap (IPP_PACKAGE). They read the lineage register, not the page ontology. v1.5.0 (2026-12-02, Lineage 4 box 4, story D17): a closed box of a governed Delivery lineage has a review (IPR_NOREVIEW), work a review carries over is re-ranked and planned again after the review (IPR_CARRY), and (story D16) a Done item has evidence carrying a recorded hash, so a changed file is found (IPD_EVIDENCE), the parts the backlog framework does not check."@en .
 
 ipo:ClassHasLabelShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ] ; sh:select "SELECT ?this WHERE { ?this a owl:Class . FILTER isIRI(?this) }" ] ;
@@ -349,7 +349,7 @@ ipo:DeliveryBoxReviewedShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this a backlog:Iteration ; backlog:hasState backlog:Done }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_NOREVIEW: this box of a Delivery lineage governed by IPage's governance lineage is closed and no sprint review names it. Every sprint ends with a review that names its unfinished work." ;
+        sh:message "IPR_NOREVIEW: this box of a Delivery lineage governed by a governance lineage is closed and no sprint review names it. Every sprint ends with a review that names its unfinished work." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this WHERE {
             $this backlog:belongsToLineage ?lin .
@@ -363,12 +363,29 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this a backlog:SprintReviewCeremony ; backlog:flagsForCarryOver ?s }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by IPage's governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event into another box. Carried-over work is re-ranked and planned into the next sprint." ;
+        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event, made at or after the review, into another box. Carried-over work is re-ranked and planned into a later sprint." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:flagsForCarryOver ?value ; backlog:ceremonyFor ?it ; backlog:heldAt ?t .
             ?it backlog:belongsToLineage ?lin .
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
-                  || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 . FILTER (?it2 != ?it) } )
+                  || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t) } )
+        }""" ] .
+
+# ---- v1.5.0: evidence the gate can re-verify (Lineage 4, box 4, story D16; added after the box's first review, defect D1) ----
+# The framework's evidence bridge finds a changed file only when the evidence records the file's hash; evidence without one (a spec that
+# exists, with no command to re-run) is left as a report and proves nothing about a later change.
+ipo:DeliveryEvidenceHashedShape a sh:NodeShape ;
+    rdfs:label "A Done item of a governed Delivery lineage has evidence with a recorded hash (IPD_EVIDENCE)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select "SELECT ?this WHERE { ?this backlog:hasState backlog:Done ; backlog:belongsToLineage ?l . FILTER NOT EXISTS { ?this a backlog:Iteration } }" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPD_EVIDENCE: this Done item of a Delivery lineage governed by a governance lineage has no evidence that records its file's hash, so the release gate cannot find a later change to it. Record the evidence with hasArtifactPath and hasArtifactSHA256." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            $this backlog:belongsToLineage ?lin .
+            ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            FILTER NOT EXISTS { $this backlog:hasEvidence ?e . ?e backlog:hasArtifactPath ?p ; backlog:hasArtifactSHA256 ?h }
         }""" ] .

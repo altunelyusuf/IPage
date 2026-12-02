@@ -13650,3 +13650,6 @@ pcl:Ckp_4_4_3 a backlog:DailyCheckpoint ; rdfs:comment "Story4_D17_2: Analysis, 
     backlog:openItemCount 0 ; backlog:inProgressItemCount 3 ; backlog:doneItemCount 0 .
 pcl:Appr_It4_4_Sprint_4 a backlog:StepApproval ; backlog:approvesItem pcl:It4_4 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step act: the focused check of the records of the step" ; backlog:coversContentDigest "369ab108b38932cbc589aa79989b23b5582398f4f094855a87005d7336c071be" ; backlog:approvedAt "2026-12-02T11:17:43Z"^^xsd:dateTime .
+
+# ---- box 4: the box's title still names D15, whose successor moved to box 6 (appended note) ----
+pcl:It4_4 rdfs:comment "Appended 2026-12-02: box 4 holds the framework take-up story and the successors of D16 and D17; the successor of D15 moved to box 6 at planning, so the box's title, written at the roadmap, still names D15."^^xsd:string .

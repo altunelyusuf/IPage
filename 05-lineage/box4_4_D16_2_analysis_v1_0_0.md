@@ -6,11 +6,11 @@ IPage, Lineage 4, box 4, analysis task of the story "The release gate refuses a 
 
 | Fault | Framework rule (its words) | Left for IPage |
 |---|---|---|
-| A task, story or box item is Done with no evidence, or none verified | EvidenceBoundDoneShape ("L2: a Done item must carry at least one Evidence artifact", and the verified form). A task inherits the obligation from the item it was planned for. It judges every work item. | none |
+| A task or story is Done with no evidence, or none verified | EvidenceBoundDoneShape ("L2: a Done item must carry at least one Evidence artifact", and the verified form). It judges every work item on its own evidence; a Done task with none of its own is refused. | none |
 | A Done item's acceptance criterion is attested by no verified evidence | ItemCompletenessLinkageShape ("L3: an acceptance criterion of this Done item is attested by no bridge-verified evidence") | none |
 | An item no Definition of Done governs | ItemCompletenessLinkageShape ("L2: no Definition of Done governs this item"), through its own, its container's or an effective one | none |
-| Evidence whose file is missing or changed | The framework's evidence bridge leaves it unverified, naming the hash mismatch or the missing path. IPage's release check reads the bridge on the register and fails on any such record that is not history (check 5, from box 8). | A probe, run at every release, showing that the bridge still refuses a changed file |
+| Evidence whose file is missing or changed | The framework's evidence bridge leaves evidence unverified when its recorded file is missing, or when the file's hash differs from the one recorded. Evidence that records no hash (a check that exists, with no command to re-run, as the box tool writes) is left as a report, and a later change to its file goes unfound. | Rule **IPD_EVIDENCE**: a Done item of a governed Delivery lineage has evidence that records its file's hash. With it, IPage's release check, which reads the bridge on the register (check 5), fails on a changed file. Also a probe, at every release, showing that the bridge still refuses a changed file |
 
-A box closes only when every member is Done or carried over (story D17), so a box's Definition of Done rests on its members' evidence. **No IPage shape is needed.**
+A box's own state is derived from its members: the framework refuses a container whose asserted state disagrees with the state derived from them (ContainerShape, "L1: a container's asserted state disagrees with the state derived from its members"), so a box is Done only when its members are, and a box's Definition of Done rests on its members' evidence. **One IPage shape is needed, IPD_EVIDENCE.** The first version of this analysis said none was; the box's first review found the gap (defect D1).
 
 **What the gate needs.** A planted probe for each fault, run at every release, that requires the rule's own words (or, for the bridge, its hash-mismatch refusal).
