@@ -469,8 +469,8 @@ ipo:FormEvidenceShape a sh:NodeShape ;
 # flagsForCarryOver, outScopes, dissolvesContainer), while its own guarding rules find those records by class, so an untyped node could end a box
 # unguarded. These shapes are generated from the framework's vocabulary (backlog_tbox_v1_187_0.ttl): for each declared domain, every subject of a
 # property with that domain is typed that class or one of its subclasses. Left out: the 15 properties the register itself uses outside
-# their declared domain, as the framework's own tools write them; properties with a union domain or none (86 of the vocabulary's 841 are not
-# covered) are left to the shapes above that target them by property (approvedBy, archivalTrigger, archiveFile, archivedAt, belongsToLineage, hasLineageRole, hasLineageStatus, hasPackageVersion, hasRationale, integrityLevel, lineageArchived, overseenBy, retractsOutput, satisfiedByArtifact, verifiedBy); reported to the framework.
+# their declared domain, as the framework's own tools write them; properties with a union domain or none, or a domain outside the framework's namespace, are not covered (86 of the vocabulary's 841
+# with the 15); those the rules read are targeted by property by the shapes above (approvedBy, archivalTrigger, archiveFile, archivedAt, belongsToLineage, hasLineageRole, hasLineageStatus, hasPackageVersion, hasRationale, integrityLevel, lineageArchived, overseenBy, retractsOutput, satisfiedByArtifact, verifiedBy); reported to the framework.
 ipo:FormDomain_AcceptanceCriterion a sh:NodeShape ;
     rdfs:label "A node using a property whose domain is AcceptanceCriterion is typed AcceptanceCriterion (IPW_FORM)"@en ;
     sh:targetSubjectsOf backlog:coveredByCase, backlog:hasGherkinText, backlog:measuredWithTool, backlog:measuredWithVersion ;
@@ -1598,3 +1598,33 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
             FILTER NOT EXISTS { ?value backlog:hasState ?sv . FILTER (?sv IN (backlog:Done, backlog:Cancelled)) }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
         }""" ] .
+
+# ---- v1.5.0: every member left in a closing box is accounted for, whatever its type (IPR_LEFT; Lineage 4, box 4, story D17; after the ninth review) ----
+# The framework's rule on a box closed uncleaned reads members typed exactly backlog:Story. IPR_LEFT reads every member of the box, so a story typed
+# with a subclass, or a task, defect or spike, left unfinished or set Cancelled at the closing review is refused unless the review flags it for carry-over
+# or a typed partial-scope declaration out-scopes it. IPW_FORM also forbids the register to extend the framework's vocabulary (subclasses or
+# subproperties of its terms), so no local type can step around a rule that reads an exact class.
+ipo:DeliveryNothingLeftShape a sh:NodeShape ;
+    rdfs:label "A review closing a box of a governed Delivery lineage leaves no member unaccounted for (IPR_LEFT)"@en ;
+    sh:targetSubjectsOf backlog:closesIteration ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPR_LEFT: this review closes a box of a Delivery lineage governed by a governance lineage, and a member of the box, of any type, is not Done, is not flagged by this review for carry-over, and is not out-scoped by a typed partial-scope declaration." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this ?value WHERE {
+            $this backlog:closesIteration ?b .
+            ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            ?value backlog:memberOfContainer ?b .
+            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
+            FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
+            FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value }
+        }""" ] .
+ipo:FormNoExtensionShape a sh:NodeShape ;
+    rdfs:label "The register does not extend the framework's vocabulary (IPW_FORM)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] , [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT DISTINCT ?this WHERE { { ?this rdfs:subClassOf|owl:equivalentClass|rdfs:subPropertyOf|owl:equivalentProperty ?t } UNION { ?t rdfs:subClassOf|owl:equivalentClass|rdfs:subPropertyOf|owl:equivalentProperty ?this }
+            FILTER (STRSTARTS(STR(?t), "http://example.org/backlog#") || STRSTARTS(STR(?this), "http://example.org/backlog#")) }""" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPW_FORM: the register declares a subclass, subproperty or equivalent of a backlog-framework term; a local type could step around a framework rule that reads an exact class." ;
+        sh:select "SELECT $this WHERE { }" ] .
