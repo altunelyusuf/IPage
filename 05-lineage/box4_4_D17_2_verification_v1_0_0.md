@@ -73,3 +73,9 @@ RELEASE CHECK: FAIL
 13. **Release check on a copy of the repaired tree** (`--write-manifest`): 66 PASS lines, no FAIL, among them the refusals of `D17_untypedreview`, `D17_wsjfscore`, `D17_untypedscore` and `D17_nostatebox` with `IPW_FORM:`.
 14. **The sixth review's plants in the live register.** u0, u1, u1b (an untyped node closing a box and flagging carry-over), u3 and u3untyped (a score with two times), u5 and u5r (a box with no state), u7: refused with `IPW_FORM:`; u6, u8, u9: refused with `IPR_CARRY:`. Its controls u1ok, u1okb, u1none and u3single are accepted.
 15. **Planted faults in the gate.** With scores found by class only: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_wsjfscore` and `... D17_untypedscore`. Without a box's required state: `FAIL ... D17_nostatebox`. `RELEASE CHECK: FAIL` each time.
+
+**After the box's seventh review (defects V1, V2).**
+
+16. **Release check on a copy of the repaired tree** (`--write-manifest`): 68 PASS lines, no FAIL, among them the refusals of `D17_untypedoutscope` and `D17_untypeddissolve` with `IPW_FORM:`. The live register meets the 185 generated domain shapes.
+17. **The seventh review's plants in the live register.** v1_untyped_outscope and v3_untyped_dissolve: refused with `IPW_FORM:`. v2_psd_outscope (an owner-decided, typed partial-scope declaration) is accepted: the framework's own path, sent to the retrospective (its O1).
+18. **Planted fault in the gate.** With the generated shape for ContainerDissolution removed: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_untypeddissolve`, `RELEASE CHECK: FAIL`.

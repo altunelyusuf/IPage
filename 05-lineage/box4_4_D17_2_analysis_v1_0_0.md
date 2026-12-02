@@ -15,3 +15,5 @@ IPage, Lineage 4, box 4, analysis task of the story "The release gate refuses a 
 
 
 **After the sixth review.** Rows 3 and 4 hold on records IPW_FORM accepts, and IPW_FORM now finds every record the framework reads by the properties it reads (a node closing a box or flagging carry-over is a typed review; every score, whatever its subclass; every box, with exactly one state).
+
+**After the seventh review (V1, V2).** The framework derives a box's state from properties it reads on any node, while some of its own guarding rules find their records by class. IPW_FORM now requires every node that uses a framework property to be typed with that property's declared domain (shapes generated from the framework's vocabulary 1.187.0; 755 properties; 15 left out because the register, as the framework's own tools write it, uses them outside their domain). So no untyped node can close, out-scope, flag or dissolve. An owner-decided, typed partial-scope declaration or dissolution still ends work without carry-over; that is the framework's own path, accepted by IPR_CARRY's words, and goes to the retrospective for a ruling (seventh review, O1).

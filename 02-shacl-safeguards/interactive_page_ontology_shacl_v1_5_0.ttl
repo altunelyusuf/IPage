@@ -418,6 +418,7 @@ ipo:FormIterationShape a sh:NodeShape ;
     sh:targetClass backlog:Iteration ; sh:targetSubjectsOf backlog:iterationStart ;
     sh:targetObjectsOf backlog:closesIteration, backlog:ceremonyFor, backlog:plannedInto ; sh:severity sh:Violation ;
     sh:class backlog:Iteration ;
+    sh:message "IPW_FORM: this node is used as a box (it has a start, or a review, planning or plan names it) and is not typed backlog:Iteration." ;
     sh:property [ sh:path backlog:iterationStart ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a box records at most one start, as an xsd:dateTime." ] ,
                 [ sh:path backlog:hasState ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a box records exactly one state, so a rule reading its state reads what the framework derives." ] ,
                 [ sh:path backlog:belongsToLineage ; sh:maxCount 1 ; sh:message "IPW_FORM: a box belongs to at most one lineage." ] .
@@ -425,6 +426,7 @@ ipo:FormReviewShape a sh:NodeShape ;
     rdfs:label "A review names one box and one time, closes no other box, and is held after its box started (IPW_FORM)"@en ;
     sh:targetClass backlog:SprintReviewCeremony ; sh:targetSubjectsOf backlog:closesIteration, backlog:flagsForCarryOver ; sh:severity sh:Violation ;
     sh:class backlog:SprintReviewCeremony ;
+    sh:message "IPW_FORM: this node closes a box or flags work for carry-over and is not typed backlog:SprintReviewCeremony." ;
     sh:property [ sh:path backlog:ceremonyFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a review is for exactly one box." ] ,
                 [ sh:path backlog:heldAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a review is held at exactly one xsd:dateTime." ] ,
                 [ sh:path backlog:closesIteration ; sh:maxCount 1 ; sh:message "IPW_FORM: a review closes at most one box." ] ;
@@ -459,3 +461,1120 @@ ipo:FormEvidenceShape a sh:NodeShape ;
                 [ sh:path backlog:hasArtifactSHA256 ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record carries at most one hash." ] ,
                 [ sh:path backlog:hasTestSpec ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record names at most one test spec." ] ,
                 [ sh:path backlog:hasReviewRecordRef ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record names at most one review record." ] .
+
+# ---- v1.5.0: every node using a framework property is typed with the property's domain (IPW_FORM; Lineage 4, box 4, story D17; after the seventh review) ----
+# Root cause of the reviews' later defects (U1, V1, V2): the framework derives a box's state from properties it reads on any node (closesIteration,
+# flagsForCarryOver, outScopes, dissolvesContainer), while its own guarding rules find those records by class, so an untyped node could end a box
+# unguarded. These shapes are generated from the framework's vocabulary (backlog_tbox_v1_187_0.ttl): for each declared domain, every subject of a
+# property with that domain is typed that class or one of its subclasses. Left out: the 15 properties the register itself uses outside
+# their declared domain, as the framework's own tools write them (approvedBy, archivalTrigger, archiveFile, archivedAt, belongsToLineage, hasLineageRole, hasLineageStatus, hasPackageVersion, hasRationale, integrityLevel, lineageArchived, overseenBy, retractsOutput, satisfiedByArtifact, verifiedBy); reported to the framework.
+ipo:FormDomain_AcceptanceCriterion a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is AcceptanceCriterion is typed AcceptanceCriterion (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:coveredByCase, backlog:hasGherkinText, backlog:measuredWithTool, backlog:measuredWithVersion ;
+    sh:severity sh:Violation ;
+    sh:class backlog:AcceptanceCriterion ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is AcceptanceCriterion, and is not typed AcceptanceCriterion or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_AdaptationGate a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is AdaptationGate is typed AdaptationGate (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:gateFor, backlog:gatePassed, backlog:gatesStage, backlog:hasGateResult ;
+    sh:severity sh:Violation ;
+    sh:class backlog:AdaptationGate ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is AdaptationGate, and is not typed AdaptationGate or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_AdoptionProfile a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is AdoptionProfile is typed AdoptionProfile (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:adoptsFacet, backlog:bindsNamespace, backlog:bridgeCoversEvidence, backlog:governsBacklog, backlog:hasConformanceLevel, backlog:hasDowngradeRationale, backlog:hasLevelReviewDate, backlog:hasPriorConformanceLevel, backlog:hasTargetConformanceLevel, backlog:profileAppliesTo ;
+    sh:severity sh:Violation ;
+    sh:class backlog:AdoptionProfile ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is AdoptionProfile, and is not typed AdoptionProfile or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ArchiveConformanceRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ArchiveConformanceRecord is typed ArchiveConformanceRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:clearedAt, backlog:clearedUnderShapes, backlog:hasArchiveDigest, backlog:includesRetiredLineage, backlog:recordForArchiveFile ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ArchiveConformanceRecord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ArchiveConformanceRecord, and is not typed ArchiveConformanceRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ArtifactEvidence a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ArtifactEvidence is typed ArtifactEvidence (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasArtifactPath, backlog:hasArtifactSHA256 ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ArtifactEvidence ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ArtifactEvidence, and is not typed ArtifactEvidence or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ArtifactRole a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ArtifactRole is typed ArtifactRole (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:roleWithinPackage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ArtifactRole ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ArtifactRole, and is not typed ArtifactRole or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_AsIsAssessment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is AsIsAssessment is typed AsIsAssessment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:accomplishedItem, backlog:assessedAt, backlog:assessesLineage, backlog:dueItem, backlog:failedItem, backlog:fitsObjective, backlog:gapsObjective, backlog:hasFitGapStatement, backlog:inProgressItem ;
+    sh:severity sh:Violation ;
+    sh:class backlog:AsIsAssessment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is AsIsAssessment, and is not typed AsIsAssessment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Backlog a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Backlog is typed Backlog (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:followsMethodology, backlog:hasRankingForkResolution, backlog:isRegisterRoot, backlog:ruleSetAdoptedAt ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Backlog ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Backlog, and is not typed Backlog or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_BaselineReference a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is BaselineReference is typed BaselineReference (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:baselineForTool, backlog:hasBaselineLocation, backlog:hasBaselineRationale ;
+    sh:severity sh:Violation ;
+    sh:class backlog:BaselineReference ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is BaselineReference, and is not typed BaselineReference or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Benefit a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Benefit is typed Benefit (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:benefitFor, backlog:benefitRealized, backlog:benefitRealizedBy, backlog:hasBenefitOwner, backlog:hasBenefitStatement ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Benefit ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Benefit, and is not typed Benefit or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Blueprint a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Blueprint is typed Blueprint (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:blueprintFor, backlog:hasDomainEntity, backlog:hasObligation ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Blueprint ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Blueprint, and is not typed Blueprint or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_BlueprintGap a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is BlueprintGap is typed BlueprintGap (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:gapForEntity, backlog:gapForObligation, backlog:gapForStage, backlog:remediatedBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:BlueprintGap ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is BlueprintGap, and is not typed BlueprintGap or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Budget a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Budget is typed Budget (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:budgetDimension, backlog:budgetFor, backlog:hasBudgetCeiling ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Budget ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Budget, and is not typed Budget or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CapacityAllocation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CapacityAllocation is typed CapacityAllocation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:allocatesToCategory, backlog:hasTargetShare ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CapacityAllocation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CapacityAllocation, and is not typed CapacityAllocation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ChainRevision a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ChainRevision is typed ChainRevision (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:chainRevisionDecidedBy, backlog:hasChainRevisionReason, backlog:revisedAtBoundary, backlog:revisedFrom, backlog:revisedTo, backlog:revisesChainElement, backlog:revisionServesObjective ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ChainRevision ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ChainRevision, and is not typed ChainRevision or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ChangeRequest a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ChangeRequest is typed ChangeRequest (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasChangeDirection, backlog:hasChangeRequestRationale, backlog:hasDisposition, backlog:requestsChangeTo, backlog:supportsObjective ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ChangeRequest ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ChangeRequest, and is not typed ChangeRequest or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ClosureCaveat a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ClosureCaveat is typed ClosureCaveat (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:caveatTrackedBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ClosureCaveat ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ClosureCaveat, and is not typed ClosureCaveat or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ClosureReport a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ClosureReport is typed ClosureReport (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:citesAssessment, backlog:citesFinding, backlog:closesForMission, backlog:closureCaveat, backlog:closureCommittedAt, backlog:hasClosureMark, backlog:hasClosureSummary, backlog:reportGeneratedAt, backlog:reportsCancelledItem, backlog:reportsDeliveredItem, backlog:reportsOnObjective, backlog:statesBestPractice ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ClosureReport ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ClosureReport, and is not typed ClosureReport or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CodeTable a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CodeTable is typed CodeTable (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTableKind, backlog:tableExported, backlog:tableInModule ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CodeTable ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CodeTable, and is not typed CodeTable or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Commitment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Commitment is typed Commitment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:commitsToDefinitionOfDone, backlog:commitsToGoal, backlog:commitsToObjective ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Commitment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Commitment, and is not typed Commitment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Competency a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Competency is typed Competency (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:competencyDomain, backlog:hasCompetencyCategory ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Competency ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Competency, and is not typed Competency or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CompetencyProfile a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CompetencyProfile is typed CompetencyProfile (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasCapability, backlog:hasExperienceRecord, backlog:hasFailureRecord ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CompetencyProfile ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CompetencyProfile, and is not typed CompetencyProfile or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ContainerDissolution a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ContainerDissolution is typed ContainerDissolution (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:dissolutionRationale, backlog:dissolvesContainer ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ContainerDissolution ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ContainerDissolution, and is not typed ContainerDissolution or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ContainerRole a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ContainerRole is typed ContainerRole (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:containerClass ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ContainerRole ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ContainerRole, and is not typed ContainerRole or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ControlActivity a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ControlActivity is typed ControlActivity (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:plannedInBox ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ControlActivity ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ControlActivity, and is not typed ControlActivity or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ControlGap a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ControlGap is typed ControlGap (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:gapAtControlLevel, backlog:gapClosedBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ControlGap ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ControlGap, and is not typed ControlGap or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ControlLevel a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ControlLevel is typed ControlLevel (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:controlsRunByToolStem, backlog:reliesOnControlLevel ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ControlLevel ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ControlLevel, and is not typed ControlLevel or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ControlProbe a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ControlProbe is typed ControlProbe (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:probeFileStem, backlog:probeRetiredBecause ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ControlProbe ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ControlProbe, and is not typed ControlProbe or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ControlRun a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ControlRun is typed ControlRun (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRunResult, backlog:ranAt, backlog:runOfActivity ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ControlRun ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ControlRun, and is not typed ControlRun or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CostDimension a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CostDimension is typed CostDimension (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasDimensionRate, backlog:hasDimensionUnit, backlog:hasRateCurrency ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CostDimension ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CostDimension, and is not typed CostDimension or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CostEstimate a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CostEstimate is typed CostEstimate (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:estimatedAt, backlog:hasCostBasis, backlog:hasEffortEstimate, backlog:hasEstimateConfidence ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CostEstimate ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CostEstimate, and is not typed CostEstimate or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CriterionBound a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CriterionBound is typed CriterionBound (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:keepsCase, backlog:laterFindingsGoTo, backlog:provesEveryPartBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CriterionBound ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CriterionBound, and is not typed CriterionBound or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CriterionSatisfaction a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CriterionSatisfaction is typed CriterionSatisfaction (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:artifactResolved, backlog:satisfiesCriterion ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CriterionSatisfaction ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CriterionSatisfaction, and is not typed CriterionSatisfaction or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_CrossCuttingInvariant a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is CrossCuttingInvariant is typed CrossCuttingInvariant (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasInvariantStatus, backlog:tracksItem ;
+    sh:severity sh:Violation ;
+    sh:class backlog:CrossCuttingInvariant ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is CrossCuttingInvariant, and is not typed CrossCuttingInvariant or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DailyCheckpoint a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DailyCheckpoint is typed DailyCheckpoint (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:checkpointAt, backlog:checkpointOfBox, backlog:doneItemCount, backlog:inProgressItemCount, backlog:namesBlocker, backlog:openItemCount ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DailyCheckpoint ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DailyCheckpoint, and is not typed DailyCheckpoint or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Defect a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Defect is typed Defect (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:reprioritises, backlog:reprioritisesNothingBecause ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Defect ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Defect, and is not typed Defect or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DefinitionOfDone a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DefinitionOfDone is typed DefinitionOfDone (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasDoDCriterion ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DefinitionOfDone ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DefinitionOfDone, and is not typed DefinitionOfDone or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DemoRun a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DemoRun is typed DemoRun (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:demoAt, backlog:demonstratedAgainst, backlog:demonstratesItem, backlog:hasDemoResult, backlog:hasDemoShown ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DemoRun ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DemoRun, and is not typed DemoRun or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Dependency a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Dependency is typed Dependency (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:dependencyOn, backlog:hasDependencyKind ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Dependency ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Dependency, and is not typed Dependency or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DependencyDisclosure a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DependencyDisclosure is typed DependencyDisclosure (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:disclosesDependencyOn, backlog:hasDisclosureSource ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DependencyDisclosure ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DependencyDisclosure, and is not typed DependencyDisclosure or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DeploymentPlan a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DeploymentPlan is typed DeploymentPlan (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:deploymentPlanForBox, backlog:deploymentPlannedAt, backlog:plansDeploymentUnit ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DeploymentPlan ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DeploymentPlan, and is not typed DeploymentPlan or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DeploymentUnit a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DeploymentUnit is typed DeploymentUnit (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:deliversPackage, backlog:deploysFrom, backlog:deploysItem, backlog:hasDeploymentDate, backlog:hasSelectionBasis, backlog:hasSelectionRationale, backlog:passedOver ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DeploymentUnit ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DeploymentUnit, and is not typed DeploymentUnit or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DesignConcern a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DesignConcern is typed DesignConcern (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:coversTaskType ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DesignConcern ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DesignConcern, and is not typed DesignConcern or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DimensionalCost a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DimensionalCost is typed DimensionalCost (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:alongDimension, backlog:costOfItem, backlog:hasQuantity, backlog:isEstimatedCost ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DimensionalCost ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DimensionalCost, and is not typed DimensionalCost or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_DoDCriterion a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is DoDCriterion is typed DoDCriterion (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasCriterionBound, backlog:hasCriterionStatus ;
+    sh:severity sh:Violation ;
+    sh:class backlog:DoDCriterion ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is DoDCriterion, and is not typed DoDCriterion or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_EnhancementProposal a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is EnhancementProposal is typed EnhancementProposal (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasProposalStatus, backlog:hasRequestedChange, backlog:proposalFor, backlog:proposalRaisedAt, backlog:submittedTo, backlog:unblocksItem ;
+    sh:severity sh:Violation ;
+    sh:class backlog:EnhancementProposal ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is EnhancementProposal, and is not typed EnhancementProposal or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_EntityLifecycleStage a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is EntityLifecycleStage is typed EntityLifecycleStage (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:stageOfEntity ;
+    sh:severity sh:Violation ;
+    sh:class backlog:EntityLifecycleStage ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is EntityLifecycleStage, and is not typed EntityLifecycleStage or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Evidence a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Evidence is typed Evidence (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:attestsCriterion, backlog:attestsDoDCriterion, backlog:evidenceVerified, backlog:hasVerificationMethod, backlog:verifiedAt, backlog:verifiedByTool ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:ArtifactEvidence ] [ sh:class backlog:Evidence ] [ sh:class backlog:ReleaseEvidence ] [ sh:class backlog:ReviewEvidence ] [ sh:class backlog:TestEvidence ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Evidence, and is not typed Evidence or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ExecutionTask a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ExecutionTask is typed ExecutionTask (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTaskType, backlog:performedByActor, backlog:subordinateToItem ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ExecutionTask ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ExecutionTask, and is not typed ExecutionTask or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Executor a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Executor is typed Executor (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasCompetencyProfile, backlog:holdsRole ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:Executor ] [ sh:class backlog:Executor_AgentFederation ] [ sh:class backlog:Executor_AgentTeam ] [ sh:class backlog:Executor_HumanTeam ] [ sh:class backlog:Executor_IndividualHuman ] [ sh:class backlog:Executor_SingleAgent ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Executor, and is not typed Executor or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ExecutorBrief a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ExecutorBrief is typed ExecutorBrief (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:briefCriterion, backlog:briefFor, backlog:briefedExecutorInstance ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ExecutorBrief ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ExecutorBrief, and is not typed ExecutorBrief or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ExecutorInstance a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ExecutorInstance is typed ExecutorInstance (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:instanceOf, backlog:instantiatedAt, backlog:instantiatedBy, backlog:instantiatedFromVersion, backlog:retiredAt ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ExecutorInstance ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ExecutorInstance, and is not typed ExecutorInstance or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Executor_HumanTeam a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Executor_HumanTeam is typed Executor_HumanTeam (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:isOrganisation ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Executor_HumanTeam ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Executor_HumanTeam, and is not typed Executor_HumanTeam or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ExperienceRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ExperienceRecord is typed ExperienceRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:concernsCompetency, backlog:concernsWorkItem, backlog:hasOutcome ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:ExperienceRecord ] [ sh:class backlog:FailureRecord ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ExperienceRecord, and is not typed ExperienceRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ExternalDependency a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ExternalDependency is typed ExternalDependency (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasExternalDependencyType, backlog:hasExternalParty ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ExternalDependency ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ExternalDependency, and is not typed ExternalDependency or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_FailureMode a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is FailureMode is typed FailureMode (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:manifestsAsThrashKind, backlog:safeguardedBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:FailureMode ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is FailureMode, and is not typed FailureMode or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_FailureRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is FailureRecord is typed FailureRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:failureExpiresAt, backlog:recordedAt ;
+    sh:severity sh:Violation ;
+    sh:class backlog:FailureRecord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is FailureRecord, and is not typed FailureRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_FindingRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is FindingRecord is typed FindingRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:dispositionRationale, backlog:dispositionReviewDue, backlog:findingFromShape, backlog:findingOnNode, backlog:hasFindingDisposition, backlog:monitoredBy, backlog:preventiveMechanism ;
+    sh:severity sh:Violation ;
+    sh:class backlog:FindingRecord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is FindingRecord, and is not typed FindingRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_FitGapFinding a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is FitGapFinding is typed FitGapFinding (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:findingItem, backlog:findingOf ;
+    sh:severity sh:Violation ;
+    sh:class backlog:FitGapFinding ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is FitGapFinding, and is not typed FitGapFinding or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Forecast a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Forecast is typed Forecast (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:forecastAssumption, backlog:forecastCompletion, backlog:forecastDiscussedAt, backlog:forecastDiscussedBy, backlog:forecastFor, backlog:forecastIterationsObserved, backlog:forecastMadeAt, backlog:forecastObservedVelocity, backlog:forecastOutcome ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Forecast ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Forecast, and is not typed Forecast or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ForeignNamespace a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ForeignNamespace is typed ForeignNamespace (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:namespaceIRI, backlog:namespaceOwner ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ForeignNamespace ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ForeignNamespace, and is not typed ForeignNamespace or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Goal a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Goal is typed Goal (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:contributesToMission, backlog:derivesFromScope, backlog:goalAnswersGap, backlog:goalCoversArea, backlog:guardsExclusion, backlog:hasGoalFacing, backlog:hasGoalOrigin, backlog:isConformanceGoal ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Goal ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Goal, and is not typed Goal or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_GovernanceRuling a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is GovernanceRuling is typed GovernanceRuling (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:enforcedByShape, backlog:hasRulingIdentifier, backlog:hasRulingRationale, backlog:hasRulingStatement, backlog:overrideAppliesToWorkItem, backlog:overridesCompetency, backlog:rulingDecides, backlog:rulingSource ;
+    sh:severity sh:Violation ;
+    sh:class backlog:GovernanceRuling ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is GovernanceRuling, and is not typed GovernanceRuling or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_GovernedDocument a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is GovernedDocument is typed GovernedDocument (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasDocumentStatus, backlog:hasSupersessionReason, backlog:supersededBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:GovernedDocument ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is GovernedDocument, and is not typed GovernedDocument or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_GuardState a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is GuardState is typed GuardState (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:guardStateAtStage, backlog:hasPermittedAct ;
+    sh:severity sh:Violation ;
+    sh:class backlog:GuardState ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is GuardState, and is not typed GuardState or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_HumanInteraction a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is HumanInteraction is typed HumanInteraction (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:gatesTransition, backlog:governedByScopeExclusion, backlog:hasInteractionKind, backlog:interactedAt, backlog:interactedBy, backlog:interactsWith ;
+    sh:severity sh:Violation ;
+    sh:class backlog:HumanInteraction ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is HumanInteraction, and is not typed HumanInteraction or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ImpactAssessment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ImpactAssessment is typed ImpactAssessment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:affectsGoal, backlog:analyzesRequest, backlog:assessesInterruption, backlog:callsForItem, backlog:findsNoOtherGoalAffected, backlog:identifiesAffectedLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ImpactAssessment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ImpactAssessment, and is not typed ImpactAssessment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Impediment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Impediment is typed Impediment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:clearedBy, backlog:hasImpedimentOwner, backlog:hasImpedimentStatement, backlog:impedes, backlog:raisedAt, backlog:resolvedAt ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Impediment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Impediment, and is not typed Impediment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ImpedimentKind a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ImpedimentKind is typed ImpedimentKind (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:clearableBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ImpedimentKind ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ImpedimentKind, and is not typed ImpedimentKind or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Increment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Increment is typed Increment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:anchorsReleaseEvidence ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Increment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Increment, and is not typed Increment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Initiative a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Initiative is typed Initiative (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasInitiativeKind, backlog:hasMaintenanceCategory, backlog:hasMaintenanceGoal, backlog:hasMaintenanceTiming, backlog:producesIncrement, backlog:triggeredBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Initiative ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Initiative, and is not typed Initiative or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_InitiativeKind a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is InitiativeKind is typed InitiativeKind (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:maintenanceTriggeredBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:InitiativeKind ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is InitiativeKind, and is not typed InitiativeKind or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_InteractionStep a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is InteractionStep is typed InteractionStep (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasStepAction, backlog:hasStepActor, backlog:hasStepOrdinal ;
+    sh:severity sh:Violation ;
+    sh:class backlog:InteractionStep ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is InteractionStep, and is not typed InteractionStep or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Iteration a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Iteration is typed Iteration (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasCommittedEffort, backlog:hasDurationSource, backlog:hasObservedDuration, backlog:hasSprintGoal ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Iteration ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Iteration, and is not typed Iteration or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_KickOff a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is KickOff is typed KickOff (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:activatesReport, backlog:hasKickOffMode, backlog:hasKickOffTrigger, backlog:kickOffFor, backlog:kickedOffAt, backlog:kicksOffLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:KickOff ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is KickOff, and is not typed KickOff or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Lineage a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Lineage is typed Lineage (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:adoptionRecordedAtOpen, backlog:adoptsObligationSet, backlog:frozenBy, backlog:frozenRuling, backlog:governsLineage, backlog:governsWorkPath, backlog:hasArchivalConfirmationStatus, backlog:hasExecutionCadence, backlog:hasLineageArtifactDomain, backlog:hasLineageDepthLevel, backlog:lineageForMission, backlog:lineageFrozen, backlog:lineageOrdinal, backlog:lineageRevivedAt, backlog:maintainedBy, backlog:observationWindowEnds, backlog:openedUnderRevision, backlog:openedWithProfile, backlog:parentLineage, backlog:partForDeliverable, backlog:profileDeclinedReason, backlog:recordingRuleSetsDeclinedReason, backlog:spawnedBy, backlog:witnessedOnBranch ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Lineage ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Lineage, and is not typed Lineage or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageAdaptation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageAdaptation is typed LineageAdaptation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:adaptsScope, backlog:hasAdaptationOutcome, backlog:hasAdaptationStage, backlog:rewritesScopeAs ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageAdaptation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageAdaptation, and is not typed LineageAdaptation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageArchiveEntry a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageArchiveEntry is typed LineageArchiveEntry (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:entryForLineage, backlog:entryForMission, backlog:entryOrdinal, backlog:entryOutcome ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageArchiveEntry ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageArchiveEntry, and is not typed LineageArchiveEntry or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageBypass a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageBypass is typed LineageBypass (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:bypassedItem, backlog:bypassedLineage, backlog:bypassedOutput, backlog:chainClosedCommit, backlog:itemFirstCommit ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageBypass ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageBypass, and is not typed LineageBypass or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageGap a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageGap is typed LineageGap (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:declaresGapFor, backlog:describesUncoveredScope ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:LineageGap ] [ sh:class backlog:PartialScopeDeclaration ] [ sh:class backlog:PostClosureFinding ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageGap, and is not typed LineageGap or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageLayer a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageLayer is typed LineageLayer (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:layerAbsenceCost, backlog:layerClass, backlog:layerLabel, backlog:layerOrdinal, backlog:layerTier ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageLayer ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageLayer, and is not typed LineageLayer or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageMaintainer a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageMaintainer is typed LineageMaintainer (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:maintainerKind ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageMaintainer ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageMaintainer, and is not typed LineageMaintainer or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageProfile a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageProfile is typed LineageProfile (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:forArtifactDomain, backlog:forDepthLevel, backlog:requiresEpicDecomposition, backlog:requiresObligationSetAdoption ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageProfile ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageProfile, and is not typed LineageProfile or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageReactivation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageReactivation is typed LineageReactivation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasReactivationReason, backlog:reactivatesLineage, backlog:reactivationRationale ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageReactivation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageReactivation, and is not typed LineageReactivation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageRestart a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageRestart is typed LineageRestart (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:answersBypass, backlog:hasRecoveryStrategy, backlog:partLineage, backlog:reductionObserved, backlog:restartedAtCommit, backlog:restartsLineage, backlog:simplifiedBy, backlog:templateLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageRestart ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageRestart, and is not typed LineageRestart or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageSegment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageSegment is typed LineageSegment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:segmentIsStage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageSegment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageSegment, and is not typed LineageSegment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageStage a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageStage is typed LineageStage (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:stagePredecessor, backlog:stageRequiresType, backlog:stageRequiresTypeV2, backlog:stageRequiresTypeV3, backlog:stageRequiresTypeV4, backlog:stageRequiresTypeV5 ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageStage ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageStage, and is not typed LineageStage or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageStatus a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageStatus is typed LineageStatus (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:statusForOutcome, backlog:statusOfStage, backlog:statusRank ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageStatus ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageStatus, and is not typed LineageStatus or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageSuccession a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageSuccession is typed LineageSuccession (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:resolvesGap, backlog:succeedsLineage, backlog:successionRationale, backlog:successorLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageSuccession ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageSuccession, and is not typed LineageSuccession or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_LineageThrash a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is LineageThrash is typed LineageThrash (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasThrashKind, backlog:lostItem, backlog:priorRestart, backlog:repeatedBypass, backlog:thrashedLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:LineageThrash ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is LineageThrash, and is not typed LineageThrash or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_MethodologyRule a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is MethodologyRule is typed MethodologyRule (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:closesDisagreement, backlog:hasMotivatingIncident, backlog:hasRuleLogic, backlog:ruleOfMethodology, backlog:supersedesRule ;
+    sh:severity sh:Violation ;
+    sh:class backlog:MethodologyRule ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is MethodologyRule, and is not typed MethodologyRule or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_MetricObservation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is MetricObservation is typed MetricObservation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasObservationMethod, backlog:hasObservedValue, backlog:nextObservationAt, backlog:observationFor, backlog:observedAt, backlog:observedDuringCeremony, backlog:observesMetric ;
+    sh:severity sh:Violation ;
+    sh:class backlog:MetricObservation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is MetricObservation, and is not typed MetricObservation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Milestone a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Milestone is typed Milestone (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:achievedAt, backlog:derivedMilestoneState, backlog:hasTargetDate, backlog:milestoneOutcome ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Milestone ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Milestone, and is not typed Milestone or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Mission a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Mission is typed Mission (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasMissionOrigin, backlog:hasMissionOutcome, backlog:hasMissionStatement, backlog:missionFor, backlog:missionSource, backlog:retiredAtCommit, backlog:supersedesMission ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Mission ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Mission, and is not typed Mission or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_MissionAmendment a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is MissionAmendment is typed MissionAmendment (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:amendedBy, backlog:amendedMissionStatement, backlog:amendmentReason, backlog:amendmentRuling, backlog:amendsMission ;
+    sh:severity sh:Violation ;
+    sh:class backlog:MissionAmendment ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is MissionAmendment, and is not typed MissionAmendment or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ModelArtifact a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ModelArtifact is typed ModelArtifact (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:declaresState, backlog:describesItem, backlog:hasModelKind, backlog:hasModelLevel ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ModelArtifact ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ModelArtifact, and is not typed ModelArtifact or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ModelKind a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ModelKind is typed ModelKind (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasModelCategory ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ModelKind ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ModelKind, and is not typed ModelKind or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ModificationRequest a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ModificationRequest is typed ModificationRequest (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRequestText, backlog:requestedAt ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:ModificationRequest ] [ sh:class backlog:ProblemReport ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ModificationRequest, and is not typed ModificationRequest or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ModuleRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ModuleRecord is typed ModuleRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:moduleAudience ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ModuleRecord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ModuleRecord, and is not typed ModuleRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Objective a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Objective is typed Objective (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:contributesToGoal, backlog:fillsScope, backlog:hasAchievementStatus, backlog:hasBaselineValue, backlog:hasCheckpoint, backlog:hasMeasurementKind, backlog:hasMeasurementQuery, backlog:hasObjectiveDeadline, backlog:hasSuccessMetric, backlog:hasTargetDirection, backlog:hasTargetValue, backlog:latestObservationAt, backlog:metricMovableBy, backlog:objectiveOutcome, backlog:resolvesPartialScope ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Objective ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Objective, and is not typed Objective or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ObjectiveCheckpoint a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ObjectiveCheckpoint is typed ObjectiveCheckpoint (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:checkpointCondition, backlog:checkpointConditionText, backlog:checkpointDate, backlog:datePredictedBy, backlog:expectedValue ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ObjectiveCheckpoint ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ObjectiveCheckpoint, and is not typed ObjectiveCheckpoint or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_OpeningProfile a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is OpeningProfile is typed OpeningProfile (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:isDefaultProfile, backlog:profileIncludes ;
+    sh:severity sh:Violation ;
+    sh:class backlog:OpeningProfile ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is OpeningProfile, and is not typed OpeningProfile or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Opportunity a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Opportunity is typed Opportunity (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:convertedToItem, backlog:hasOpportunityStatement, backlog:opportunityFor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Opportunity ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Opportunity, and is not typed Opportunity or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_OrdinalSharingDeclaration a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is OrdinalSharingDeclaration is typed OrdinalSharingDeclaration (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:declaredOrdinal, backlog:sharedByLineage ;
+    sh:severity sh:Violation ;
+    sh:class backlog:OrdinalSharingDeclaration ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is OrdinalSharingDeclaration, and is not typed OrdinalSharingDeclaration or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Package a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Package is typed Package (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:deliversDeliverable, backlog:targetsIteration ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Package ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Package, and is not typed Package or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PartialScopeDeclaration a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PartialScopeDeclaration is typed PartialScopeDeclaration (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:outScopes ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PartialScopeDeclaration ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PartialScopeDeclaration, and is not typed PartialScopeDeclaration or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PermittedAct a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PermittedAct is typed PermittedAct (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasActStatement, backlog:permitsSubject ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PermittedAct ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PermittedAct, and is not typed PermittedAct or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PlanBaseline a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PlanBaseline is typed PlanBaseline (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:baselineFor, backlog:baselinedAt, backlog:hasBaselineEnd, backlog:hasBaselineStart, backlog:isCurrentBaseline ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PlanBaseline ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PlanBaseline, and is not typed PlanBaseline or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PlanningEvent a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PlanningEvent is typed PlanningEvent (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:carriesOverFrom, backlog:plannedAt, backlog:plannedBy, backlog:plannedInto, backlog:plansItem, backlog:producesTask, backlog:refinementProduces ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PlanningEvent ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PlanningEvent, and is not typed PlanningEvent or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PortfolioPolicy a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PortfolioPolicy is typed PortfolioPolicy (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasAllocation, backlog:policyFor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PortfolioPolicy ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PortfolioPolicy, and is not typed PortfolioPolicy or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PostClosureFinding a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PostClosureFinding is typed PostClosureFinding (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:findingEvidence, backlog:findingRaisedAt, backlog:hasFindingScale ;
+    sh:severity sh:Violation ;
+    sh:class backlog:PostClosureFinding ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PostClosureFinding, and is not typed PostClosureFinding or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_PriorityScore a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is PriorityScore is typed PriorityScore (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasScoreRationale, backlog:hasScoreValue, backlog:isAveragedFromMembers, backlog:replacesScore, backlog:rescoreDecidedBy, backlog:scoredAt, backlog:scoredByMethod ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:PriorityScore ] [ sh:class backlog:RICEScore ] [ sh:class backlog:WSJFScore ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is PriorityScore, and is not typed PriorityScore or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ProductBacklogItem a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ProductBacklogItem is typed ProductBacklogItem (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:standsAlone ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:Defect ] [ sh:class backlog:Enabler ] [ sh:class backlog:Epic ] [ sh:class backlog:Feature ] [ sh:class backlog:Initiative ] [ sh:class backlog:ProductBacklogItem ] [ sh:class backlog:Spike ] [ sh:class backlog:Story ] [ sh:class backlog:Task ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ProductBacklogItem, and is not typed ProductBacklogItem or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ProductLifecyclePhase a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ProductLifecyclePhase is typed ProductLifecyclePhase (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:phaseGatedCategory, backlog:phaseRankingModel ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ProductLifecyclePhase ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ProductLifecyclePhase, and is not typed ProductLifecyclePhase or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ProfileRevision a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ProfileRevision is typed ProfileRevision (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:revisionNumber ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ProfileRevision ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ProfileRevision, and is not typed ProfileRevision or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_QualityMetric a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is QualityMetric is typed QualityMetric (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasMetricName, backlog:isPopulationSensitive ;
+    sh:severity sh:Violation ;
+    sh:class backlog:QualityMetric ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is QualityMetric, and is not typed QualityMetric or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RICEScore a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RICEScore is typed RICEScore (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasDepFactor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RICEScore ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RICEScore, and is not typed RICEScore or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RankingModel a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RankingModel is typed RankingModel (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:collapsesTo ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RankingModel ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RankingModel, and is not typed RankingModel or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReadinessCheck a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReadinessCheck is typed ReadinessCheck (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:checksReadinessOf, backlog:hasReadinessCriterion, backlog:readinessCheckedAt ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReadinessCheck ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReadinessCheck, and is not typed ReadinessCheck or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReadinessCriterion a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReadinessCriterion is typed ReadinessCriterion (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:criterionMet ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReadinessCriterion ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReadinessCriterion, and is not typed ReadinessCriterion or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Rebaseline a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Rebaseline is typed Rebaseline (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasNewTarget, backlog:hasPreviousTarget, backlog:hasRebaselineRationale, backlog:rebaselinedAt, backlog:rebaselines ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Rebaseline ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Rebaseline, and is not typed Rebaseline or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RecurringActivity a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RecurringActivity is typed RecurringActivity (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:recurrenceEndedAt, backlog:recurrenceInterval ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RecurringActivity ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RecurringActivity, and is not typed RecurringActivity or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RefinementEvent a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RefinementEvent is typed RefinementEvent (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:addressesConcern, backlog:groomsForIteration, backlog:hasRefinementOutcome, backlog:refinedAt, backlog:refinedBy, backlog:refines ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RefinementEvent ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RefinementEvent, and is not typed RefinementEvent or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RefusedStep a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RefusedStep is typed RefusedStep (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:caughtAtControlLevel, backlog:refusalConcernsItem, backlog:refusedAt, backlog:refusedByRule, backlog:refusedInStep ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RefusedStep ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RefusedStep, and is not typed RefusedStep or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RegisterArtifact a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RegisterArtifact is typed RegisterArtifact (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:conformsToNamingConvention, backlog:hasArtifactFileName, backlog:hasArtifactRole, backlog:hasManifestSHA256, backlog:manifestDigestCarriedBy ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RegisterArtifact ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RegisterArtifact, and is not typed RegisterArtifact or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RegisterPackage a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RegisterPackage is typed RegisterPackage (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasPackageArtifact, backlog:packageFor, backlog:packageIncludesReport ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RegisterPackage ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RegisterPackage, and is not typed RegisterPackage or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RegisterSession a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RegisterSession is typed RegisterSession (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:changedItem, backlog:consideredOptionCount, backlog:decisionBackedByScore, backlog:hasSessionScopeNote, backlog:sessionConductedBy, backlog:sessionEndedAt, backlog:sessionFor, backlog:sessionStartedAt, backlog:stateVerifiedAtStart ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RegisterSession ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RegisterSession, and is not typed RegisterSession or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReleaseEvidence a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReleaseEvidence is typed ReleaseEvidence (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:deliveredInRelease, backlog:hasPackageSHA256, backlog:hasReleaseVersion ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReleaseEvidence ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReleaseEvidence, and is not typed ReleaseEvidence or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReleaseGate a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReleaseGate is typed ReleaseGate (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:guardsRelease, backlog:hasGateCommand, backlog:hasGateOrder ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReleaseGate ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReleaseGate, and is not typed ReleaseGate or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RemoteCommit a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RemoteCommit is typed RemoteCommit (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:readAgainstRegister, backlog:touchesPath ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RemoteCommit ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RemoteCommit, and is not typed RemoteCommit or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RepairRound a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RepairRound is typed RepairRound (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRoundNumber, backlog:hasRoundRepairs, backlog:roundAt, backlog:roundFor, backlog:roundSatisfied ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RepairRound ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RepairRound, and is not typed RepairRound or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReportSection a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReportSection is typed ReportSection (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:sectionKey, backlog:sectionOrdinal ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReportSection ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReportSection, and is not typed ReportSection or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RetrospectiveFinding a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RetrospectiveFinding is typed RetrospectiveFinding (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:decidesRefusedStep, backlog:detectedAt, backlog:detectedBy, backlog:escalatedVia, backlog:hasFailureMode, backlog:hasFindingScope, backlog:hasRemedy, backlog:hasRootCause, backlog:hasSuccessMode, backlog:informsRuling, backlog:raisedByReviewOf, backlog:readAsKind, backlog:relatesToWorkItem, backlog:remedyCarriedOutIn, backlog:remedyShownBy, backlog:repairedByItem ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:FindingRecord ] [ sh:class backlog:LineageBypass ] [ sh:class backlog:LineageThrash ] [ sh:class backlog:RetrospectiveFinding ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RetrospectiveFinding, and is not typed RetrospectiveFinding or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ReviewEvidence a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ReviewEvidence is typed ReviewEvidence (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasReviewRecordRef, backlog:hasReviewer ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ReviewEvidence ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ReviewEvidence, and is not typed ReviewEvidence or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Roadmap a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Roadmap is typed Roadmap (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:roadmapNamesPackage, backlog:roadmapOf, backlog:roadmapRealises ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Roadmap ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Roadmap, and is not typed Roadmap or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RoadmapHorizon a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RoadmapHorizon is typed RoadmapHorizon (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:horizonExpectsState ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RoadmapHorizon ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RoadmapHorizon, and is not typed RoadmapHorizon or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RoadmapReport a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RoadmapReport is typed RoadmapReport (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRunTimestamp, backlog:hasSection, backlog:reportOf, backlog:reportRunRetainedAs ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RoadmapReport ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RoadmapReport, and is not typed RoadmapReport or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RuleRepair a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RuleRepair is typed RuleRepair (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRepairCondition, backlog:hasRepairMethod, backlog:repairAsksOwnerWhen, backlog:repairDecidedBy, backlog:repairsShape ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RuleRepair ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RuleRepair, and is not typed RuleRepair or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_RuleSet a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is RuleSet is typed RuleSet (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:introducedInRevision ;
+    sh:severity sh:Violation ;
+    sh:class backlog:RuleSet ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is RuleSet, and is not typed RuleSet or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ScopeArea a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ScopeArea is typed ScopeArea (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:areaLocation, backlog:areaMeasure, backlog:productViewOf ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ScopeArea ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ScopeArea, and is not typed ScopeArea or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ScopeChange a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ScopeChange is typed ScopeChange (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:admitsItem, backlog:changesScope, backlog:fulfillsRequest, backlog:hasScopeChangeRationale, backlog:introducesElement ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ScopeChange ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ScopeChange, and is not typed ScopeChange or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ScopeDeliverable a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ScopeDeliverable is typed ScopeDeliverable (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:deliverableForArea, backlog:derivesFromMissionClause, backlog:hasDeliverableText, backlog:hasProductScopeKind ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ScopeDeliverable ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ScopeDeliverable, and is not typed ScopeDeliverable or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ScopeExclusion a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ScopeExclusion is typed ScopeExclusion (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:excludesConcern, backlog:hasExclusionRationale ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ScopeExclusion ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ScopeExclusion, and is not typed ScopeExclusion or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ScopeStatement a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ScopeStatement is typed ScopeStatement (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:coversArea, backlog:hasScopeExclusion, backlog:hasScopeStatementText, backlog:requiresDeliverable, backlog:scopeCompletionState, backlog:scopeForMission, backlog:scopeOutcome, backlog:scopeRealizesObjective ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ScopeStatement ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ScopeStatement, and is not typed ScopeStatement or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Seat a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Seat is typed Seat (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:heldBy, backlog:seatFunction ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Seat ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Seat, and is not typed Seat or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SeverityPromotion a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SeverityPromotion is typed SeverityPromotion (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:promotedSeverity, backlog:promotesShape, backlog:promotionInRuleSet, backlog:promotionRationale ;
+    sh:severity sh:Violation ;
+    sh:class backlog:SeverityPromotion ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SeverityPromotion, and is not typed SeverityPromotion or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ShapeLesson a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ShapeLesson is typed ShapeLesson (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:correctsLesson, backlog:hasExperienceStatement, backlog:hasLessonConfidence, backlog:hasLessonNote, backlog:hasProfileScope, backlog:inLessonFamily, backlog:learnedInSegment, backlog:lessonOfShape, backlog:lessonWitnessedBy, backlog:noWitnessRecordedAsOf, backlog:overlapsLesson ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ShapeLesson ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ShapeLesson, and is not typed ShapeLesson or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ShapeSuite a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ShapeSuite is typed ShapeSuite (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:suiteName, backlog:suitePattern ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ShapeSuite ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ShapeSuite, and is not typed ShapeSuite or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Specification a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Specification is typed Specification (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasInteractionStep, backlog:hasSpecificationDepth, backlog:hasStateChange ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Specification ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Specification, and is not typed Specification or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SprintCeremony a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SprintCeremony is typed SprintCeremony (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:ceremonyFor, backlog:heldAt ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:SprintCeremony ] [ sh:class backlog:SprintPlanningCeremony ] [ sh:class backlog:SprintRetrospective ] [ sh:class backlog:SprintReviewCeremony ] [ sh:class backlog:StoryRetrospective ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SprintCeremony, and is not typed SprintCeremony or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SprintPlanningCeremony a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SprintPlanningCeremony is typed SprintPlanningCeremony (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:includesPlanningEvent ;
+    sh:severity sh:Violation ;
+    sh:class backlog:SprintPlanningCeremony ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SprintPlanningCeremony, and is not typed SprintPlanningCeremony or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SprintRetrospective a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SprintRetrospective is typed SprintRetrospective (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:followsReview, backlog:producesFinding ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:SprintRetrospective ] [ sh:class backlog:StoryRetrospective ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SprintRetrospective, and is not typed SprintRetrospective or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SprintReviewCeremony a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SprintReviewCeremony is typed SprintReviewCeremony (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:closesIteration, backlog:closesStory, backlog:flagsForCarryOver, backlog:reviewsCeremony ;
+    sh:severity sh:Violation ;
+    sh:class backlog:SprintReviewCeremony ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SprintReviewCeremony, and is not typed SprintReviewCeremony or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StageObligation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StageObligation is typed StageObligation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:inObligationSet, backlog:obligationOfConcern, backlog:obligationOfStage, backlog:obligationOfTaskType, backlog:obligationRationale, backlog:obligationSeverity, backlog:owesClass, backlog:owesDepth, backlog:owesKind, backlog:owesLevel, backlog:owesScenarioKind ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StageObligation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StageObligation, and is not typed StageObligation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StageOutput a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StageOutput is typed StageOutput (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:closedAtCommit, backlog:combinesOutput, backlog:consumesOutput, backlog:hasStateDigest, backlog:obligationWaivedBy, backlog:obligationWaiverReason, backlog:outputOfStage, backlog:outputRetracted ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StageOutput ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StageOutput, and is not typed StageOutput or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StageRevision a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StageRevision is typed StageRevision (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:revisedAtCommit, backlog:revisesFromStage, backlog:revisesLineage, backlog:revisionReason ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StageRevision ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StageRevision, and is not typed StageRevision or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StateChange a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StateChange is typed StateChange (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:declaredByArtifact, backlog:hasFromState, backlog:hasToState, backlog:hasTrigger ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StateChange ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StateChange, and is not typed StateChange or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StateTransition a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StateTransition is typed StateTransition (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:fromState, backlog:hasTransitionGuard, backlog:hasTransitionName, backlog:toState ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StateTransition ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StateTransition, and is not typed StateTransition or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StepApproval a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StepApproval is typed StepApproval (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:approvalOnControlLevel, backlog:approvedAt, backlog:approvedByControl, backlog:approvesItem, backlog:coversContentDigest, backlog:reliesOnApproval ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StepApproval ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StepApproval, and is not typed StepApproval or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Story a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Story is typed Story (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:asRole, backlog:soThat, backlog:wantsCapability ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Story ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Story, and is not typed Story or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_StoryRetrospective a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is StoryRetrospective is typed StoryRetrospective (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:retrospectiveOfStory ;
+    sh:severity sh:Violation ;
+    sh:class backlog:StoryRetrospective ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is StoryRetrospective, and is not typed StoryRetrospective or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SuccessMode a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SuccessMode is typed SuccessMode (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:successMirrorOf ;
+    sh:severity sh:Violation ;
+    sh:class backlog:SuccessMode ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SuccessMode, and is not typed SuccessMode or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_SupervisionMode a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is SupervisionMode is typed SupervisionMode (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:requiresIndependentEvidence ;
+    sh:severity sh:Violation ;
+    sh:class backlog:SupervisionMode ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is SupervisionMode, and is not typed SupervisionMode or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TableHeaderWord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TableHeaderWord is typed TableHeaderWord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:headerWord ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TableHeaderWord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TableHeaderWord, and is not typed TableHeaderWord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TaskType a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TaskType is typed TaskType (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTaskTypeStep, backlog:initiativeLevelCounterpart ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TaskType ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TaskType, and is not typed TaskType or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TaskTypeStep a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TaskTypeStep is typed TaskTypeStep (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:checkedByToolScript, backlog:hasTaskTypeStepOrdinal ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TaskTypeStep ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TaskTypeStep, and is not typed TaskTypeStep or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Team a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Team is typed Team (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTeamRole, backlog:teamFor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Team ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Team, and is not typed Team or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TeamAssembly a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TeamAssembly is typed TeamAssembly (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:assembledAt, backlog:assembledBy, backlog:assembledFor, backlog:assemblesTeam, backlog:hasSeat ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TeamAssembly ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TeamAssembly, and is not typed TeamAssembly or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TeamRole a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TeamRole is typed TeamRole (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasRoleSource ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TeamRole ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TeamRole, and is not typed TeamRole or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TermAbbreviation a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TermAbbreviation is typed TermAbbreviation (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:abbreviationOf, backlog:abbreviationText ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TermAbbreviation ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TermAbbreviation, and is not typed TermAbbreviation or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TestCase a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TestCase is typed TestCase (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:coversScenario, backlog:exercisesCriterion, backlog:runsOnData ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TestCase ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TestCase, and is not typed TestCase or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TestData a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TestData is typed TestData (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasFixtureState ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TestData ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TestData, and is not typed TestData or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TestEvidence a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TestEvidence is typed TestEvidence (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:attestedByTest, backlog:hasTestId, backlog:hasTestSpec ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TestEvidence ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TestEvidence, and is not typed TestEvidence or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TestHarness a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TestHarness is typed TestHarness (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:harnessComplete, backlog:harnessFor, backlog:hasHarnessEvidence, backlog:provesDefinitionOfDone ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TestHarness ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TestHarness, and is not typed TestHarness or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TestScenario a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TestScenario is typed TestScenario (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:scenarioKind, backlog:scenarioOf ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TestScenario ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TestScenario, and is not typed TestScenario or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ToolRunRecord a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ToolRunRecord is typed ToolRunRecord (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:comparedAgainstHash, backlog:ranTool, backlog:runConcludedDistinctBaseline, backlog:usedBaselineHash ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ToolRunRecord ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ToolRunRecord, and is not typed ToolRunRecord or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_ToolScript a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is ToolScript is typed ToolScript (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:acceptsGraphPath, backlog:scriptFileName ;
+    sh:severity sh:Violation ;
+    sh:class backlog:ToolScript ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is ToolScript, and is not typed ToolScript or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_TransitionEvent a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is TransitionEvent is typed TransitionEvent (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTransitionNote, backlog:transitionedAt, backlog:transitionedBy, backlog:transitionedByExecutor, backlog:transitionedItem, backlog:viaTransition ;
+    sh:severity sh:Violation ;
+    sh:class backlog:TransitionEvent ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is TransitionEvent, and is not typed TransitionEvent or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_UnwitnessedLessonSet a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is UnwitnessedLessonSet is typed UnwitnessedLessonSet (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:awaitsWitness ;
+    sh:severity sh:Violation ;
+    sh:class backlog:UnwitnessedLessonSet ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is UnwitnessedLessonSet, and is not typed UnwitnessedLessonSet or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_UrgentInterruption a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is UrgentInterruption is typed UrgentInterruption (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:holdsItem, backlog:interruptsLineage, backlog:urgencyDeclaredAt, backlog:urgencyReason, backlog:urgencyResolvedAt, backlog:urgencyResumedAt, backlog:urgencyTimeBoxUntil, backlog:urgentItem ;
+    sh:severity sh:Violation ;
+    sh:class backlog:UrgentInterruption ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is UrgentInterruption, and is not typed UrgentInterruption or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_WSJFScore a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is WSJFScore is typed WSJFScore (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasJobSize, backlog:hasRiskReductionValue, backlog:hasTimeCriticality, backlog:hasUserBusinessValue ;
+    sh:severity sh:Violation ;
+    sh:class backlog:WSJFScore ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is WSJFScore, and is not typed WSJFScore or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_WipLimit a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is WipLimit is typed WipLimit (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasWipLimitValue, backlog:wipLimitFor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:WipLimit ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is WipLimit, and is not typed WipLimit or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_WorkItem a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is WorkItem is typed WorkItem (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:admittedByOutput, backlog:assignedToTeam, backlog:blocks, backlog:coversEntity, backlog:coversObligation, backlog:coversStage, backlog:decomposesInto, backlog:decompositionState, backlog:delegatedLineage, backlog:dependsOn, backlog:derivedInReport, backlog:effectiveDefinitionOfDone, backlog:finishedAt, backlog:flowPointAbsenceReason, backlog:flowPointPrecision, backlog:hasAcceptanceCriterion, backlog:hasActualEffort, backlog:hasApplicableConcern, backlog:hasAuditNote, backlog:hasBatchCompleted, backlog:hasBatchSize, backlog:hasCodeVerificationNote, backlog:hasDependencyRecord, backlog:hasDuration, backlog:hasEvidence, backlog:hasExecutionModality, backlog:hasInvestmentCategory, backlog:hasNoApplicableConcern, backlog:hasScoreabilityReason, backlog:hasSpecification, backlog:hasSupervisionMode, backlog:lastAuditedAt, backlog:memberOfContainer, backlog:notYetScoreable, backlog:occurrenceOf, backlog:partOf, backlog:postRestartItem, backlog:preLineageItem, backlog:requiresCompetency, backlog:requiresExternalEnhancement, backlog:responsible, backlog:reviewedBy, backlog:satisfiesDeliverable, backlog:shortSpanExplanation, backlog:startEstimateBasis, backlog:startedAt, backlog:startedAtIsEstimate, backlog:statusHistoryAbsenceReason, backlog:supportedBy, backlog:underRankingModel, backlog:verifiedAgainstCode ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:Defect ] [ sh:class backlog:Enabler ] [ sh:class backlog:Epic ] [ sh:class backlog:ExecutionTask ] [ sh:class backlog:Feature ] [ sh:class backlog:Initiative ] [ sh:class backlog:ProductBacklogItem ] [ sh:class backlog:Spike ] [ sh:class backlog:Story ] [ sh:class backlog:Task ] [ sh:class backlog:WorkItem ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is WorkItem, and is not typed WorkItem or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_WorkItemContainer a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is WorkItemContainer is typed WorkItemContainer (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:containerDependsOn, backlog:containerForLineage, backlog:containerScope, backlog:derivedContainerDependency, backlog:derivedState, backlog:hasCommitment, backlog:hasExternalBlocker, backlog:hasLifecyclePhase, backlog:hasMember, backlog:hasScopeStatement, backlog:isBusinessCapability, backlog:splitFrom ;
+    sh:severity sh:Violation ;
+    sh:or ( [ sh:class backlog:Backlog ] [ sh:class backlog:DeploymentUnit ] [ sh:class backlog:ImplementationProject ] [ sh:class backlog:Increment ] [ sh:class backlog:Iteration ] [ sh:class backlog:Package ] [ sh:class backlog:WorkItemContainer ] ) ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is WorkItemContainer, and is not typed WorkItemContainer or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+ipo:FormDomain_Workflow a sh:NodeShape ;
+    rdfs:label "A node using a property whose domain is Workflow is typed Workflow (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasTransition, backlog:workflowFor ;
+    sh:severity sh:Violation ;
+    sh:class backlog:Workflow ;
+    sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Workflow, and is not typed Workflow or one of its subclasses, so the framework's rules that find such records by class would not see it." .
