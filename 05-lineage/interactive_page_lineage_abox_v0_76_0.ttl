@@ -13075,7 +13075,7 @@ pcl:Story4_D15_2 a backlog:Story ;
     backlog:coversEntity pcl:DomainEntity_DeliveryLineage ; backlog:coversStage backlog:Stage_ActiveUse ;
     backlog:hasApplicableConcern backlog:Concern_Architecture ;
     backlog:responsible pcl:Run4_Builder0 ;
-    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P4 , pcl:It4_4 ;
+    backlog:memberOfContainer pcl:Backlog , pcl:Pkg4_P6 , pcl:It4_6 ;
     prov:wasRevisionOf pcl:Story4_D15 ;
     prov:wasDerivedFrom pcl:Find_4_CriteriaNameScript , pcl:Find_4_CriteriaBeforeRules , pcl:Find_4_DesignTasksUntyped ;
     backlog:postRestartItem pcl:Rst4_1 .
@@ -13088,9 +13088,9 @@ pcl:Score4_D15_2 a backlog:PriorityScore ; rdfs:label "Score of the story at gro
     backlog:hasScoreRationale "reach x impact x confidence / effort, the values of the story it succeeds, unchanged: the deliverable, its reach and its impact are the same; only the criterion changed."^^xsd:string ;
     backlog:scoredAt "2026-12-02T10:42:12+00:00"^^xsd:dateTime ; backlog:scoredByMethod backlog:Method_RICE .
 pcl:Epic4_X_Artifacts backlog:decomposesInto pcl:Story4_D15_2 .
-pcl:Refine4_D15_2 a backlog:RefinementEvent ; backlog:refines pcl:Story4_D15_2 ; backlog:groomsForIteration pcl:It4_4 ;
+pcl:Refine4_D15_2 a backlog:RefinementEvent ; backlog:refines pcl:Story4_D15_2 ; backlog:groomsForIteration pcl:It4_6 ;
     backlog:addressesConcern backlog:Concern_Architecture ; backlog:hasWorkKind backlog:WorkKind_Preparation ;
-    backlog:hasRefinementOutcome "Groomed for box 4 under rulings IP-R13 and IP-R17, as the successor of story D15, whose criterion read IPage's own measurement script (box 8 finding CriteriaNameScript) and which depended on story D10, withdrawn; the successor depends on D10's replacement. Its criterion names the framework's rules for the fault first, read in the framework's shapes 1.239.0 at grooming (box 3 finding CriteriaBeforeRules). Concern: architecture, because the gate runs the framework's rules and, only for a part they do not check, a rule of IPage. Tasks planned: analysis (what the framework refuses of each fault, and the gap), design (typed for the architecture concern: the rules, the probes and the release check's step; its model artefact named), build (IPage's rule for any gap, the probes, the step), integration (the rules run by the release check), verification (the gate fails each probe and passes the register; the objective's reading), validation (an independent review against the Definition of Done)."^^xsd:string ;
+    backlog:hasRefinementOutcome "Groomed for box 6, beside story D11 of the same epic (box 4's capacity of 9 points held the take-up story and the two phase stories), under rulings IP-R13 and IP-R17, as the successor of story D15, whose criterion read IPage's own measurement script (box 8 finding CriteriaNameScript) and which depended on story D10, withdrawn; the successor depends on D10's replacement. Its criterion names the framework's rules for the fault first, read in the framework's shapes 1.239.0 at grooming (box 3 finding CriteriaBeforeRules). Concern: architecture, because the gate runs the framework's rules and, only for a part they do not check, a rule of IPage. Tasks planned: analysis (what the framework refuses of each fault, and the gap), design (typed for the architecture concern: the rules, the probes and the release check's step; its model artefact named), build (IPage's rule for any gap, the probes, the step), integration (the rules run by the release check), verification (the gate fails each probe and passes the register; the objective's reading), validation (an independent review against the Definition of Done)."^^xsd:string ;
     backlog:refinedAt "2026-12-02T10:42:12+00:00"^^xsd:dateTime ; backlog:refinedBy backlog:Builder .
 pcl:Obj4v2_X_Tasks backlog:metricMovableBy pcl:Story4_D15_2 .
 pcl:Obj4v2_A_Artifacts backlog:metricMovableBy pcl:Story4_D15_2 .
@@ -13281,3 +13281,7 @@ pcl:Appr_Story4_D10_3_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:
     backlog:approvedByControl "box 4 grooming: three stories withdrawn and succeeded, the take-up story added (rulings IP-R13, IP-R17)" ; backlog:coversContentDigest "1e4d4231c384e35e33c1e1bac14d95777d2e5e3cffb487c9e123c8aaff060545" ; backlog:approvedAt "2026-12-02T10:47:55Z"^^xsd:dateTime .
 pcl:Appr_Story4_D12_Story_1 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D12 ; backlog:approvalOnControlLevel backlog:CL_Story ;
     backlog:approvedByControl "box 4 grooming: three stories withdrawn and succeeded, the take-up story added (rulings IP-R13, IP-R17)" ; backlog:coversContentDigest "f91ca712b82689a684b7abbc8d483f3de18ce8644e6637e87ddec2181f91216e" ; backlog:approvedAt "2026-12-02T10:47:56Z"^^xsd:dateTime .
+pcl:Appr_Story4_D15_2_Story_2 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D15_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 4 planning: D15's successor moved to box 6 beside D11 of the same epic, box 4's capacity being 9 points" ; backlog:coversContentDigest "a85fc91f18c777526990eb5672cdc0963bc9dbb2160b5d048a8fc347b624eb39" ; backlog:approvedAt "2026-12-02T10:50:58Z"^^xsd:dateTime .
+pcl:Appr_Story4_D8_2_Story_6 a backlog:StepApproval ; backlog:approvesItem pcl:Story4_D8_2 ; backlog:approvalOnControlLevel backlog:CL_Story ;
+    backlog:approvedByControl "box 4 planning: D15's successor moved to box 6 beside D11 of the same epic, box 4's capacity being 9 points" ; backlog:coversContentDigest "7d735972ccca3fb360f3016b4f8b63f37eb8b031e94acfa63927b24ba6e6d006" ; backlog:approvedAt "2026-12-02T10:50:59Z"^^xsd:dateTime .
