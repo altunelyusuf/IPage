@@ -41,7 +41,7 @@ RELEASE CHECK: FAIL
    (The planted story also breaks framework rules, being a bare story; those lines fail too.)
 4. **The objective.** X_Done reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
 
-**Result.** Each part of the criterion holds on these runs. One IPage rule, IPD_EVIDENCE, covers the part the framework does not check (analysis).
+**Result.** Each part of the criterion holds on these runs. At the box's first verification (2026-12-02, before the reviews' repairs), one IPage rule, IPD_EVIDENCE, covered the part the framework does not check (analysis).
 
 **After the box's second review (defect N1), at 94c3dea.** IPD_EVIDENCE now requires `ArtifactEvidence`, the only kind whose recorded hash the framework's evidence bridge compares.
 

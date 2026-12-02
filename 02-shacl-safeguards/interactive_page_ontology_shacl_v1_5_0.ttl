@@ -1621,15 +1621,17 @@ ipo:DeliveryNothingLeftShape a sh:NodeShape ;
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
 ipo:FormNoExtensionShape a sh:NodeShape ;
-    rdfs:label "The register states facts only, never schema: no RDFS or OWL axiom (IPW_FORM)"@en ;
+    rdfs:label "The register states facts only, never schema: no RDFS or OWL axiom, and imports only the framework vocabulary (IPW_FORM)"@en ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] , [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ] ;
         sh:select """SELECT DISTINCT ?this WHERE {
             { ?this ?p ?o . FILTER (STRSTARTS(STR(?p), "http://www.w3.org/2000/01/rdf-schema#") || STRSTARTS(STR(?p), "http://www.w3.org/2002/07/owl#"))
-              FILTER (?p NOT IN (rdfs:label, rdfs:comment, rdfs:seeAlso, rdfs:isDefinedBy, owl:versionInfo, owl:versionIRI, owl:priorVersion, owl:imports)) }
+              FILTER (?p NOT IN (rdfs:label, rdfs:comment, rdfs:seeAlso))
+              FILTER NOT EXISTS { ?this a owl:Ontology . FILTER (?p IN (owl:versionInfo, owl:versionIRI, owl:priorVersion)) }
+              FILTER NOT EXISTS { ?this a owl:Ontology . FILTER (?p = owl:imports && ?o = <http://example.org/backlog>) } }
             UNION { ?this a ?c . FILTER (STRSTARTS(STR(?c), "http://www.w3.org/2000/01/rdf-schema#") || STRSTARTS(STR(?c), "http://www.w3.org/2002/07/owl#")) FILTER (?c != owl:Ontology) } }""" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPW_FORM: the register states facts only; it declares no class, property or axiom (subclass, subproperty, inverse, equivalence, sameAs, property chain, domain, range or the like). A local axiom could make a framework term mean more than the rules read, and the rules read without inference." ;
+        sh:message "IPW_FORM: the register states facts only: beside labels, comments and see-also, its one ontology header carries its version and imports only the framework's vocabulary <http://example.org/backlog>; it declares no class, property or axiom (subclass, subproperty, inverse, equivalence, sameAs, property chain, domain, range or the like). A local axiom could make a framework term mean more than the rules read, and the rules read without inference." ;
         sh:select "SELECT $this WHERE { }" ] .
 
 # ---- v1.5.0: the register writes each framework link in the direction the framework's rules read (IPW_FORM; after the tenth review, Y1) ----

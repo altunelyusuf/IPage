@@ -100,3 +100,8 @@ RELEASE CHECK: FAIL
 
 26. **Release check on a copy of the repaired tree**: 81 PASS lines, no FAIL, among them the refusals of `D17_localinverse` and `D17_sameas` with `IPW_FORM:`.
 27. **Planted fault in the gate.** Without the facts-only shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_substory`, `... D17_localinverse`, `... D17_sameas`; `RELEASE CHECK: FAIL`.
+
+**After the box's twelfth review (A1, A2, its O4, O5).**
+
+28. **Release check on a copy of the repaired tree**: 83 PASS lines, no FAIL; the probes `D17_importaxiom` and `D17_headeronnode` are refused with `IPW_FORM:`.
+29. **Planted fault in the gate.** With any import allowed: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_importaxiom`, `RELEASE CHECK: FAIL`.

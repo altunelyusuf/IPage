@@ -86,9 +86,11 @@ Checks, in order:
      probe_D17_hasmember); work planned into a closing box may leave it only Done, flagged for carry-over, or out-scoped by the Owner, so
      work cancelled away is refused (IPR_MOVED; probe_D17_cancelledaway); and an out-scoping counts only when the Owner decided it
      (IPR_LEFT and IPR_MOVED; probe_D17_outscope_notowner).
-     After the eleventh review: the register states facts only, with no RDFS or OWL axiom beyond labels, comments and its ontology header
-     (IPW_FORM; probe_D17_localinverse, a local inverse of memberOfContainer, and probe_D17_sameas, a second name for a box, refused), and
-     anything with a state records exactly one (IPW_FORM).
+     After the eleventh review: the register states facts only: beside labels, comments and see-also, only its one ontology header carries
+     its version and an import, and it imports only the framework's vocabulary (IPW_FORM, as completed after the twelfth review;
+     probe_D17_localinverse, a local inverse of memberOfContainer, probe_D17_sameas, a second name for a box, probe_D17_importaxiom, an
+     import of another file, and probe_D17_headeronnode, header properties on a record, refused); and anything with a state records
+     exactly one (IPW_FORM).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -492,7 +494,7 @@ def main(write):
                        ("D17_noclose", "IPR_NOREVIEW"), ("D16_blankevidence", "IPW_FORM"), ("D17_silentmove", "IPR_MOVED"),
                        ("D17_substory", "IPR_LEFT"), ("D17_substory", "IPW_FORM"), ("D17_leftdefect", "IPR_LEFT"),
                        ("D17_hasmember", "IPW_FORM"), ("D17_cancelledaway", "IPR_MOVED"), ("D17_outscope_notowner", "IPR_LEFT"),
-                       ("D17_localinverse", "IPW_FORM"), ("D17_sameas", "IPW_FORM")):
+                       ("D17_localinverse", "IPW_FORM"), ("D17_sameas", "IPW_FORM"), ("D17_importaxiom", "IPW_FORM"), ("D17_headeronnode", "IPW_FORM")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
