@@ -1,6 +1,6 @@
 # Box 4, story D16 (successor) — verification report
 
-IPage, Lineage 4, box 4, verification task of the story "The release gate refuses a task, story or sprint closed without Definition of Done evidence it can re-verify". Version 1.0.0, 2026-12-02. All runs are at commit 5200572, each on a fresh clone with the release tags copied in, the manifest written first, and the vendored framework 5.5.52.
+IPage, Lineage 4, box 4, verification task of the story "The release gate refuses a task, story or sprint closed without Definition of Done evidence it can re-verify". Version 1.0.0, 2026-12-02. Corrected after the box's first review. Sections 2 and 3 run at commit 5200572; sections 1 and 3a run at commit df089db, after IPage's rule IPD_EVIDENCE was added. Each run is on a fresh clone with the release tags copied in, the manifest written first, and the vendored framework 5.5.52.
 
 **Criterion (AC4_D16_2).** The release check refuses each of these:
 - an item Done with no verified evidence;
@@ -10,13 +10,14 @@ IPage, Lineage 4, box 4, verification task of the story "The release gate refuse
 
 Each refusal comes from the framework's rule, or from IPage's rule only where the framework has none. Each fault has a planted probe that is run at every release and requires the rule's own words. The live register passes. X_Done reads 0 on the release that carries the story.
 
-1. **The release check on the tree.** All 36 check lines are PASS, these among them:
+1. **The release check on the tree.** At df089db all 40 check lines are PASS, these among them (IPD_EVIDENCE's line among them):
 
 ```
 PASS the framework's rule on Done without evidence refuses the planted probe D16_noevidence
 PASS the framework's rule on an unattested criterion refuses the planted probe D16_unattested
 PASS the framework's rule on a missing Definition of Done refuses the planted probe D16_nodod
 PASS the framework's evidence bridge leaves the planted changed file unverified
+PASS IPage's rule IPD_EVIDENCE refuses the planted probe D16_unhashed
 RELEASE CHECK: PASS
 ```
 
@@ -30,6 +31,14 @@ RELEASE CHECK: PASS
 FAIL the framework's rule on Done without evidence refuses the planted probe D16_noevidence
 RELEASE CHECK: FAIL
 ```
+3a. **Planted fault: a Done story of Lineage 5 whose evidence records no hash, in the live register.** The box's first review found that a changed evidence file of a Done item went unfound when its evidence recorded no hash (defect D1); IPage's rule IPD_EVIDENCE now refuses such evidence. In a copy at df089db, with that story added:
+
+```
+FAIL the register holds under IPage's own shapes (its lineage rules) -- ... has no evidence that records its file's hash, so the release gate cannot find a later change ...
+RELEASE CHECK: FAIL
+```
+
+   (The planted story also breaks framework rules, being a bare story; those lines fail too.)
 4. **The objective.** X_Done reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
 
-**Result.** Each part of the criterion holds on these runs. No IPage rule was needed (analysis).
+**Result.** Each part of the criterion holds on these runs. One IPage rule, IPD_EVIDENCE, covers the part the framework does not check (analysis).

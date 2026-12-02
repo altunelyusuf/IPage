@@ -1,6 +1,6 @@
 # Box 4, story D17 (successor) — verification report
 
-IPage, Lineage 4, box 4, verification task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02. All runs are at commit 5200572, each on a fresh clone with the release tags copied in, the manifest written first, and the vendored framework 5.5.52.
+IPage, Lineage 4, box 4, verification task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02. Corrected after the box's first review. Sections 2 and 3 run at commit 5200572; sections 1 and 3a run at commit df089db, after IPR_CARRY was made to require re-planning after the review. Each run is on a fresh clone with the release tags copied in, the manifest written first, and the vendored framework 5.5.52.
 
 **Criterion (AC4_D17_2).** The release check refuses each of these:
 - a box closed with no review;
@@ -9,13 +9,16 @@ IPage, Lineage 4, box 4, verification task of the story "The release gate refuse
 
 Each refusal comes from the framework's rule, or from IPage's rule for a part it does not check. Each fault has a planted probe that is run at every release and requires the rule's own words. The live register passes. X_Review reads 0 on the release that carries the story.
 
-1. **The release check on the tree.** All 36 check lines are PASS, these among them:
+1. **The release check on the tree.** At df089db all 40 check lines are PASS, these among them:
 
 ```
 PASS the register holds under IPage's own shapes (its lineage rules)
 PASS the framework's rule on a box closed uncleaned refuses the planted probe D17_uncleaned
 PASS IPage's rule IPR_NOREVIEW refuses the planted probe D17_noreview
 PASS IPage's rule IPR_CARRY refuses the planted probe D17_carry
+PASS IPage's rule IPR_CARRY refuses the planted probe D17_carry_noscore
+PASS IPage's rule IPR_CARRY refuses the planted probe D17_carry_noplan
+PASS IPage's rule IPR_CARRY accepts the planted probe D17_carry_ok
 RELEASE CHECK: PASS
 ```
 2. **Planted fault: a closed box of Lineage 5 with no review, in the live register.** In a copy, a Done box of Lineage 5 with no review was added:
@@ -31,6 +34,12 @@ RELEASE CHECK: FAIL
 
 ```
 FAIL IPage's rule IPR_CARRY refuses the planted probe D17_carry
+RELEASE CHECK: FAIL
+```
+3a. **Planted fault: IPR_CARRY back to accepting any other box.** The box's first review found that IPR_CARRY took a planning event into an earlier box as re-planning (defect D2). In a copy at df089db, with the rule's date condition removed:
+
+```
+FAIL IPage's rule IPR_CARRY refuses the planted probe D17_carry_noplan
 RELEASE CHECK: FAIL
 ```
 4. **The objective.** X_Review reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
