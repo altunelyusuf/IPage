@@ -11571,3 +11571,13 @@ pcl:Appr_Story4_D9_2_Story_5 a backlog:StepApproval ; backlog:approvesItem pcl:S
     backlog:approvedByControl "backlog_box_step close: the shared step check of what the step changed and the records beside it, relying on 23 current approval(s) of the lineage" ; backlog:coversContentDigest "c29aa4f966fcbfbdc44258566c44af7828c7b606dcaa3ff8acdaaa08e015456e" ; backlog:approvedAt "2026-12-02T00:30:09Z"^^xsd:dateTime .
 pcl:Appr_It4_3_Sprint_5 a backlog:StepApproval ; backlog:approvesItem pcl:It4_3 ; backlog:approvalOnControlLevel backlog:CL_Sprint ;
     backlog:approvedByControl "backlog_box_step close: the shared step check of what the step changed and the records beside it, relying on 23 current approval(s) of the lineage" ; backlog:coversContentDigest "10db4524c843b9d42eff83fd682096190af4274efd21b61616f2b47ed8065884" ; backlog:approvedAt "2026-12-02T00:30:10Z"^^xsd:dateTime .
+
+# ---- 2026-12-02: box 3's retrospective findings answered or carried (ruling IP-R17) ----
+pcl:Find_4_CriteriaBeforeRules rdfs:comment "Answered 2026-12-02: practice from box 4's grooming on; each criterion names the framework's rule by its code and IPage's rule only for the part left."^^xsd:string .
+pcl:Find_4_CommittedNonConformant rdfs:comment "Answered 2026-12-02: practice from now on; the register is validated before every commit, and work made after the restart carries postRestartItem."^^xsd:string .
+pcl:Find_4_MissionsUnaccepted rdfs:comment "Carried 2026-12-02 into the Mission stage of Lineage 5 and of Lineage 6: each mission is put to the Owner for acceptance when its stage output is built."^^xsd:string .
+pcl:Find_4_StaleToolRecord rdfs:comment "Carried 2026-12-02 into box 4's grooming."^^xsd:string .
+pcl:Find_4_GovernanceUnbound rdfs:comment "Answered 2026-12-02 as the remedy states; nothing more is owed."^^xsd:string .
+pcl:Find_4_DesignTasksUntyped rdfs:comment "Carried 2026-12-02 into box 4's grooming."^^xsd:string .
+pcl:Find_4_UnqueuedGaps rdfs:comment "Carried 2026-12-02 into box 4's grooming."^^xsd:string .
+pcl:Find_4_ReviewLoop3 rdfs:comment "Answered 2026-12-02: the practice of box 8's finding ReviewLoop holds."^^xsd:string .
