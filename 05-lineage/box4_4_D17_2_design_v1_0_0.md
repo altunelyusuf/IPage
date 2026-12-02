@@ -1,0 +1,15 @@
+# Box 4, story D17 (successor) — design
+
+IPage, Lineage 4, box 4, design task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02.
+
+**Concern: architecture.** IPage's two rules sit beside the framework's, and the release check runs both. The model artefact is this design.
+
+- **IPage's shapes, version 1.5.0** (`02-shacl-safeguards/interactive_page_ontology_shacl_v1_5_0.ttl`; 1.4.0 moves to the folder's archive):
+  - `ipo:DeliveryBoxReviewedShape`, code `IPR_NOREVIEW:`. A Done box of a governed production lineage must have a sprint review that names it (`ceremonyFor`).
+  - `ipo:DeliveryCarryOverShape`, code `IPR_CARRY:`. For each story a review of such a box flags for carry-over, there must be a score of the story made at or after the review, and a planning event that takes it into another box.
+- **Release check 1.7.0, check 12.**
+  - IPage's shapes run on `probe_D17_noreview_v1_0_0.ttl` (a closed box with no review) and `probe_D17_carry_v1_0_0.ttl` (a story carried over and left).
+  - The framework's validator runs on `probe_D17_uncleaned_v1_0_0.ttl` (a review closing its box with a member in progress) and must print the L1 words of IterationNotCleanedShape.
+  - Each step requires its rule's own words. The register passes IPage's shapes in check 10.
+
+**What moves.** X_Review counts deliverable D17 while it is unmet. It reads 0 when this story is Done.

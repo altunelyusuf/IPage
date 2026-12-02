@@ -33,6 +33,12 @@ Checks, in order:
  11. (1.7.0, the framework take-up story) the framework's validator, from the newest vendored copy, does not refuse the planted probe
      probe_D10_governedpair (a governance lineage in progress governing a production lineage at Scoped, nothing else connecting them)
      with the concurrency rule's words: a governing pair counts as connected (the framework's G104 following G227).
+ 12. (1.7.0, stories D16 and D17) planted probes refused in the rule's own words. By the framework's validator: probe_D16_noevidence (a
+     Done story with no evidence), probe_D16_unattested (a Done story whose criterion no verified evidence attests), probe_D16_nodod (a story
+     no Definition of Done governs), probe_D17_uncleaned (a review that closes its box with a member neither Done nor carried). By the
+     framework's evidence bridge: probe_D16_changedfile (an evidence record whose file has another hash) is left unverified for a hash
+     mismatch, the case the check above treats as a failure. By IPage's shapes: probe_D17_noreview (a closed box no review names;
+     IPR_NOREVIEW) and probe_D17_carry (work carried over and never re-ranked or planned again; IPR_CARRY). A missing probe fails the step.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -52,7 +58,8 @@ the old version leaves the tree, git keeps it) counts as replaced, not as missin
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
-v1.7.0 (2026-12-02, Lineage 4 box 4): check 11, the governed pair, and the take-up of the framework's release 5.5.52.
+v1.7.0 (2026-12-02, Lineage 4 box 4): check 11, the governed pair, and the take-up of the framework's release 5.5.52; check 12, the
+close on re-verifiable evidence (D16) and the review with carry-over (D17), the framework's rules first and IPage's shapes 1.5.0 for the rest.
 v1.6.0 (2026-12-02, Lineage 4 box 3, stories D8 and D9): check 10. The framework refuses two unconnected active lineages, an item planned
 outside a package that targets its box, a forecast with no discussion record, and a box with no base plan once a lineage has two; IPage adds,
 in its own shapes (1.4.0), the queue order, the Owner as the forecast's discusser, a base plan for a lineage's only box, and a package on a
@@ -373,6 +380,26 @@ def main(write):
     else:
         r = subprocess.run([sys.executable, v, p], capture_output=True, text=True)
         check("the framework's concurrency rule accepts the planted governed pair", "VERDICT" in r.stdout and "L1: this lineage and another are both active" not in r.stdout)
+    # 12 (1.7.0, stories D16 and D17): the close on evidence and the review with carry-over, each probe refused in the rule's own words
+    for name, words, rule in (("D16_noevidence", "L2: a Done item must carry at least one Evidence artifact", "the framework's rule on Done without evidence"),
+                              ("D16_unattested", "L3: an acceptance criterion of this Done item is attested by no bridge-verified evidence", "the framework's rule on an unattested criterion"),
+                              ("D16_nodod", "L2: no Definition of Done governs this item", "the framework's rule on a missing Definition of Done"),
+                              ("D17_uncleaned", "L1: this review closed its iteration, but", "the framework's rule on a box closed uncleaned")):
+        p = probe(name)
+        if p is None: check("%s refuses the planted probe %s" % (rule, name), False, "probe missing"); continue
+        r = subprocess.run([sys.executable, v, p], capture_output=True, text=True)
+        check("%s refuses the planted probe %s" % (rule, name), r.returncode != 0 and words in r.stdout)
+    p = probe("D16_changedfile")
+    if p is None: check("the framework's evidence bridge leaves the planted changed file unverified", False, "probe missing")
+    else:
+        out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
+        r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), p, "--workspace", ROOT, "-o", out], capture_output=True, text=True)
+        check("the framework's evidence bridge leaves the planted changed file unverified", any(l.startswith("UNVERIF") and "hash mismatch" in l for l in r.stdout.splitlines()))
+    for name, code in (("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY")):
+        p = probe(name)
+        if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
+        ok, text = ipage_shapes(p)
+        check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 

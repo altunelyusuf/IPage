@@ -1,0 +1,14 @@
+# Box 4, story D17 (successor) — analysis
+
+IPage, Lineage 4, box 4, analysis task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02.
+
+**Question.** What does the framework (vendored 5.5.52, shapes 1.239.0) refuse of a box's review and carry-over, and what is left for IPage?
+
+| Fault | Framework rule (its words) | Left for IPage |
+|---|---|---|
+| A review that closes its box while a member is neither Done nor flagged for carry-over | IterationNotCleanedShape ("L1: this review closed its iteration, but at least one story still a member of it is neither Done nor named in this review's own flagsForCarryOver") | none |
+| A review with no box, no time, no plan reviewed, or no decision | SprintReviewCeremonyShape (four L1 rules) | none |
+| A closed box that no review names | No rule. The framework judges a review that exists. | Rule **IPR_NOREVIEW** |
+| Work carried over that is never re-ranked or planned into a later box | Advisory only: a story planned into an ended box and not Done "can be recovered with an ordinary planning event". Nothing refuses it. | Rule **IPR_CARRY**: a story a review flags for carry-over has a score made at or after the review, and a planning event into another box |
+
+**IPage's rules** bind only a box of a Delivery lineage that a governance lineage governs. Lineage 4's own boxes close with the framework's box tool, which writes its review.
