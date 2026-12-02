@@ -37,11 +37,15 @@ Checks, in order:
      Done story with no evidence), probe_D16_unattested (a Done story whose criterion no verified evidence attests), probe_D16_nodod (a story
      no Definition of Done governs), probe_D17_uncleaned (a review that closes its box with a member neither Done nor carried). By the
      framework's evidence bridge: probe_D16_changedfile (an evidence record whose file has another hash) is left unverified for a hash
-     mismatch, which check 5 counts as a failure for any record but a fact of an earlier release-check run. By IPage's shapes:
-     probe_D16_unhashed (a Done item whose evidence records no hash, so a later change to its file could not be found; IPD_EVIDENCE),
-     probe_D17_noreview (a closed box no review names; IPR_NOREVIEW), and probe_D17_carry, probe_D17_carry_noscore and
-     probe_D17_carry_noplan (work carried over and not re-ranked, or not re-planned after the review into another box; IPR_CARRY); and
-     probe_D17_carry_ok, carried-over work re-ranked and re-planned, which IPR_CARRY must accept. A missing probe fails the step.
+     mismatch, which check 5 counts as a failure for any record except the changed or outside paths of an earlier release-check run
+     (check 5's facts of kind "changes" and "outside"; a validator fact of an earlier run that fails still fails). The bridge compares a
+     recorded hash only for ArtifactEvidence. By IPage's shapes: probe_D16_unhashed (a Done item whose evidence records no hash, so a later
+     change to its file could not be found; IPD_EVIDENCE), probe_D16_testhashed (a Done item whose only hash sits on TestEvidence, which
+     the bridge never compares; IPD_EVIDENCE), probe_D17_noreview (a closed box no review names; IPR_NOREVIEW), and probe_D17_carry,
+     probe_D17_carry_noscore, probe_D17_carry_noplan, probe_D17_carry_intodone and probe_D17_carry_intoearlier (work carried over and not
+     re-ranked, or not re-planned after the review into a later box, that is one not Done and not started at or before the reviewed box;
+     IPR_CARRY); and probe_D17_carry_ok, carried-over work re-ranked and re-planned into a later box, which IPR_CARRY must accept. A
+     missing probe fails the step.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -398,7 +402,7 @@ def main(write):
         out = os.path.join(__import__("tempfile").mkdtemp(), "bridge.ttl")
         r = subprocess.run([sys.executable, tool(fw, "backlog_evidence_bridge"), p, "--workspace", ROOT, "-o", out], capture_output=True, text=True)
         check("the framework's evidence bridge leaves the planted changed file unverified", any(l.startswith("UNVERIF") and "hash mismatch" in l for l in r.stdout.splitlines()))
-    for name, code in (("D16_unhashed", "IPD_EVIDENCE"), ("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY"), ("D17_carry_noscore", "IPR_CARRY"), ("D17_carry_noplan", "IPR_CARRY")):
+    for name, code in (("D16_unhashed", "IPD_EVIDENCE"), ("D16_testhashed", "IPD_EVIDENCE"), ("D17_noreview", "IPR_NOREVIEW"), ("D17_carry", "IPR_CARRY"), ("D17_carry_noscore", "IPR_CARRY"), ("D17_carry_noplan", "IPR_CARRY"), ("D17_carry_intodone", "IPR_CARRY"), ("D17_carry_intoearlier", "IPR_CARRY")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)

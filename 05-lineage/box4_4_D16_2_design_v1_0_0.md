@@ -4,7 +4,7 @@ IPage, Lineage 4, box 4, design task of the story "The release gate refuses a ta
 
 **Concern: architecture.** The gate runs the framework's rules and its evidence bridge on planted probes, and one rule of IPage for the part they do not check. The model artefact is this design.
 
-**IPage's rule.** `ipo:DeliveryEvidenceHashedShape` in IPage's shapes 1.5.0, code `IPD_EVIDENCE:`. A Done work item (not a box) of a governed production lineage must have evidence that records both a path and the file's hash. With the hash, the framework's evidence bridge finds a later change to the file, and check 5 fails on it.
+**IPage's rule.** `ipo:DeliveryEvidenceHashedShape` in IPage's shapes 1.5.0, code `IPD_EVIDENCE:`. A Done work item (not a box) of a governed production lineage must have evidence of the kind `ArtifactEvidence` that records both a path and the file's hash. The framework's evidence bridge compares a recorded hash only for `ArtifactEvidence`; on a `TestEvidence` it never reads the hash, and check 5 counts that record as a report. So a hash on `ArtifactEvidence` is what lets the bridge find a later change to the file and check 5 fail on it. A Lineage 5 close made with the box tool, which writes `TestEvidence`, adds an `ArtifactEvidence` with the report's path and hash beside it. (Corrected after the box's second review, defect N1.)
 
 **Release check 1.7.0, check 12.** Each probe in `05-lineage/probes` holds a governed production lineage and the fault it is planted for. Small probes break other rules too, so each step reads only its own rule's words:
 - `probe_D16_noevidence_v1_0_0.ttl`: a Done story with no evidence. The framework's validator must fail it and print "L2: a Done item must carry at least one Evidence artifact".
@@ -13,6 +13,7 @@ IPage, Lineage 4, box 4, design task of the story "The release gate refuses a ta
 - `probe_D16_changedfile_v1_0_0.ttl`: an evidence record names the repository's VERSION.txt with a hash it does not have. The framework's evidence bridge, run on the probe with the repository as its workspace, must leave the record unverified for a hash mismatch.
 
 - `probe_D16_unhashed_v1_0_0.ttl`: a Done story whose only evidence records no hash. IPage's shapes must refuse it with `IPD_EVIDENCE:`.
+- `probe_D16_testhashed_v1_0_0.ttl` (added after the second review, defect N1): a Done story whose only evidence is a `TestEvidence` with a path and a hash. IPage's shapes must refuse it with `IPD_EVIDENCE:`.
 
 A missing probe fails the step. The register itself passes these rules in check 4, the validator, and check 5, the bridge.
 

@@ -363,29 +363,33 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this a backlog:SprintReviewCeremony ; backlog:flagsForCarryOver ?s }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event, made at or after the review, into another box. Carried-over work is re-ranked and planned into a later sprint." ;
+        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event, made at or after the review, into a later box (one not Done and not started at or before the reviewed box). Carried-over work is re-ranked and planned into a later sprint." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:flagsForCarryOver ?value ; backlog:ceremonyFor ?it ; backlog:heldAt ?t .
             ?it backlog:belongsToLineage ?lin .
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
-                  || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t) } )
+                  || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t)
+                      FILTER NOT EXISTS { ?it2 backlog:hasState backlog:Done }
+                      FILTER NOT EXISTS { ?it2 backlog:iterationStart ?s2 . ?it backlog:iterationStart ?s1 . FILTER (?s2 <= ?s1) } } )
         }""" ] .
 
 # ---- v1.5.0: evidence the gate can re-verify (Lineage 4, box 4, story D16; added after the box's first review, defect D1) ----
 # The framework's evidence bridge finds a changed file only when the evidence records the file's hash; evidence without one (a spec that
 # exists, with no command to re-run) is left as a report and proves nothing about a later change.
+# After the box's second review (defect N1): the bridge compares a recorded hash only for ArtifactEvidence, so only that kind counts.
+# IPR_CARRY, after the second review (defect N2): the box planned into is a later box, not Done and not started at or before the reviewed box.
 ipo:DeliveryEvidenceHashedShape a sh:NodeShape ;
     rdfs:label "A Done item of a governed Delivery lineage has evidence with a recorded hash (IPD_EVIDENCE)"@en ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select "SELECT ?this WHERE { ?this backlog:hasState backlog:Done ; backlog:belongsToLineage ?l . FILTER NOT EXISTS { ?this a backlog:Iteration } }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPD_EVIDENCE: this Done item of a Delivery lineage governed by a governance lineage has no evidence that records its file's hash, so the release gate cannot find a later change to it. Record the evidence with hasArtifactPath and hasArtifactSHA256." ;
+        sh:message "IPD_EVIDENCE: this Done item of a Delivery lineage governed by a governance lineage has no ArtifactEvidence that records its file's hash, so the release gate cannot find a later change to it (the evidence bridge compares a recorded hash only for ArtifactEvidence; a hash on TestEvidence is never read). Record a backlog:ArtifactEvidence with hasArtifactPath and hasArtifactSHA256 beside the box tool's TestEvidence." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this WHERE {
             $this backlog:belongsToLineage ?lin .
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
-            FILTER NOT EXISTS { $this backlog:hasEvidence ?e . ?e backlog:hasArtifactPath ?p ; backlog:hasArtifactSHA256 ?h }
+            FILTER NOT EXISTS { $this backlog:hasEvidence ?e . ?e a backlog:ArtifactEvidence ; backlog:hasArtifactPath ?p ; backlog:hasArtifactSHA256 ?h }
         }""" ] .
