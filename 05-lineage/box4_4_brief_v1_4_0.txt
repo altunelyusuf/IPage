@@ -1,7 +1,7 @@
-Brief for the fourth independent review of box 4 of Lineage 4 (IPage's Governance lineage)
+Brief for the fifth independent review of box 4 of Lineage 4 (IPage's Governance lineage)
 
-You review work you did not do. You were not part of building it, and you are not any of the three earlier reviewers. Write your findings in one file:
-  /home/claude/ipage/05-lineage/box4_4_review_v1_3_0.md
+You review work you did not do. You were not part of building it, and you are not any of the four earlier reviewers. Write your findings in one file:
+  /home/claude/ipage/05-lineage/box4_4_review_v1_4_0.md
 Change nothing else: no other file, no git command that writes (no add, commit, mv, rm, push, checkout, revert, stash, tag). Scratch work goes under /tmp only.
 
 WHERE THINGS ARE
@@ -13,10 +13,11 @@ WHERE THINGS ARE
 - The first review, verdict NOT CLOSEABLE with defects D1 to D5 and observations O1 to O6, is in git: `git show df089db:05-lineage/box4_4_review_v1_0_0.md`. The repairs are in `git diff 50f3b71..HEAD`.
 
 - The second review, verdict NOT CLOSEABLE with defects N1 to N4 and observations O1 to O5, is in git: `git show 94c3dea:05-lineage/box4_4_review_v1_1_0.md`. Its repairs are in `git diff c2d8b10..846150d`.
-- The third review, verdict NOT CLOSEABLE with defects M1 and M2 and observations O1 to O4, is in git: `git show 5e38268:05-lineage/box4_4_review_v1_2_0.md`. Its repairs are in `git diff 846150d..HEAD`.
+- The third review, verdict NOT CLOSEABLE with defects M1 and M2 and observations O1 to O4, is in git: `git show 5e38268:05-lineage/box4_4_review_v1_2_0.md`. Its repairs are in `git diff 846150d..18043a6`.
+- The fourth review, verdict NOT CLOSEABLE with defects K1 and K2 (check 5) and observations O1 to O4, is in git: `git show 13eccf5:05-lineage/box4_4_review_v1_3_0.md`. Its repairs are in `git diff 18043a6..HEAD`.
 
 WHAT TO JUDGE
-0. Whether each of the first review's D1 to D5, the second review's N1 to N4 and the third review's M1 and M2 (and its O4) is repaired, with evidence. Then try to defeat the two rules IPD_EVIDENCE and IPR_CARRY and check 5 as a whole: list the ways a record could satisfy each rule while the fault it guards stands, plant each, and report which get through. For D1 and N1, plant in the live register of a copy a Done item of Lineage 5 with unhashed evidence, one whose only hash sits on evidence of another kind than the bridge compares, and a changed file behind hashed evidence. For D2 and N2, plant carried-over work re-planned only into an earlier box, and into a box already closed. See the gate refuse each. Look also for any other case the two rules let through.
+0. Whether each of the first review's D1 to D5, the second review's N1 to N4 the third review's M1 and M2 (and its O4) and the fourth review's K1 and K2 is repaired, with evidence. Then try to defeat the two rules IPD_EVIDENCE and IPR_CARRY and check 5 as a whole: list the ways a record could satisfy each rule while the fault it guards stands, plant each, and report which get through. For D1 and N1, plant in the live register of a copy a Done item of Lineage 5 with unhashed evidence, one whose only hash sits on evidence of another kind than the bridge compares, and a changed file behind hashed evidence. For D2 and N2, plant carried-over work re-planned only into an earlier box, and into a box already closed. See the gate refuse each. Look also for any other case the two rules let through.
 1. Run the release check yourself on a clean clone of HEAD under /tmp, with the tags copied in: `ONTOLOGIES_ROOT=/home/claude/ontologies python3 03-tooling/release_check_v1_7_0.py --write-manifest`. Report every FAIL line, or that there is none.
 2. Plant your own faults in copies (not the ones the reports used, where you can), and see the release check fail: at least one per story, and at least one in the live register rather than in a probe.
 3. Read every sentence of the nine artifacts and of the release check's description of checks 11 and 12 against the code, the register, the published framework and git as they stand. List each claim that is false today. A false claim about the present, or an undated one, is a defect; a dated account of a past state that says so is not.
