@@ -372,7 +372,8 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
                   || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t)
-                      FILTER NOT EXISTS { ?pe9 backlog:plansItem ?value ; backlog:plannedAt ?p9 . FILTER (?pe9 != ?pe && ?p9 >= ?pt) }
+                      FILTER NOT EXISTS { ?pe9 backlog:plansItem ?value ; backlog:plannedAt ?p9 . FILTER (?pe9 != ?pe && ?p9 >= ?pt) FILTER NOT EXISTS { ?pe9 backlog:plannedInto ?it2 } }
+                      FILTER NOT EXISTS { ?it2 backlog:iterationEnd ?e9 . FILTER (?e9 <= ?pt) }
                       FILTER NOT EXISTS { ?r9 backlog:closesIteration ?it2 ; backlog:heldAt ?h9 . FILTER (?h9 <= ?pt) }
                       FILTER NOT EXISTS { ?it2 backlog:hasState backlog:Cancelled }
                       ?it2 a backlog:Iteration ; backlog:belongsToLineage ?lin .
@@ -385,7 +386,7 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
 # ---- v1.5.0: evidence the gate can re-verify (Lineage 4, box 4, story D16; added after the box's first review, defect D1) ----
 # The framework's evidence bridge finds a changed file only when the evidence records the file's hash; evidence without one (a spec that
 # exists, with no command to re-run) is left as a report and proves nothing about a later change.
-# After the box's second review (defect N1): the bridge compares a recorded hash only for ArtifactEvidence, so only that kind counts.
+# After the box's second review (defect N1): the bridge compares a recorded hash with the file it names only for ArtifactEvidence (a ReleaseEvidence hash is matched against any workspace file, bound to no path), so only that kind counts.
 # IPR_CARRY, after the second review (defect N2): the box planned into is a later box, not Done and not started at or before the reviewed box.
 # After the third review (defect M1): the later box is of the same lineage, not dissolved, and shown later by a recorded start, or not yet started;
 # a box with no start that is running, or planned before the reviewed box started, is not shown later.
@@ -397,7 +398,7 @@ ipo:DeliveryEvidenceHashedShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this backlog:hasState backlog:Done ; backlog:belongsToLineage ?l . FILTER NOT EXISTS { ?this a backlog:Iteration } }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPD_EVIDENCE: this Done item of a Delivery lineage governed by a governance lineage has no ArtifactEvidence that records its file's hash, or its evidence (its own, or evidence attesting one of its acceptance criteria) names a file (a test spec, an artifact path or a review record) with no hashed ArtifactEvidence of the same path among that evidence, so the release gate cannot find a later change to that file (the evidence bridge compares a recorded hash only for ArtifactEvidence; a hash on TestEvidence is never read). Record a backlog:ArtifactEvidence with hasArtifactPath and hasArtifactSHA256 beside the box tool's TestEvidence." ;
+        sh:message "IPD_EVIDENCE: this Done item of a Delivery lineage governed by a governance lineage has no ArtifactEvidence that records its file's hash, or its evidence (its own, or evidence attesting one of its acceptance criteria) names a file (a test spec, an artifact path or a review record) with no hashed ArtifactEvidence of the same path among that evidence, so the release gate cannot find a later change to that file (the evidence bridge compares a recorded hash with the file it names only for ArtifactEvidence (a ReleaseEvidence hash is matched against any workspace file, bound to no path); a hash on TestEvidence is never read). Record a backlog:ArtifactEvidence with hasArtifactPath and hasArtifactSHA256 beside the box tool's TestEvidence." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this WHERE {
             $this backlog:belongsToLineage ?lin .
@@ -1601,8 +1602,11 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
             FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t)
                 ?o a backlog:Iteration ; backlog:belongsToLineage ?lin .
                 FILTER NOT EXISTS { ?o backlog:hasState backlog:Cancelled }
-                FILTER NOT EXISTS { ?r8 backlog:closesIteration ?o ; backlog:heldAt ?h8 . FILTER (?h8 <= ?p2) } }
-            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
+                FILTER NOT EXISTS { ?r8 backlog:closesIteration ?o ; backlog:heldAt ?h8 . FILTER (?h8 <= ?p2) }
+                FILTER NOT EXISTS { ?o backlog:iterationEnd ?e8 . FILTER (?e8 <= ?p2) } }
+            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done .
+                FILTER ( EXISTS { ?value backlog:finishedAt ?fa . FILTER (?fa <= ?t) } || EXISTS { ?fe backlog:transitionedItem ?value ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt ?fb . FILTER (?fb <= ?t) } )
+                FILTER NOT EXISTS { ?value backlog:finishedAt ?fc . FILTER (?fc > ?t) } }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
@@ -1617,13 +1621,15 @@ ipo:DeliveryNothingLeftShape a sh:NodeShape ;
     sh:targetSubjectsOf backlog:closesIteration ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_LEFT: this review closes a box of a Delivery lineage governed by a governance lineage, and a member of the box, of any type, is not Done, is not flagged by this review for carry-over, and is not out-scoped by a partial-scope declaration the Owner decided." ;
+        sh:message "IPR_LEFT: this review closes a box of a Delivery lineage governed by a governance lineage, and a member of the box, of any type, was not Done when the review was held (finished at or before it), is not flagged by this review for carry-over, and is not out-scoped by a partial-scope declaration the Owner decided." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
-            $this backlog:closesIteration ?b .
+            $this backlog:closesIteration ?b ; backlog:heldAt ?t .
             ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             ?value backlog:memberOfContainer ?b .
-            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
+            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done .
+                FILTER ( EXISTS { ?value backlog:finishedAt ?fa . FILTER (?fa <= ?t) } || EXISTS { ?fe backlog:transitionedItem ?value ; backlog:viaTransition backlog:T_Complete ; backlog:transitionedAt ?fb . FILTER (?fb <= ?t) } )
+                FILTER NOT EXISTS { ?value backlog:finishedAt ?fc . FILTER (?fc > ?t) } }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
@@ -1682,3 +1688,11 @@ ipo:FormClosedBoxShape a sh:NodeShape ;
         sh:select """SELECT $this WHERE {
             FILTER NOT EXISTS { $this backlog:hasState backlog:Done }
             FILTER NOT EXISTS { $this backlog:hasState backlog:Cancelled . ?dz backlog:dissolvesContainer $this } }""" ] .
+
+ipo:FormFinishShape a sh:NodeShape ;
+    rdfs:label "A finish, a transition and a box's end are each recorded at one zoned time (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:finishedAt, backlog:transitionedAt, backlog:iterationEnd ;
+    sh:severity sh:Violation ;
+    sh:property [ sh:path backlog:finishedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:message "IPW_FORM: an item records at most one finish, as a zoned xsd:dateTime; IPR_LEFT and IPR_MOVED read it." ] ,
+                [ sh:path backlog:transitionedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:message "IPW_FORM: a transition is recorded at one zoned xsd:dateTime." ] ,
+                [ sh:path backlog:iterationEnd ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:message "IPW_FORM: a box records at most one end, as a zoned xsd:dateTime." ] .

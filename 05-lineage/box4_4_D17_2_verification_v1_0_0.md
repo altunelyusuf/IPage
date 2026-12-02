@@ -120,3 +120,8 @@ RELEASE CHECK: FAIL
 33. **Release check on a copy of the repaired tree**: 92 PASS lines, no FAIL, among them the refusals of `D17_naivetime` (IPW_FORM) and `D17_tie` (IPR_CARRY), and the acceptance of `D17_completed_ok` (IPR_CARRY) and `D17_movechain_ok` (IPR_MOVED).
 34. **The fifteenth review's plants in the live register.** t_earlier_naive, t_planback_naive, t_moved_naive: refused with `IPW_FORM:`; t_planback_tie: refused with `IPR_CARRY:`; t_completed and t_movechain: accepted.
 35. **Planted fault in the gate.** Without the time-zone pattern: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_naivetime`, `RELEASE CHECK: FAIL`.
+
+**After the box's sixteenth review (G1, G2, G3, its O3, O5).**
+
+36. **Release check on a copy of the repaired tree**: 94 PASS lines, no FAIL, among them the refusals of `D17_donelater` (IPR_LEFT) and `D17_intoended` (IPR_CARRY); the passing probes now record their Done stories' finish times and are accepted.
+37. **Planted fault in the gate.** With IPR_LEFT back to reading the state today: `FAIL IPage's rule IPR_LEFT refuses the planted probe D17_donelater`, `RELEASE CHECK: FAIL`.

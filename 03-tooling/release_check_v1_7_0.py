@@ -39,7 +39,8 @@ Checks, in order:
      framework's evidence bridge: probe_D16_changedfile (an evidence record whose file has another hash) is left unverified for a hash
      mismatch, which check 5 counts as a failure for any record except the changed or outside paths of an earlier release-check run
      (check 5's facts of kind "changes" and "outside" that are no item's evidence; a validator fact of an earlier run that fails still fails). The bridge compares a
-     recorded hash only for ArtifactEvidence. By IPage's shapes: probe_D16_unhashed (a Done item whose evidence records no hash, so a later
+     recorded hash with the file the evidence names only for ArtifactEvidence (a ReleaseEvidence hash is matched against any file of the
+     workspace, bound to no path). By IPage's shapes: probe_D16_unhashed (a Done item whose evidence records no hash, so a later
      change to its file could not be found; IPD_EVIDENCE), probe_D16_testhashed (a Done item whose only hash sits on TestEvidence, which
      the bridge never compares; IPD_EVIDENCE), probe_D17_noreview (a closed box no review names; IPR_NOREVIEW), and probe_D17_carry,
      probe_D17_carry_noscore, probe_D17_carry_noplan, probe_D17_carry_intodone and probe_D17_carry_intoearlier (work carried over and not
@@ -101,6 +102,10 @@ Checks, in order:
      (IPW_FORM; probe_D17_naivetime); a tie between planning events counts against the carried work (probe_D17_tie); and a later box is
      judged as it was when the work was planned into it (no review had closed it then; not dissolved), so a correct history in which
      that box later finishes, or carries the work on, is accepted (probe_D17_completed_ok, probe_D17_movechain_ok).
+     After the sixteenth review: a member counts as Done at a review only when its finish (finishedAt, or its move into Done) is at or before
+     the review, so work finished later was left unfinished (IPR_LEFT, IPR_MOVED; probe_D17_donelater), and IPW_FORM pins those times; a
+     later box that had already ended at the re-plan does not count (probe_D17_intoended); and a tie between plans into the same box no
+     longer counts against the work.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -520,7 +525,7 @@ def main(write):
                        ("D17_hasmember", "IPW_FORM"), ("D17_cancelledaway", "IPR_MOVED"), ("D17_outscope_notowner", "IPR_LEFT"),
                        ("D17_localinverse", "IPW_FORM"), ("D17_sameas", "IPW_FORM"), ("D17_importaxiom", "IPW_FORM"), ("D17_headeronnode", "IPW_FORM"),
                        ("D17_secondheader", "IPW_FORM"), ("D17_closedopen", "IPW_FORM"), ("D17_planback", "IPR_CARRY"), ("D17_moveother", "IPR_MOVED"),
-                       ("D17_naivetime", "IPW_FORM"), ("D17_tie", "IPR_CARRY")):
+                       ("D17_naivetime", "IPW_FORM"), ("D17_tie", "IPR_CARRY"), ("D17_donelater", "IPR_LEFT"), ("D17_intoended", "IPR_CARRY")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)

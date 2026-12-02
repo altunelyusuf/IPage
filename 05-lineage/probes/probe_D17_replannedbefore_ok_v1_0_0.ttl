@@ -1,4 +1,4 @@
-# Probe of story D17 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's eighth review: the same unfinished story was re-planned into the next box by a planning event before the review. IPage's rule IPR_MOVED must accept it (the rule's passing case).
+# Probe of story D17 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's eighth review: the same unfinished story was re-planned into the next box by a planning event before the review. IPage's rule IPR_MOVED must accept it (the rule's passing case). After the sixteenth review, Done stories record their finish, which the rules read.
 @prefix backlog: <http://example.org/backlog#> .
 @prefix pr: <http://example.org/rdodi/ipage-probe#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,7 +7,7 @@ pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineage
 pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
 pr:Box1 a backlog:Iteration ; rdfs:label "Probe box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-02T08:00:00Z"^^xsd:dateTime .
 pr:Box2 a backlog:Iteration ; rdfs:label "Probe next box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Proposed .
-pr:S0 a backlog:Story ; rdfs:label "Probe story, Done" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:memberOfContainer pr:Box1 .
+pr:S0 a backlog:Story ; rdfs:label "Probe story, Done" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:finishedAt "2026-12-02T11:00:00Z"^^xsd:dateTime ; backlog:memberOfContainer pr:Box1 .
 pr:S1 a backlog:Story ; rdfs:label "Probe story, unfinished, moved by membership" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress ; backlog:memberOfContainer pr:Box2 .
 pr:Pe1 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box1 ; backlog:plannedAt "2026-12-02T08:00:00Z"^^xsd:dateTime .
 pr:Pe2 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box2 ; backlog:plannedAt "2026-12-02T10:00:00Z"^^xsd:dateTime .

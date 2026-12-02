@@ -8,7 +8,7 @@ pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageO
 pr:Box1 a backlog:Iteration ; rdfs:label "Probe box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-02T08:00:00Z"^^xsd:dateTime .
 pr:Box2 a backlog:Iteration ; rdfs:label "Probe next box, since closed" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-03T08:00:00Z"^^xsd:dateTime .
 pr:Rev2 a backlog:SprintReviewCeremony ; backlog:ceremonyFor pr:Box2 ; backlog:closesIteration pr:Box2 ; backlog:heldAt "2026-12-04T12:00:00Z"^^xsd:dateTime ; backlog:flagsForCarryOver pr:S1 .
-pr:S0 a backlog:Story ; rdfs:label "Probe story, Done" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:memberOfContainer pr:Box1 .
+pr:S0 a backlog:Story ; rdfs:label "Probe story, Done" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:finishedAt "2026-12-02T11:00:00Z"^^xsd:dateTime ; backlog:memberOfContainer pr:Box1 .
 pr:S1 a backlog:Story ; rdfs:label "Probe story, unfinished, moved by membership" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress ; backlog:memberOfContainer pr:Box2 .
 pr:Pe1 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box1 ; backlog:plannedAt "2026-12-02T08:00:00Z"^^xsd:dateTime .
 pr:Pe2 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box2 ; backlog:plannedAt "2026-12-02T10:00:00Z"^^xsd:dateTime .
