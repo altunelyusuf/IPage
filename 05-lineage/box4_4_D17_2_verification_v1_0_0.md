@@ -1,0 +1,38 @@
+# Box 4, story D17 (successor) — verification report
+
+IPage, Lineage 4, box 4, verification task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02. All runs are at commit 5200572, each on a fresh clone with the release tags copied in, the manifest written first, and the vendored framework 5.5.52.
+
+**Criterion (AC4_D17_2).** The release check refuses each of these:
+- a box closed with no review;
+- a review that leaves a member story neither Done nor carried over;
+- carried-over work that is not re-ranked and planned into a later box.
+
+Each refusal comes from the framework's rule, or from IPage's rule for a part it does not check. Each fault has a planted probe that is run at every release and requires the rule's own words. The live register passes. X_Review reads 0 on the release that carries the story.
+
+1. **The release check on the tree.** All 36 check lines are PASS, these among them:
+
+```
+PASS the register holds under IPage's own shapes (its lineage rules)
+PASS the framework's rule on a box closed uncleaned refuses the planted probe D17_uncleaned
+PASS IPage's rule IPR_NOREVIEW refuses the planted probe D17_noreview
+PASS IPage's rule IPR_CARRY refuses the planted probe D17_carry
+RELEASE CHECK: PASS
+```
+2. **Planted fault: a closed box of Lineage 5 with no review, in the live register.** In a copy, a Done box of Lineage 5 with no review was added:
+
+```
+FAIL the register conforms to the framework's shapes -- results     : 3 Violation
+FAIL the register holds under IPage's own shapes (its lineage rules) -- ]
+RELEASE CHECK: FAIL
+```
+
+   IPage's shapes on that copy name IPR_NOREVIEW, together with IPP_BASEPLAN and IPP_PACKAGE, because the planted box also has no base plan and no package.
+3. **Planted fault: the carry-over rule removed.** In a copy, IPR_CARRY was deleted from IPage's shapes:
+
+```
+FAIL IPage's rule IPR_CARRY refuses the planted probe D17_carry
+RELEASE CHECK: FAIL
+```
+4. **The objective.** X_Review reads `= 1` now and `= 0` on a copy with the three stories of box 4 set Done. The reading on the release is taken at the box's close.
+
+**Result.** Each part of the criterion holds on these runs.
