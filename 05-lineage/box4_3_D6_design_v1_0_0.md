@@ -19,7 +19,7 @@ The records follow the form the framework's lineage template writes for a lineag
 
 **Who decides the mission.** Under the framework's rule, a mission is the Owner's declaration and names him as its decider (decidedBy Owner, the person accountable). Its origin is `Origin_Derived`. Its source names what it is derived from: the closure report of Lineage 3, the Owner-decided partial-scope declaration that moved five stories to RDODI, the Owner's ruling IP-R1 (carry the open work forward to narrow lineages, the rule shapes first), and the clause of Lineage 4's Owner-accepted mission ("laid out as a roadmap of narrow Delivery lineages, … the repair of the rule checks first"). Each mission is linked to the stories it carries forward (`prov:wasDerivedFrom`).
 
-**Lineage 4's role.** Lineage 4 states no role today. The framework asks a lineage that governs others to state one (`hasLineageRole`, functional), so Lineage 4 gets `LR_Governance` in the same step.
+**Lineage 4's role.** Before this story (commit 6c21a05), Lineage 4 stated no role. The framework asks a lineage that governs others to state one (`hasLineageRole`, functional), so Lineage 4 gets `LR_Governance` in the same step.
 
 **How it is kept.** The records are appended in one step, checked with the framework's step check (`keep`) and then with the validator, and committed as a record commit.
 

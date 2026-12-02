@@ -1,0 +1,10 @@
+# Probe of story D9 (IPage, Lineage 4, box 3), version 1.0.0: the lineage's only box is opened with no base plan (the framework exempts an only box). IPage's rule IPP_BASEPLAN must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe only box, opened with no base plan" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress .
+pr:Pkg1 a backlog:Package ; rdfs:label "Probe package" ; backlog:belongsToLineage pr:L5 ; backlog:targetsIteration pr:Box1 ; backlog:rankedOnRoadmap pr:Rm1 .
+pr:Rm1 a backlog:Roadmap ; rdfs:label "Probe roadmap" ; backlog:belongsToLineage pr:L5 .

@@ -1,0 +1,9 @@
+# Probe of story D9 (IPage, Lineage 4, box 3), version 1.0.0: a box is opened that no package placed on a roadmap targets. IPage's rule IPP_PACKAGE must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe box, opened with no package" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:InProgress .
+pr:Pb1 a backlog:PlanBaseline ; backlog:baselineFor pr:Box1 ; backlog:isCurrentBaseline true ; backlog:hasBaselineStart "2026-12-02T00:00:00Z"^^xsd:dateTime ; backlog:hasBaselineEnd "2026-12-02T04:00:00Z"^^xsd:dateTime .

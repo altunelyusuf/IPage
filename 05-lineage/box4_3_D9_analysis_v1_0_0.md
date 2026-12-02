@@ -1,15 +1,17 @@
 # Box 3, story D9 (successor) — analysis
 
-IPage, Lineage 4, box 3, analysis task of the story "The release gate refuses a Delivery lineage that opens a box before its packages are chosen and its forecast discussed". Version 1.0.0, 2026-12-02.
+IPage, Lineage 4, box 3, analysis task of the story "The release gate refuses a Delivery lineage that opens a box before its packages are chosen and its forecast discussed". Version 1.0.0, 2026-12-02. Corrected after the box's first review, which found the first version's claim that the framework leaves no gap false.
 
-**Question.** Which of the three faults does the framework (vendored 5.5.49) already refuse, and what is left for IPage?
+**Question.** Which parts of deliverable D9 does the framework (vendored 5.5.49) refuse already, and which are left for IPage? Deliverable D9 reads: packages chosen before the first box, a forecast discussed with the Owner before its dates are final, and a base plan for every box, read against at the box's end.
 
-| Fault | Framework rule | Message code | Bound by |
+| Part of the deliverable | Framework rule (bound by) | What it refuses | Left for IPage |
 |---|---|---|---|
-| A box plans an item that belongs to no package targeting that box | packages required (G219) | RNP_SPRINT_NOPKG | RS_PackagesRequired |
-| A forecast behind a checkpoint has no record that it was discussed with the role that decides | forecast discussed (G198) | FD_UNDISCUSSED | RS_ForecastDiscussed |
-| An opened box has no current base plan with a start and an end | base plan (G187, G231, G251) | BP_NOBASEPLAN | RS_PlannedDates |
+| Packages chosen before a box | RNP_SPRINT_NOPKG (RS_PackagesRequired); the kick-off rule (RS_PlanBeforeStart) | A planning event that takes an item into a box when no package targeting that box delivers the item's deliverable; work that starts before a kick-off activates a roadmap report | A box opened with no package on a roadmap targeting it: the framework judges planning events, not the box itself. Rule **IPP_PACKAGE**. |
+| Forecast discussed with the Owner | FD_UNDISCUSSED (RS_ForecastDiscussed) | A forecast behind a checkpoint with no record that it was discussed, or a discussion dated before the forecast | A discussion by any other role: the framework accepts any role as the discusser. Rule **IPP_FORECAST_OWNER**. |
+| A base plan for every box, read at the box's end | BP_NOBASEPLAN (RS_PlannedDates) | An opened box with no current base plan with a start and an end, but only once the lineage has another box. A lineage's only box is exempt, and so is its first box until a second exists. | A lineage's only box opened with no base plan. Rule **IPP_BASEPLAN**. A box's end is read against its plan when the box has both an end and a base plan; requiring the base plan is what makes that reading possible. |
 
-Lineages 5 and 6 adopt all three rule sets through their opening profile (Profile_AgenticAdaptive). The framework exempts a lineage's own first box from the base-plan rule (G231), and IPage follows the framework's ruling. **No gap is left for an IPage shape.** The criterion said "a rule in IPage's shapes" for the package fault, so it was corrected before any build and before release (the comment on the criterion, dated 2026-12-02).
+Lineages 5 and 6 adopt all four rule sets through their opening profile (Profile_AgenticAdaptive).
 
-**What the gate needs.** The release check's validator step already runs these rules on every live lineage. What is missing is proof: no probe shows the gate refusing each fault, and none requires the rule's own code. A probe passes only when the validator names that fault's code, so the step fails if the rule stops working.
+**Correction of the criterion.** The criterion is corrected so that the framework's rules carry their parts, and IPage's rules carry only the parts the framework does not check (the comment on the criterion, dated 2026-12-02). The correction was first made at this analysis, in the same commit as the first build (f5b2b4f). It wrongly said that no gap was left; after the first review the comment and this analysis were corrected.
+
+**What the gate needs.** The release check runs the framework's rules on the register in its validator step. Release check 1.6.0 also runs IPage's rules on the register and proves each rule, the framework's and IPage's, with a probe that requires the rule's own code.

@@ -21,7 +21,7 @@
     owl:versionInfo "1.4.0" ;
     owl:priorVersion <http://example.org/rdodi/interactive-page-ontology/shacl/1.3.0> ;
     prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
-    rdfs:comment "v1.4.0 (2026-12-02, Lineage 4 box 3, story D8): the queue-order rule of IPage's lineages (IPQ_ORDER), the part of a Delivery-lineage queue the backlog framework does not check; it reads the lineage register, not the page ontology."@en .
+    rdfs:comment "v1.4.0 (2026-12-02, Lineage 4 box 3, story D8): the queue-order rule of IPage's lineages (IPQ_ORDER), the part of a Delivery-lineage queue the backlog framework does not check; and (story D9) three planning rules for the parts the framework does not check: a Delivery lineage's forecast is discussed with the Owner (IPP_FORECAST_OWNER), every box it opens, its only box included, has a base plan (IPP_BASEPLAN), and every box it opens is targeted by a package placed on a roadmap (IPP_PACKAGE). They read the lineage register, not the page ontology."@en .
 
 ipo:ClassHasLabelShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ] ; sh:select "SELECT ?this WHERE { ?this a owl:Class . FILTER isIRI(?this) }" ] ;
@@ -282,7 +282,7 @@ ipo:QueueOrderShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this backlog:hasLineageRole backlog:LR_Production }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPQ_ORDER: this Delivery lineage is active while an earlier Delivery lineage of the same governance lineage's queue still waits at Opened. The queue runs in its recorded order (the ordinals); start the earlier one first, or record the change of order." ;
+        sh:message "IPQ_ORDER: this Delivery lineage is active while an earlier Delivery lineage of the same governance lineage's queue still waits at Opened. The queue runs in its recorded order (the ordinals); start the earlier one first." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             ?gov backlog:governsLineage $this , ?value .
@@ -290,4 +290,52 @@ ipo:QueueOrderShape a sh:NodeShape ;
             FILTER (?s IN (backlog:LS_Scoped, backlog:LS_Goaled, backlog:LS_Objectived, backlog:LS_Backlogged, backlog:LS_InProgress, backlog:LS_Revived))
             ?value backlog:hasLineageRole backlog:LR_Production ; backlog:lineageOrdinal ?eo ; backlog:hasLineageStatus backlog:LS_Opened .
             FILTER (?eo < ?o)
+        }""" ] .
+
+# ---- v1.4.0: the planning of IPage's Delivery lineages, the parts the backlog framework does not check (Lineage 4, box 3, story D9) ----
+# The framework refuses a forecast with no discussion record (FD_UNDISCUSSED) but accepts any role as the discusser; it exempts a lineage's
+# only box from the base-plan rule (BP_NOBASEPLAN); and its package rule (RNP_SPRINT_NOPKG) judges a planning event, not an opened box.
+ipo:DeliveryForecastOwnerShape a sh:NodeShape ;
+    rdfs:label "The forecast behind a checkpoint of a governed Delivery lineage is discussed with the Owner (IPP_FORECAST_OWNER)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select "SELECT ?this WHERE { ?this a backlog:ObjectiveCheckpoint }" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPP_FORECAST_OWNER: the forecast behind this checkpoint of a Delivery lineage governed by IPage's governance lineage was not discussed with the Owner. The deliverable asks for the Owner's discussion before the dates are kept; record forecastDiscussedBy the Owner, at or after the forecast was made." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            ?obj backlog:hasCheckpoint $this ; backlog:belongsToLineage ?lin .
+            ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            $this backlog:datePredictedBy ?f .
+            FILTER NOT EXISTS { ?f backlog:forecastDiscussedBy backlog:Owner ; backlog:forecastDiscussedAt ?da ; backlog:forecastMadeAt ?fm . FILTER (?da >= ?fm) }
+        }""" ] .
+
+ipo:DeliveryBoxBasePlanShape a sh:NodeShape ;
+    rdfs:label "Every box a governed Delivery lineage opens, its only box included, has a base plan (IPP_BASEPLAN)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select "SELECT ?this WHERE { ?this a backlog:Iteration }" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPP_BASEPLAN: this opened box of a Delivery lineage governed by IPage's governance lineage has no current base plan with a start and an end, so its end cannot be read against a plan. The deliverable asks for one for every box, the lineage's only box included." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            $this backlog:belongsToLineage ?lin .
+            ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            FILTER NOT EXISTS { $this backlog:hasState backlog:Proposed }
+            FILTER NOT EXISTS { ?b backlog:baselineFor $this ; backlog:isCurrentBaseline true ; backlog:hasBaselineStart ?bs ; backlog:hasBaselineEnd ?be }
+        }""" ] .
+
+ipo:DeliveryBoxPackageShape a sh:NodeShape ;
+    rdfs:label "Every box a governed Delivery lineage opens is targeted by a package placed on a roadmap (IPP_PACKAGE)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select "SELECT ?this WHERE { ?this a backlog:Iteration }" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPP_PACKAGE: this opened box of a Delivery lineage governed by IPage's governance lineage is targeted by no package of that lineage placed on a roadmap. Packages are chosen before a box opens: place the package on the roadmap (rankedOnRoadmap) and let it target the box (targetsIteration)." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            $this backlog:belongsToLineage ?lin .
+            ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            FILTER NOT EXISTS { $this backlog:hasState backlog:Proposed }
+            FILTER NOT EXISTS { ?p backlog:targetsIteration $this ; backlog:belongsToLineage ?lin ; backlog:rankedOnRoadmap ?rm }
         }""" ] .

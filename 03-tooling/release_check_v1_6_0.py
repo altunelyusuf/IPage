@@ -22,12 +22,14 @@ Checks, in order:
      unplanned-work line is "None"; the step passes only on the check's refusal of a bare declaration (framework rule G194).
      The governed folders are IPage's work folders and the top folder of every path a live lineage governs by its own record
      (backlog:governsWorkPath), so the handover inbox Lineage 4 governs is counted.
- 10. (1.6.0, stories D8 and D9) the register holds under IPage's own shapes (the queue-order rule IPQ_ORDER reads it), and five planted
-     probes in 05-lineage/probes are refused, each by the rule named for it and in that rule's own words: probe_D8_order (a later Delivery
-     lineage of a governed queue runs while an earlier one waits; IPage's IPQ_ORDER), probe_D8_two (two Delivery lineages run at once with
-     nothing connecting them; the framework's RS_ConcurrentLineages), probe_D9_packages (a box plans an item no package targeting it
-     delivers; RNP_SPRINT_NOPKG), probe_D9_forecast (a forecast with no record of its discussion; FD_UNDISCUSSED), probe_D9_baseplan (an
-     opened box, not the lineage's first, with no base plan; BP_NOBASEPLAN). A missing probe fails the step.
+ 10. (1.6.0, stories D8 and D9) the register holds under IPage's own shapes (its lineage rules read it), and eight planted probes in
+     05-lineage/probes are refused, each by the rule named for it and in that rule's own words. By IPage's rules: probe_D8_order (a later
+     Delivery lineage of a governed queue runs while an earlier one waits; IPQ_ORDER), probe_D9_owner (a forecast discussed, but not with
+     the Owner; IPP_FORECAST_OWNER), probe_D9_solebox (a lineage's only box opened with no base plan; IPP_BASEPLAN), probe_D9_nopackage (a
+     box opened that no package on a roadmap targets; IPP_PACKAGE). By the framework's rules: probe_D8_two (two Delivery lineages run at
+     once with nothing connecting them; RS_ConcurrentLineages), probe_D9_packages (a box plans an item no package targeting it delivers;
+     RNP_SPRINT_NOPKG), probe_D9_forecast (a forecast with no record of its discussion; FD_UNDISCUSSED), probe_D9_baseplan (a box with no
+     base plan in a lineage with more than one box; BP_NOBASEPLAN). A missing probe fails the step.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -47,8 +49,10 @@ the old version leaves the tree, git keeps it) counts as replaced, not as missin
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
-v1.6.0 (2026-12-02, Lineage 4 box 3, stories D8 and D9): check 10. The framework already refuses two unconnected active lineages and the
-three planning faults; IPage adds only the queue order, as a rule in its own shapes (1.4.0), and every rule is proven by its probe.
+v1.6.0 (2026-12-02, Lineage 4 box 3, stories D8 and D9): check 10. The framework refuses two unconnected active lineages, an item planned
+outside a package that targets its box, a forecast with no discussion record, and a box with no base plan once a lineage has two; IPage adds,
+in its own shapes (1.4.0), the queue order, the Owner as the forecast's discusser, a base plan for a lineage's only box, and a package on a
+roadmap for every opened box. Every rule is proven by its probe.
 v1.5.0 (2026-12-01, Lineage 4 box 2, stories D7 and D10): checks 8 and 9, the framework's order check and release item check, each with its
 planted fault run at every release; and the evidence of a replaced versioned file, marked (1.5.0) in the 1.4.0 paragraph.
 --record-facts (1.4.0, box 8, defect R1): before the checks, the facts four objectives of Lineage 4 count are appended to the register as
@@ -345,11 +349,11 @@ def main(write):
     def probe(name):
         ps = sorted(glob.glob(os.path.join(ROOT, "05-lineage", "probes", "probe_%s_v*.ttl" % name)), key=vk)
         return ps[-1] if ps else None
-    p = probe("D8_order")
-    if p is None: check("IPage's rule IPQ_ORDER refuses the planted probe D8_order", False, "probe missing")
-    else:
+    for name, code in (("D8_order", "IPQ_ORDER"), ("D9_owner", "IPP_FORECAST_OWNER"), ("D9_solebox", "IPP_BASEPLAN"), ("D9_nopackage", "IPP_PACKAGE")):
+        p = probe(name)
+        if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
-        check("IPage's rule IPQ_ORDER refuses the planted probe D8_order", (not ok) and "IPQ_ORDER:" in text)
+        check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
     v = sorted(glob.glob(os.path.join(fw, "03-tooling", "backlog_validate_v*.py")), key=vk)[-1]
     for name, words, rule in (("D8_two", "L1: this lineage and another are both active", "the framework's rule on concurrent lineages"),
                               ("D9_packages", "RNP_SPRINT_NOPKG:", "the framework's rule RNP_SPRINT_NOPKG"),
