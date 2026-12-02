@@ -4,12 +4,12 @@
   ],
   "exempt_paths": [],
   "governed_from": "f57082c65aacf0a5f092451740cee5925c8746b0",
-  "tooling_dir": "packages/backlog-roadmap-framework-v5_5_49/03-tooling",
+  "tooling_dir": "packages/backlog-roadmap-framework-v5_5_52/03-tooling",
   "protected_paths": [
     ".backlog-guard.json",
     ".githooks/**",
     ".claude/settings.json",
     ".github/workflows/backlog-work-guard.yml",
-    "packages/backlog-roadmap-framework-v5_5_49/03-tooling/**"
+    "packages/backlog-roadmap-framework-v5_5_52/03-tooling/**"
   ]
 }

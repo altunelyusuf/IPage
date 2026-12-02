@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""release_check_v1_6_0.py - the gate every IPage release passes before it is committed and pushed.
+"""release_check_v1_7_0.py - the gate every IPage release passes before it is committed and pushed.
 
-  python3 03-tooling/release_check_v1_6_0.py                   run every check; exit 0 only if all pass
-  python3 03-tooling/release_check_v1_6_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
+  python3 03-tooling/release_check_v1_7_0.py                   run every check; exit 0 only if all pass
+  python3 03-tooling/release_check_v1_7_0.py --write-manifest  rewrite MANIFEST_SHA256.txt, then run every check
 
 Checks, in order:
   1. one live version: each file name stem in 01-ontologies, 02-shacl-safeguards, 03-tooling, 05-lineage and 06-page-measure has one version
@@ -30,6 +30,9 @@ Checks, in order:
      once with nothing connecting them; RS_ConcurrentLineages), probe_D9_packages (a box plans an item no package targeting it delivers;
      RNP_SPRINT_NOPKG), probe_D9_forecast (a forecast with no record of its discussion; FD_UNDISCUSSED), probe_D9_baseplan (a box with no
      base plan in a lineage with more than one box; BP_NOBASEPLAN). A missing probe fails the step.
+ 11. (1.7.0, the framework take-up story) the framework's validator, from the newest vendored copy, does not refuse the planted probe
+     probe_D10_governedpair (a governance lineage in progress governing a production lineage at Scoped, nothing else connecting them)
+     with the concurrency rule's words: a governing pair counts as connected (the framework's G104 following G227).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -49,6 +52,7 @@ the old version leaves the tree, git keeps it) counts as replaced, not as missin
 each live lineage with stage outputs; backlog_archived_digest_check on the archive for archived lineages, with the ratchet baseline
 05-lineage/archived_digest_baseline_v*.txt (an archived lineage stays under the rules of its own day). IPage's evidence_audit and digest_audit
 decide nothing.
+v1.7.0 (2026-12-02, Lineage 4 box 4): check 11, the governed pair, and the take-up of the framework's release 5.5.52.
 v1.6.0 (2026-12-02, Lineage 4 box 3, stories D8 and D9): check 10. The framework refuses two unconnected active lineages, an item planned
 outside a package that targets its box, a forecast with no discussion record, and a box with no base plan once a lineage has two; IPage adds,
 in its own shapes (1.4.0), the queue order, the Owner as the forecast's discusser, a base plan for a lineage's only box, and a package on a
@@ -363,6 +367,12 @@ def main(write):
         if p is None: check("%s refuses the planted probe %s" % (rule, name), False, "probe missing"); continue
         r = subprocess.run([sys.executable, v, p], capture_output=True, text=True)
         check("%s refuses the planted probe %s" % (rule, name), r.returncode != 0 and words in r.stdout)
+    # 11 (1.7.0, the framework take-up story): a governing pair counts as connected
+    p = probe("D10_governedpair")
+    if p is None: check("the framework's concurrency rule accepts the planted governed pair", False, "probe missing")
+    else:
+        r = subprocess.run([sys.executable, v, p], capture_output=True, text=True)
+        check("the framework's concurrency rule accepts the planted governed pair", "VERDICT" in r.stdout and "L1: this lineage and another are both active" not in r.stdout)
     print("RELEASE CHECK: " + ("PASS" if all(results) else "FAIL"))
     return 0 if all(results) else 1
 

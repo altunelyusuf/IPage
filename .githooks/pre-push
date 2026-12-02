@@ -6,6 +6,6 @@ while read lref lsha rref rsha; do
   [ "$lsha" = "$ZERO" ] && continue
   if [ "$rsha" = "$ZERO" ]; then base="$(git merge-base "$lsha" origin/main 2>/dev/null || git merge-base "$lsha" origin/master 2>/dev/null || echo)"; else base="$rsha"; fi
   if [ -z "$base" ]; then rng="$lsha"; else rng="$base..$lsha"; fi
-  python3 "$TOP/packages/backlog-roadmap-framework-v5_5_49/03-tooling/backlog_work_guard_v1_6_0.py" range "$rng" || exit 1
+  python3 "$TOP/packages/backlog-roadmap-framework-v5_5_52/03-tooling/backlog_work_guard_v1_6_0.py" range "$rng" || exit 1
 done
 exit 0

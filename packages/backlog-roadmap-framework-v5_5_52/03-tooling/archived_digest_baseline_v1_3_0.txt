@@ -1,0 +1,22 @@
+# Archived lineages whose recorded stage digests were found NOT to reproduce when first measured (2026-10-08, G99).
+# 11 of the 21 archived lineages fail the pipeline verifier; the three newest lineages that carry stage outputs pass; 7 record no stage outputs.
+# The cause is not established lineage by lineage. This list is a ratchet, not an excuse: a lineage that fails and is NOT listed here fails the gate,
+# so no newly archived lineage can join it silently. A listed lineage that starts to pass is reported so it can be removed. Nothing in the verifier was loosened.
+L_Plan
+L_OntologyDriven
+L_ChangeDiscipline
+L7_Gov
+L7_Exec
+L7_Export
+L7_Prose
+L7_Code
+L_SDLCObligations
+L_GovernanceContinuation
+L_GovernanceMitigations
+# Added 2026-10-29: L_AdaptiveCeremonies. Cause measured: the adaptive profile includes no digest-table rule set, so a lineage that grew its scope by change requests (six, here) cannot reproduce its closed stage digests under its own adoption; with RS_DigestTable_v5 added to a copy of its adoption every stage reproduces. Owed to the adaptive profile: add the rule set in a profile revision.
+L_AdaptiveCeremonies
+# Correction appended 2026-10-30 (Lineage 22, D1), measured by backlog_archived_digest_check v1.1.0 on the archive file: the cause given above for L_AdaptiveCeremonies is incomplete and its owed item is not the one that was needed.
+# L_AdaptiveCeremonies reproduces every recorded stage digest under digest table v5 and under no other; its recorded adoption holds no digest table, so it is read under v1 and does not reproduce. Profile revision 8 now adds RS_DigestTable_v5 to the adaptive profile, which serves a lineage opened after it; this lineage's recorded adoption is not changed (an adoption is recorded at the opening and a late one is flagged).
+# The other eleven listed lineages reproduce under none of v1 to v5, so no table explains them; their cause stays not established, as the header says.
+# Added 2026-11-30 (release 5.5.34): L_ProgressiveControls (Lineage 35, cancelled). Cause measured by backlog_pipeline_verify on the live register before it was set down and by backlog_archived_digest_check on the archive: its Backlog stage output records the same digest as its Objective stage, because its two stories were written after that output; it was opened without its opening records, so it adopted no profile and is read under table v1, and it reproduces under none of v1 to v5. That opening is the reason it was cancelled (closure report Closure_4) and reopened as Lineage 36; its records are not changed.
+L_ProgressiveControls

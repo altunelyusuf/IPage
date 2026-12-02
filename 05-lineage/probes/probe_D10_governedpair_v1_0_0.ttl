@@ -1,0 +1,8 @@
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Probe of the framework take-up story (IPage, Lineage 4, box 4), version 1.0.0: a governance lineage in progress governs a production
+# lineage at Scoped; both adopt the rule set on concurrent lineages and nothing else connects them. The framework's concurrency rule
+# (G104, following the governing link of G227) must not refuse them.
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage, in progress" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:adoptsRuleSet backlog:RS_ConcurrentLineages ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe production lineage it governs, scoped" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_Scoped ; backlog:adoptsRuleSet backlog:RS_ConcurrentLineages .
