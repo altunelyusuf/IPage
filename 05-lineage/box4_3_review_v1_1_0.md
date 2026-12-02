@@ -138,3 +138,20 @@ backlog_lineage_order_check_v1_25_0.py <register>              Lineage04 ORDERED
 - One false claim stands: the D6 design's attribution of "the rule shapes first" to IP-R1 (defect 1).
 
 Once that sentence is corrected, the box is closeable. DoD4_1 and DoD4_2 (evidence and verifier) are still owed at the close itself. The observations go to the retrospective.
+
+## Re-check after 6ca81ca (2026-12-02T00:28:08Z)
+
+Scope, set by the coordinator under the frozen brief: whether the D6 design still holds a false claim, and whether the repair adds a new false claim to that file or to the register's section comment.
+
+What I ran:
+- `git diff 742d28f..6ca81ca`. Three files changed: the D6 design (1 line), the register (1 Turtle comment line), and this review (added as written; `cmp` with the working file shows it identical).
+- `git show f5b2b4f`. That commit adds both corrected `rdfs:comment`s on AC4_D8_2 and AC4_D9_2, together with shapes 1.4.0 and release check 1.6.0.
+- Ruling_IP1 and the missionSource of Mission_L5 and Mission_L6 in the register, and Closure_L3's summary in archive 1.2.0.
+- rdflib parse of the register: 20733 triples, no parse error.
+
+What I saw:
+- **D6 design, "Who decides the mission".** The sentence now gives IP-R1 as "carry the open work forward to narrow lineages". It gives "the repair of the rule shapes first" to the closure report. The list follows the five sources of both missionSource values, in their order. Closure_L3's summary contains the quoted phrase, and Ruling_IP1 does not claim it. The quote of Mission_G4 ("laid out as a roadmap of narrow Delivery lineages, … the repair of the rule checks first") matches its statement, with "each with its package" elided by the ellipsis. Defect 1 is repaired. The file's other sentences are unchanged and were checked in item 3.
+- **Register section comment.** It now reads "corrected at analysis, before release, in the same commit as the first build (f5b2b4f) (the framework checks part of what they named)". This is true: f5b2b4f holds both the corrections and the first build. It agrees with the two comments below it. The first observation above is therefore settled.
+- No new false claim is introduced in either file.
+
+**Verdict after 6ca81ca: CLOSEABLE.** Under IP-R13, every story's criterion holds and no false claim stands. DoD4_1 and DoD4_2 (evidence and verifier) remain owed at the close itself. The other observations go to the retrospective.
