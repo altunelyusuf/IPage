@@ -1603,8 +1603,8 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
 # ---- v1.5.0: every member left in a closing box is accounted for, whatever its type (IPR_LEFT; Lineage 4, box 4, story D17; after the ninth review) ----
 # The framework's rule on a box closed uncleaned reads members typed exactly backlog:Story. IPR_LEFT reads every member of the box, so a story typed
 # with a subclass, or a task, defect or spike, left unfinished or set Cancelled at the closing review is refused unless the review flags it for carry-over
-# or a typed partial-scope declaration out-scopes it. IPW_FORM also forbids the register to extend the framework's vocabulary (subclasses or
-# subproperties of its terms), so no local type can step around a rule that reads an exact class.
+# or a partial-scope declaration the Owner decided out-scopes it. IPW_FORM also forbids the register any schema statement (after the eleventh review:
+# no RDFS or OWL axiom at all, subclass, inverse or sameAs included), so no local axiom can step around a rule that reads an exact class or property.
 ipo:DeliveryNothingLeftShape a sh:NodeShape ;
     rdfs:label "A review closing a box of a governed Delivery lineage leaves no member unaccounted for (IPR_LEFT)"@en ;
     sh:targetSubjectsOf backlog:closesIteration ;
@@ -1621,18 +1621,21 @@ ipo:DeliveryNothingLeftShape a sh:NodeShape ;
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
 ipo:FormNoExtensionShape a sh:NodeShape ;
-    rdfs:label "The register does not extend the framework's vocabulary (IPW_FORM)"@en ;
-    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] , [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ] ;
-        sh:select """SELECT DISTINCT ?this WHERE { { ?this rdfs:subClassOf|owl:equivalentClass|rdfs:subPropertyOf|owl:equivalentProperty ?t } UNION { ?t rdfs:subClassOf|owl:equivalentClass|rdfs:subPropertyOf|owl:equivalentProperty ?this }
-            FILTER (STRSTARTS(STR(?t), "http://example.org/backlog#") || STRSTARTS(STR(?this), "http://example.org/backlog#")) }""" ] ;
+    rdfs:label "The register states facts only, never schema: no RDFS or OWL axiom (IPW_FORM)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] , [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT DISTINCT ?this WHERE {
+            { ?this ?p ?o . FILTER (STRSTARTS(STR(?p), "http://www.w3.org/2000/01/rdf-schema#") || STRSTARTS(STR(?p), "http://www.w3.org/2002/07/owl#"))
+              FILTER (?p NOT IN (rdfs:label, rdfs:comment, rdfs:seeAlso, rdfs:isDefinedBy, owl:versionInfo, owl:versionIRI, owl:priorVersion, owl:imports)) }
+            UNION { ?this a ?c . FILTER (STRSTARTS(STR(?c), "http://www.w3.org/2000/01/rdf-schema#") || STRSTARTS(STR(?c), "http://www.w3.org/2002/07/owl#")) FILTER (?c != owl:Ontology) } }""" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPW_FORM: the register declares a subclass, subproperty or equivalent of a backlog-framework term; a local type could step around a framework rule that reads an exact class." ;
+        sh:message "IPW_FORM: the register states facts only; it declares no class, property or axiom (subclass, subproperty, inverse, equivalence, sameAs, property chain, domain, range or the like). A local axiom could make a framework term mean more than the rules read, and the rules read without inference." ;
         sh:select "SELECT $this WHERE { }" ] .
 
 # ---- v1.5.0: the register writes each framework link in the direction the framework's rules read (IPW_FORM; after the tenth review, Y1) ----
-# The vocabulary declares three pairs of inverse properties. The framework's shapes read memberOfContainer, decomposesInto and dependsOn; a link
+# The vocabulary declares four pairs of inverse properties. The framework's shapes read memberOfContainer, decomposesInto and dependsOn; a link
 # written with the inverse (hasMember, partOf, blocks) is the same fact by the vocabulary, but no rule reads it. So the register may not use them.
+# The fourth pair (safeguardedBy, safeguardsAgainst) is read by no rule and used nowhere in the register.
 ipo:FormDirectionShape a sh:NodeShape ;
     rdfs:label "A framework link is written in the direction the framework's rules read (IPW_FORM)"@en ;
     sh:targetSubjectsOf backlog:hasMember, backlog:partOf, backlog:blocks ;
@@ -1640,3 +1643,9 @@ ipo:FormDirectionShape a sh:NodeShape ;
     sh:property [ sh:path backlog:hasMember ; sh:maxCount 0 ; sh:message "IPW_FORM: write membership as memberOfContainer on the member; the framework's rules do not read its inverse hasMember." ] ,
                 [ sh:path backlog:partOf ; sh:maxCount 0 ; sh:message "IPW_FORM: write decomposition as decomposesInto on the whole; the framework's rules do not read its inverse partOf." ] ,
                 [ sh:path backlog:blocks ; sh:maxCount 0 ; sh:message "IPW_FORM: write a dependency as dependsOn on the dependent item; the framework's rules do not read its inverse blocks." ] .
+
+ipo:FormStateShape a sh:NodeShape ;
+    rdfs:label "Anything with a state records exactly one (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasState ;
+    sh:severity sh:Violation ;
+    sh:property [ sh:path backlog:hasState ; sh:maxCount 1 ; sh:message "IPW_FORM: a work item or box records at most one state; IPR_LEFT and IPR_MOVED read it." ] .

@@ -95,3 +95,8 @@ RELEASE CHECK: FAIL
 
 24. **Release check on a copy of the repaired tree**: 79 PASS lines, no FAIL; the probes `D17_hasmember` (IPW_FORM), `D17_cancelledaway` (IPR_MOVED) and `D17_outscope_notowner` (IPR_LEFT) are refused.
 25. **Planted fault in the gate.** Without the direction shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_hasmember`, `RELEASE CHECK: FAIL`.
+
+**After the box's eleventh review (Z1, Z2, its O1, O2).**
+
+26. **Release check on a copy of the repaired tree**: 81 PASS lines, no FAIL, among them the refusals of `D17_localinverse` and `D17_sameas` with `IPW_FORM:`.
+27. **Planted fault in the gate.** Without the facts-only shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_substory`, `... D17_localinverse`, `... D17_sameas`; `RELEASE CHECK: FAIL`.
