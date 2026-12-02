@@ -364,7 +364,7 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this backlog:flagsForCarryOver ?s }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or no planning event, made at or after the review, into a later box: a box of the same lineage, Proposed, Ready or In Progress (not Done, not dissolved), that either records a start after the reviewed box's start or has not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start). Carried-over work is re-ranked and planned into a later sprint." ;
+        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or whose latest planning event, made at or after the review, is not into a later box: a box of the same lineage, Proposed, Ready or In Progress (not Done, not dissolved, closed by no review), that either records a start after the reviewed box's start or has not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start). Carried-over work is re-ranked and planned into a later sprint." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:flagsForCarryOver ?value ; backlog:ceremonyFor ?it ; backlog:heldAt ?t .
@@ -372,6 +372,8 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
                   || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t)
+                      FILTER NOT EXISTS { ?pe9 backlog:plansItem ?value ; backlog:plannedAt ?p9 . FILTER (?p9 > ?pt) }
+                      FILTER NOT EXISTS { ?r9 backlog:closesIteration ?it2 }
                       ?it2 a backlog:Iteration ; backlog:belongsToLineage ?lin ; backlog:hasState ?st2 . FILTER (?st2 IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
                       ?it backlog:iterationStart ?s1 .
                       FILTER ( EXISTS { ?it2 backlog:iterationStart ?s2 . FILTER (?s2 > ?s1) }
@@ -1594,7 +1596,9 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
             $this backlog:closesIteration ?b ; backlog:heldAt ?t .
             ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             ?pe backlog:plansItem ?value ; backlog:plannedInto ?b ; backlog:plannedAt ?p1 . FILTER (?p1 <= ?t)
-            FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t) }
+            FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t)
+                ?o a backlog:Iteration ; backlog:belongsToLineage ?lin ; backlog:hasState ?so . FILTER (?so IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
+                FILTER NOT EXISTS { ?r8 backlog:closesIteration ?o } }
             FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
@@ -1663,3 +1667,15 @@ ipo:FormOneHeaderShape a sh:NodeShape ;
         sh:select """SELECT $this WHERE {
             { $this a ?c . FILTER (?c != owl:Ontology) }
             UNION { ?other a owl:Ontology . FILTER (?other != $this) } }""" ] .
+
+# ---- v1.5.0: after the fourteenth review (E2; its E1 is repaired in check 5, which matches the bridge's lines to records) ----
+ipo:FormClosedBoxShape a sh:NodeShape ;
+    rdfs:label "A box a review closes records Done, or Cancelled by a dissolution (IPW_FORM)"@en ;
+    sh:targetObjectsOf backlog:closesIteration ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPW_FORM: a review closes this box, but the box does not record Done (or Cancelled with a dissolution behind it), so a rule reading its state would take it for open." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            FILTER NOT EXISTS { $this backlog:hasState backlog:Done }
+            FILTER NOT EXISTS { $this backlog:hasState backlog:Cancelled . ?dz backlog:dissolvesContainer $this } }""" ] .

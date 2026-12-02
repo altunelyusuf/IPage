@@ -27,3 +27,5 @@ A missing probe fails the step. The register itself passes these rules in check 
 
 
 **After the eighth review (W2, W3).** IPW_FORM requires an evidence record to be named by an IRI (`probe_D16_blankevidence`, refused), since check 5 matches item evidence by name and a blank node's name changes at every read. Check 5's history exemption now reads only the release check's own recorders, activities ending in `_Changes`, `_Validate` or `_Outside`, so the sentence above on "a recorded ControlRun of the release check" holds.
+
+**After the fourteenth review (E1).** Check 5 matches the bridge's lines to records by local name. It now counts as a failure any evidence record or recorded fact whose local name is empty, not a plain token, or shared with another, and gives no exemption to a line under such a name (`probe_D16_emptyname`, run through check 5's reader). So the history exemption cannot be borrowed by a name, and it is given only to the release check's own facts, never to an item's evidence.

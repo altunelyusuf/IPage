@@ -109,3 +109,8 @@ RELEASE CHECK: FAIL
 **After the box's thirteenth review (B1, its O3, O4).**
 
 30. **Release check on a copy of the repaired tree**: 84 PASS lines, no FAIL, among them `IPage's rule IPW_FORM refuses the planted probe D17_secondheader`. The one-header rule reads lineage registers only (graphs with a backlog lineage), so the page ontology, checked with its T-box merged in, is not held to it.
+
+**After the box's fourteenth review (E1, E2, E3, its O2, O3, O4).**
+
+31. **Release check on a copy of the repaired tree**: 88 PASS lines, no FAIL, among them the refusals of `D17_closedopen` (IPW_FORM), `D17_planback` (IPR_CARRY), `D17_moveother` (IPR_MOVED), and `check 5 counts the planted probe D16_emptyname as a failure`.
+32. **Planted faults in the gate.** Without the closed-box shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_closedopen`. Without check 5's name safety: `FAIL check 5 counts the planted probe D16_emptyname as a failure`. `RELEASE CHECK: FAIL` each time.

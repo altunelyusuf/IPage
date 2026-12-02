@@ -76,7 +76,7 @@ Checks, in order:
      closed box of a governed Delivery lineage needs a review that records it closes the box (IPR_NOREVIEW; probe_D17_noclose), an evidence
      record must be named by an IRI (IPW_FORM; probe_D16_blankevidence), and check 5's history exemption reads only the release check's own
      recorders (activities ending in _Changes, _Validate or _Outside). And a story still planned into a box when the review closing it is
-     held, neither Done nor Cancelled, must be a member flagged for carry-over: it may not be moved to another box by membership alone
+     held, neither Done nor Cancelled, must be flagged by the closing review for carry-over (or out-scoped by the Owner): it may not be moved to another box by membership alone
      (IPR_MOVED; probe_D17_silentmove refused, probe_D17_replannedbefore_ok, re-planned by a planning event before the review, accepted).
      After the ninth review: a review closing a governed box leaves no member of any type that is not Done, not flagged for carry-over and
      not out-scoped by a typed partial-scope declaration (IPR_LEFT; probe_D17_substory, a member of a locally declared subclass of Story set
@@ -91,7 +91,11 @@ Checks, in order:
      its version and an import, and it imports only the framework's vocabulary (IPW_FORM, as completed after the twelfth review;
      probe_D17_localinverse, a local inverse of memberOfContainer, probe_D17_sameas, a second name for a box, probe_D17_importaxiom, an
      import of another file, and probe_D17_headeronnode, header properties on a record, refused); and anything with a state records
-     exactly one (IPW_FORM).
+     exactly one (IPW_FORM). After the fourteenth review: check 5 counts as a failure any evidence record or fact whose local name is
+     empty, not a plain token, or shared, and gives no exemption under such a name (probe_D16_emptyname); a box a review closes records
+     Done, or Cancelled by a dissolution (IPW_FORM; probe_D17_closedopen); IPR_CARRY reads the item's latest planning event, into a box no
+     review closes (probe_D17_planback); and IPR_MOVED exempts only a re-plan before the review into a box of the same lineage, open and
+     closed by no review (probe_D17_moveother). IPR_MOVED requires the closing review's flag for carry-over, not membership.
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -311,13 +315,27 @@ def main(write):
                 fact[name] = ("outside" if act.endswith("_Outside") else "other", G.value(e, _r.URIRef(Bv + "hasArtifactSHA256")) is not None,
                               latest.get(act, (None, None))[1] == run)
                 fact_act[name] = "changes" if act.endswith("_Changes") else ("validate" if act.endswith("_Validate") else "outside")
+            # Names (fourteenth review, E1): the bridge prints each record by its local name, and these lines are matched by that name. A record
+            # whose local name is empty or not a plain token, or a local name two records share, cannot be matched safely: each such record is a
+            # failure, and no line under such a name gets an exemption.
+            ev_nodes = set(G.objects(None, _r.URIRef(Bv + "hasEvidence"))) | set(G.subjects(_r.URIRef(Bv + "attestsCriterion"), None)) | \
+                       set(G.subjects(_r.URIRef(Bv + "hasArtifactPath"), None)) | set(G.subjects(_r.URIRef(Bv + "hasTestSpec"), None)) | \
+                       set(G.subjects(_r.URIRef(Bv + "hasReviewRecordRef"), None)) | set(G.subjects(_r.URIRef(PV + "wasGeneratedBy"), None))
+            by_name = {}
+            for e in ev_nodes: by_name.setdefault(re.split(r"[#/]", str(e))[-1], set()).add(e)
+            unsafe = {n for n, es in by_name.items() if len(es) > 1 or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]*", n)}
+            bad_names = ["UNVERIF. %s: evidence named by an empty, unplain or shared local name (%d record(s)); the bridge's lines cannot be matched to it" % (n or "<empty>", len(by_name[n])) for n in sorted(unsafe)]
             ev_hash = {}
             for e in set(G.objects(None, _r.URIRef(Bv + "hasEvidence"))) | set(G.subjects(_r.URIRef(Bv + "attestsCriterion"), None)):
                 h = G.value(e, _r.URIRef(Bv + "hasArtifactSHA256"))
                 if h is not None: ev_hash[str(e).split("#")[-1]] = str(h)
             mrows = mrows_of(fact)
-            out = {"bad": [], "reports": 0, "deletions": 0, "verified": 0, "history": 0, "superseded": 0}
+            out = {"bad": list(bad_names), "reports": 0, "deletions": 0, "verified": 0, "history": 0, "superseded": 0}
             for name, l in rows.items():
+                if name in unsafe or name not in by_name:
+                    if not l.startswith("VERIFIED"): out["bad"].append(l)
+                    else: out["verified"] += 1
+                    continue
                 kind, hashed, current = fact.get(name, (None, None, None))
                 if kind == "outside":
                     l = mrows.get(name, l)
@@ -496,7 +514,7 @@ def main(write):
                        ("D17_substory", "IPR_LEFT"), ("D17_substory", "IPW_FORM"), ("D17_leftdefect", "IPR_LEFT"),
                        ("D17_hasmember", "IPW_FORM"), ("D17_cancelledaway", "IPR_MOVED"), ("D17_outscope_notowner", "IPR_LEFT"),
                        ("D17_localinverse", "IPW_FORM"), ("D17_sameas", "IPW_FORM"), ("D17_importaxiom", "IPW_FORM"), ("D17_headeronnode", "IPW_FORM"),
-                       ("D17_secondheader", "IPW_FORM")):
+                       ("D17_secondheader", "IPW_FORM"), ("D17_closedopen", "IPW_FORM"), ("D17_planback", "IPR_CARRY"), ("D17_moveother", "IPR_MOVED")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
@@ -506,13 +524,13 @@ def main(write):
         if p is None: check("IPage's rule %s accepts the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
         check("IPage's rule %s accepts the planted probe %s" % (code, name), (code + ":") not in text)
-    for name, want in (("D16_testartifact", "bad"), ("D16_borrowrun", "bad"), ("D16_borrowname", "bad"), ("D16_replaced", "bad"), ("D16_history_ok", "history")):
+    for name, want in (("D16_testartifact", "bad"), ("D16_borrowrun", "bad"), ("D16_borrowname", "bad"), ("D16_replaced", "bad"), ("D16_emptyname", "bad"), ("D16_history_ok", "history")):
         p = probe(name)
         what = "check 5 counts the planted probe %s as %s" % (name, "a failure" if want == "bad" else "history")
         if p is None or not fw: check(what, False, "probe or framework missing"); continue
         pg = _r.Graph(); pg.parse(p, format="turtle")
         c = classify(pg, bridge(ROOT, p), lambda fact: {})
-        check(what, any(("hash mismatch" in l or "not found" in l) for l in c["bad"]) if want == "bad" else (c["history"] == 1 and not c["bad"]))
+        check(what, any(("hash mismatch" in l or "not found" in l or "cannot be matched" in l) for l in c["bad"]) if want == "bad" else (c["history"] == 1 and not c["bad"]))
     p = probe("D16_dualkind")
     if p is None or not fw: check("check 5 keeps the unverified line of evidence of two kinds (probe D16_dualkind)", False, "probe or framework missing")
     else:
