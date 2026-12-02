@@ -1588,7 +1588,7 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
     sh:targetSubjectsOf backlog:closesIteration ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_MOVED: this review closes a box of a Delivery lineage governed by a governance lineage, and a story still planned into that box when the review was held is not Done, not a member flagged for carry-over, and not out-scoped by the Owner's partial-scope declaration: unfinished work, cancelled work included, left the sprint without being carried over, re-ranked and re-planned." ;
+        sh:message "IPR_MOVED: this review closes a box of a Delivery lineage governed by a governance lineage, and a story still planned into that box when the review was held is not Done, not flagged by this review for carry-over (IPR_CARRY then holds it), and not out-scoped by the Owner's partial-scope declaration: unfinished work, cancelled work included, left the sprint without being carried over, re-ranked and re-planned." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:closesIteration ?b ; backlog:heldAt ?t .
@@ -1651,3 +1651,15 @@ ipo:FormStateShape a sh:NodeShape ;
     sh:targetSubjectsOf backlog:hasState ;
     sh:severity sh:Violation ;
     sh:property [ sh:path backlog:hasState ; sh:maxCount 1 ; sh:message "IPW_FORM: a work item or box records at most one state; IPR_LEFT and IPR_MOVED read it." ] .
+
+ipo:FormOneHeaderShape a sh:NodeShape ;
+    rdfs:label "The register has exactly one ontology header, typed nothing else (IPW_FORM)"@en ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] , [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select "SELECT ?this WHERE { ?this a owl:Ontology . FILTER EXISTS { ?l a backlog:Lineage } }" ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPW_FORM: the register has exactly one ontology header, and that node is typed owl:Ontology only; this node is a second header or a record typed as one." ;
+        sh:prefixes [ sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this WHERE {
+            { $this a ?c . FILTER (?c != owl:Ontology) }
+            UNION { ?other a owl:Ontology . FILTER (?other != $this) } }""" ] .

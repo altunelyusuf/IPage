@@ -105,3 +105,7 @@ RELEASE CHECK: FAIL
 
 28. **Release check on a copy of the repaired tree**: 83 PASS lines, no FAIL; the probes `D17_importaxiom` and `D17_headeronnode` are refused with `IPW_FORM:`.
 29. **Planted fault in the gate.** With any import allowed: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_importaxiom`, `RELEASE CHECK: FAIL`.
+
+**After the box's thirteenth review (B1, its O3, O4).**
+
+30. **Release check on a copy of the repaired tree**: 84 PASS lines, no FAIL, among them `IPage's rule IPW_FORM refuses the planted probe D17_secondheader`. The one-header rule reads lineage registers only (graphs with a backlog lineage), so the page ontology, checked with its T-box merged in, is not held to it.
