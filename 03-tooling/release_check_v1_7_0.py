@@ -69,8 +69,14 @@ Checks, in order:
      probe_D17_nostatebox. IPR_CARRY reads every node that flags carry-over, and its later box must be typed a box.
      After the seventh review: IPW_FORM also requires every node using a backlog-framework property to be typed with the property's declared
      domain or a subclass (shapes generated from the framework's vocabulary, 755 properties; the 15 the register itself uses outside their
-     domain are left out and reported to the framework), so an untyped node cannot out-scope a member or dissolve a box; it refuses
-     probe_D17_untypedoutscope and probe_D17_untypeddissolve.
+     domain are left out and reported to the framework; of the vocabulary's 841 properties, 86 are not covered this way, 58 of them with a
+     union domain or none, such as hasState and hasPriorityScore, which the shapes above target by property), so an untyped node cannot
+     out-scope a member or dissolve a box; it refuses probe_D17_untypedoutscope and probe_D17_untypeddissolve. After the eighth review: a
+     closed box of a governed Delivery lineage needs a review that records it closes the box (IPR_NOREVIEW; probe_D17_noclose), an evidence
+     record must be named by an IRI (IPW_FORM; probe_D16_blankevidence), and check 5's history exemption reads only the release check's own
+     recorders (activities ending in _Changes, _Validate or _Outside). And a story still planned into a box when the review closing it is
+     held, neither Done nor Cancelled, must be a member flagged for carry-over: it may not be moved to another box by membership alone
+     (IPR_MOVED; probe_D17_silentmove refused, probe_D17_replannedbefore_ok, re-planned by a planning event before the review, accepted).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -285,8 +291,8 @@ def main(write):
                 if act not in latest or t > latest[act][0]: latest[act] = (t, run)
             for e, run in G.subject_objects(_r.URIRef(PV + "wasGeneratedBy")):
                 name = str(e).split("#")[-1]
-                if run not in runs or name in item_ev: continue
                 act = str(G.value(run, _r.URIRef(Bv + "runOfActivity")) or "")
+                if run not in runs or name in item_ev or not act.endswith(("_Changes", "_Validate", "_Outside")): continue   # only the release check's own recorders (eighth review, W3)
                 fact[name] = ("outside" if act.endswith("_Outside") else "other", G.value(e, _r.URIRef(Bv + "hasArtifactSHA256")) is not None,
                               latest.get(act, (None, None))[1] == run)
                 fact_act[name] = "changes" if act.endswith("_Changes") else ("validate" if act.endswith("_Validate") else "outside")
@@ -470,12 +476,13 @@ def main(write):
                        ("D17_carry_otherlineage", "IPR_CARRY"), ("D17_carry_intocancelled", "IPR_CARRY"), ("D17_carry_plannedbefore", "IPR_CARRY"),
                        ("D16_twopaths", "IPW_FORM"), ("D17_closesother", "IPW_FORM"), ("D17_twostart", "IPW_FORM"), ("D17_heldbefore", "IPW_FORM"),
                        ("D17_stringtime", "IPW_FORM"), ("D17_untypedreview", "IPW_FORM"), ("D17_wsjfscore", "IPW_FORM"), ("D17_untypedscore", "IPW_FORM"),
-                       ("D17_nostatebox", "IPW_FORM"), ("D17_untypedoutscope", "IPW_FORM"), ("D17_untypeddissolve", "IPW_FORM")):
+                       ("D17_nostatebox", "IPW_FORM"), ("D17_untypedoutscope", "IPW_FORM"), ("D17_untypeddissolve", "IPW_FORM"),
+                       ("D17_noclose", "IPR_NOREVIEW"), ("D16_blankevidence", "IPW_FORM"), ("D17_silentmove", "IPR_MOVED")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
         check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
-    for name, code in (("D17_carry_ok", "IPR_CARRY"), ("D17_carry_ok_started", "IPR_CARRY"), ("D16_hashed_ok", "IPD_EVIDENCE")):
+    for name, code in (("D17_carry_ok", "IPR_CARRY"), ("D17_carry_ok_started", "IPR_CARRY"), ("D16_hashed_ok", "IPD_EVIDENCE"), ("D17_replannedbefore_ok", "IPR_MOVED")):
         p = probe(name)
         if p is None: check("IPage's rule %s accepts the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)

@@ -24,3 +24,6 @@ A missing probe fails the step. The register itself passes these rules in check 
 
 
 **After the sixth review (U1, U3, U5).** IPW_FORM now finds its records by every property the framework reads on them, not by class alone: an evidence record is any object of hasEvidence or subject of attestsCriterion or of a path, hash, spec or review-record property.
+
+
+**After the eighth review (W2, W3).** IPW_FORM requires an evidence record to be named by an IRI (`probe_D16_blankevidence`, refused), since check 5 matches item evidence by name and a blank node's name changes at every read. Check 5's history exemption now reads only the release check's own recorders, activities ending in `_Changes`, `_Validate` or `_Outside`, so the sentence above on "a recorded ControlRun of the release check" holds.

@@ -71,3 +71,8 @@ RELEASE CHECK: FAIL
 14. **Release check on a copy of the repaired tree** (`--write-manifest`): 62 PASS lines, no FAIL, among them `IPage's rule IPW_FORM refuses the planted probe D16_twopaths` and `check 5 counts the planted probe D16_replaced as a failure`. Check 5's counts on the register are unchanged (5 files replaced by a newer version, each in git history).
 15. **The fifth review's copies replayed on the repaired tree.** p1d (one record naming two files, the second changed): `FAIL the register holds under IPage's own shapes` (IPW_FORM). p2d (a record naming a versioned file that never existed): `FAIL every recorded verification is checked by the framework's evidence bridge -- UNVERIF. RV5_P2: artifact not found`. Its plant a_p1 in the live register: refused with `IPW_FORM:`.
 16. **Planted faults in the gate.** Without the one-path limit: `FAIL IPage's rule IPW_FORM refuses the planted probe D16_twopaths`. With the git-history condition removed: `FAIL check 5 counts the planted probe D16_replaced as a failure`; `RELEASE CHECK: FAIL` each time.
+
+**After the box's eighth review (W2, W3).**
+
+17. **Release check on a copy of the repaired tree** (`--write-manifest`): 72 PASS lines, no FAIL, among them `IPage's rule IPW_FORM refuses the planted probe D16_blankevidence`. Check 5's counts on the register are unchanged.
+18. **Planted fault in the gate.** Without the IRI requirement: `FAIL IPage's rule IPW_FORM refuses the planted probe D16_blankevidence`, `RELEASE CHECK: FAIL`.

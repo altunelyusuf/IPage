@@ -350,12 +350,12 @@ ipo:DeliveryBoxReviewedShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this a backlog:Iteration ; backlog:hasState backlog:Done }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_NOREVIEW: this box of a Delivery lineage governed by a governance lineage is closed and no sprint review names it. Every sprint ends with a review that names its unfinished work." ;
+        sh:message "IPR_NOREVIEW: this box of a Delivery lineage governed by a governance lineage is closed and no sprint review records that it closes it (ceremonyFor and closesIteration this box), so the framework's rule on a box closed uncleaned cannot read it. Every sprint ends with a review that closes it and names its unfinished work." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this WHERE {
             $this backlog:belongsToLineage ?lin .
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
-            FILTER NOT EXISTS { ?rv a backlog:SprintReviewCeremony ; backlog:ceremonyFor $this }
+            FILTER NOT EXISTS { ?rv a backlog:SprintReviewCeremony ; backlog:ceremonyFor $this ; backlog:closesIteration $this }
         }""" ] .
 
 ipo:DeliveryCarryOverShape a sh:NodeShape ;
@@ -453,9 +453,11 @@ ipo:FormScoreShape a sh:NodeShape ;
     sh:targetClass backlog:PriorityScore ; sh:targetObjectsOf backlog:hasPriorityScore ; sh:targetSubjectsOf backlog:scoredAt ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:scoredAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a score is made at most at one xsd:dateTime." ] .
 ipo:FormEvidenceShape a sh:NodeShape ;
-    rdfs:label "An evidence record names at most one file and one hash (IPW_FORM)"@en ;
+    rdfs:label "An evidence record is named by an IRI and names at most one file and one hash (IPW_FORM)"@en ;
+    sh:message "IPW_FORM: an evidence record must be named by an IRI, so the gate can match it to the item it proves (a blank node's name changes at every read)." ;
     sh:targetClass backlog:Evidence, backlog:ArtifactEvidence, backlog:TestEvidence, backlog:ReviewEvidence, backlog:ReleaseEvidence ;
     sh:targetObjectsOf backlog:hasEvidence ;
+    sh:nodeKind sh:IRI ;
     sh:targetSubjectsOf backlog:attestsCriterion, backlog:hasArtifactPath, backlog:hasArtifactSHA256, backlog:hasTestSpec, backlog:hasReviewRecordRef ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:hasArtifactPath ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record names at most one artifact path; the evidence bridge compares only one." ] ,
                 [ sh:path backlog:hasArtifactSHA256 ; sh:maxCount 1 ; sh:message "IPW_FORM: an evidence record carries at most one hash." ] ,
@@ -467,7 +469,8 @@ ipo:FormEvidenceShape a sh:NodeShape ;
 # flagsForCarryOver, outScopes, dissolvesContainer), while its own guarding rules find those records by class, so an untyped node could end a box
 # unguarded. These shapes are generated from the framework's vocabulary (backlog_tbox_v1_187_0.ttl): for each declared domain, every subject of a
 # property with that domain is typed that class or one of its subclasses. Left out: the 15 properties the register itself uses outside
-# their declared domain, as the framework's own tools write them (approvedBy, archivalTrigger, archiveFile, archivedAt, belongsToLineage, hasLineageRole, hasLineageStatus, hasPackageVersion, hasRationale, integrityLevel, lineageArchived, overseenBy, retractsOutput, satisfiedByArtifact, verifiedBy); reported to the framework.
+# their declared domain, as the framework's own tools write them; properties with a union domain or none (86 of the vocabulary's 841 are not
+# covered) are left to the shapes above that target them by property (approvedBy, archivalTrigger, archiveFile, archivedAt, belongsToLineage, hasLineageRole, hasLineageStatus, hasPackageVersion, hasRationale, integrityLevel, lineageArchived, overseenBy, retractsOutput, satisfiedByArtifact, verifiedBy); reported to the framework.
 ipo:FormDomain_AcceptanceCriterion a sh:NodeShape ;
     rdfs:label "A node using a property whose domain is AcceptanceCriterion is typed AcceptanceCriterion (IPW_FORM)"@en ;
     sh:targetSubjectsOf backlog:coveredByCase, backlog:hasGherkinText, backlog:measuredWithTool, backlog:measuredWithVersion ;
@@ -1578,3 +1581,20 @@ ipo:FormDomain_Workflow a sh:NodeShape ;
     sh:severity sh:Violation ;
     sh:class backlog:Workflow ;
     sh:message "IPW_FORM: this node uses a backlog-framework property whose declared domain is Workflow, and is not typed Workflow or one of its subclasses, so the framework's rules that find such records by class would not see it." .
+
+# ---- v1.5.0: unfinished work does not leave a closed box silently (IPR_MOVED; Lineage 4, box 4, story D17; after the eighth review, its O1) ----
+ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
+    rdfs:label "Unfinished work planned into a box when its review closes it is a member flagged for carry-over, not moved away silently (IPR_MOVED)"@en ;
+    sh:targetSubjectsOf backlog:closesIteration ;
+    sh:severity sh:Violation ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "IPR_MOVED: this review closes a box of a Delivery lineage governed by a governance lineage, and a story still planned into that box when the review was held is neither Done, nor Cancelled, nor a member flagged for carry-over: unfinished work left the sprint without being carried over, re-ranked and re-planned." ;
+        sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
+        sh:select """SELECT $this ?value WHERE {
+            $this backlog:closesIteration ?b ; backlog:heldAt ?t .
+            ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
+            ?pe backlog:plansItem ?value ; backlog:plannedInto ?b ; backlog:plannedAt ?p1 . FILTER (?p1 <= ?t)
+            FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t) }
+            FILTER NOT EXISTS { ?value backlog:hasState ?sv . FILTER (?sv IN (backlog:Done, backlog:Cancelled)) }
+            FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
+        }""" ] .
