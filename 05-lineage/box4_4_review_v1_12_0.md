@@ -181,3 +181,47 @@ Control `d17ctl` (Q13C2 re-scored and re-planned into Q13B) gives only the contr
 **NOT CLOSEABLE.** Under IP-R13 every story's criterion holds (AC4_D10_3, AC4_D16_2, AC4_D17_2), but the false claims of B1 stand: the check 12 description and the D17_2 design.
 
 Finished 2026-12-02T20:28:27Z
+
+## Re-check at 49d809f
+
+**Started:** 2026-12-02T20:36:31Z. **Reviewer:** the same, Claude Opus 5.5 (claude-opus-5-5). **Scope:** only the repair of B1, O3 and O4 in `git diff deb24df..49d809f`. **Scratch:** `/tmp/rv13_1FOf`. My script `ip.py` now reads IPage's shapes from the clean clone of 49d809f.
+
+**1. Is B1 repaired as a class?** Yes. I ran IPage's shapes on the live register (49d809f) + `base.ttl` + each plant:
+
+| Plant | Result |
+|---|---|
+| live register alone | `conforms True []` |
+| `ontrec` (box Q13A also typed owl:Ontology, carrying the version and an import) | `('Q13A','IPW_FORM')` and the real header `IPW_FORM` |
+| `ontrec2` (a second header with version 0.1.0) | `('Q13Hdr2','IPW_FORM')` and the real header `IPW_FORM` |
+| `oh_only` (a node typed only owl:Ontology, with a state and a lineage) | `('Q13S9','IPW_FORM')` (and `IPD_EVIDENCE`) |
+| `oh_bnode` (a blank-node header importing the vocabulary) | the blank node `IPW_FORM` |
+| `oh_headerextra` (the real header also typed prov:Entity) | the real header `IPW_FORM` |
+| probe `probe_D17_secondheader` alone | `('Box1','IPW_FORM')` and its header `IPW_FORM` |
+
+The shape `ipo:FormOneHeaderShape` refuses every node typed owl:Ontology when another one exists or when it has any other type. The plant that got through at deb24df now fails.
+
+**2. Are the sentences the repair touched true?** All true today:
+- **The IPR_MOVED message and the D17_2 analysis row** ("flagged by this review / by the closing review for carry-over (IPR_CARRY then holds it)") match the query, which reads `$this backlog:flagsForCarryOver ?value`.
+- **The D16_2 analysis sentence on a replaced file** ("the gate proves what the named file was, not that the newer file is unchanged") matches `in_history` in check 5.
+- **The D17_2 design and check 12's description** ("the only node typed owl:Ontology and typed nothing else") match the shape. The shape's target is limited to graphs that hold a `backlog:Lineage`.
+- **D17_2 verification §30** ("84 PASS lines, no FAIL"; "the page ontology … is not held to it") is true.
+  - My run gives 84 PASS.
+  - `01-ontologies/*.ttl` holds no `backlog:Lineage`, and its T-box and A-box carry one owl:Ontology header each.
+  - `PASS the ontology conforms to its shapes`.
+
+**3. Release check on a clean clone of 49d809f** (`/tmp/rv13_1FOf/clean2`, 8 IPage-v* tags copied in):
+- Command: `ONTOLOGIES_ROOT=/home/claude/ontologies python3 03-tooling/release_check_v1_7_0.py --write-manifest`.
+- 3 min 45 s, exit 0; **84 PASS lines, no FAIL**; `RELEASE CHECK: PASS`.
+- Among them: `PASS IPage's rule IPW_FORM refuses the planted probe D17_secondheader` and `PASS the register holds under IPage's own shapes`. Check 5's counts are unchanged (3571 / 52 / 26 / 190 / 5).
+- Afterwards `git status` shows ` M MANIFEST_SHA256.txt`, as in O1.
+
+**New observation**
+- **O6.** The shape's label says "exactly one ontology header", but it refuses only a second header or an extra type, never a missing one.
+  - Evidence: on a copy of the register with its header removed, IPage's shapes give `conforms True []`.
+  - No sentence in the nine artifacts or in check 12's description claims that a header must exist ("its one ontology header … the only such node"), so this is not a false claim of the artifacts. A `sh:minCount`-style check, or a label that reads "at most one", would make the label exact.
+
+**Verdict after the re-check:** B1 is repaired, and so are O3 and O4. Every story's criterion holds (unchanged since my review), and no false claim stands in the artifacts I judged.
+
+**CLOSEABLE.**
+
+Finished 2026-12-02T20:42:46Z
