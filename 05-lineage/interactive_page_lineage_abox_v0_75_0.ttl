@@ -12334,3 +12334,15 @@ pcl:MA5_1 a backlog:MissionAmendment ;
     backlog:amendmentRuling pcl:Ruling_IP18 ;
     backlog:amendsMission pcl:Mission_L5 .
 pcl:Mission_L5 prov:wasDerivedFrom pcl:Story3_S12 .
+
+<http://example.org/rdodi/page-conditions-lineage#AsIs_1> a backlog:AsIsAssessment ; backlog:assessesLineage <http://example.org/rdodi/page-conditions-lineage#Lineage06> ;
+    backlog:assessedAt "2026-12-02T00:45:17Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
+    backlog:hasFitGapStatement "As-is on 2026-12-02: Lineage 6 is at Opened, queued second behind Lineage 5 by story D6 of Lineage 4; it holds its mission and its opening block only, and no stage output, item, box or record of work. Fit: nothing was built under it. Gap: its mission (every IPage release re-runs its measurements from a fresh clone and gets the figures recorded for that release, Lineage 3's story S12) is not achieved." ;
+    backlog:hasImpactStatement "Cancelling it loses nothing built. Its mission is not dropped: under ruling IP-R18 it joins the mission of Lineage 5 by the amendment MA5_1, so the work of Lineage 3's story S12 is carried by Lineage 5, governed by Lineage 4. The queue of production lineages under Lineage 4 becomes one lineage; the queue-order rule and the roadmap objective still hold (Lineage 5 is at Opened with its mission)." .
+pcl:Appr_Lineage06_Lineage_2 a backlog:StepApproval ; backlog:approvesItem pcl:Lineage06 ; backlog:approvalOnControlLevel backlog:CL_Lineage ;
+    backlog:approvedByControl "backlog_lineage_steps assess: the focused check of the records of the step, and the check of the lineage" ; backlog:coversContentDigest "4a032b06bda2eae3c463d23536fd7f3995a956a5e23c3d1018a4a64f5603e2fb" ; backlog:approvedAt "2026-12-02T00:45:32Z"^^xsd:dateTime .
+pcl:Refused_Lineage06_20261202T004551Z a backlog:RefusedStep ; backlog:refusalConcernsItem pcl:Lineage06 ; backlog:caughtAtControlLevel backlog:CL_Lineage ; backlog:refusedAt "2026-12-02T00:45:51Z"^^xsd:dateTime ;
+    backlog:refusedInStep "backlog_lineage_steps close" ; backlog:belongsToLineage pcl:Lineage06 ;
+    backlog:refusedByRule "Lineage06: RNP_LINEAGE_NOPKG: this lineage adopts RS_PackagesRequired and is In progress, yet it has no package. Even the simplest lineage has at least one package: the one that delivers all of its deliverables." ,
+        "Mission_L6: L2: no goal advances this mission, so nothing in the register is accountable to it." ,
+        "Closure_1: L1: a closure report must report on at least one real objective; a dashboard with no measures is a summary, not a dashboard." .
