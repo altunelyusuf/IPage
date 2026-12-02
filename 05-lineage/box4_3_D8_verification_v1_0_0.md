@@ -17,7 +17,7 @@ PASS the framework's rule on concurrent lineages refuses the planted probe D8_tw
 RELEASE CHECK: PASS
 ```
 
-All 25 check lines printed PASS.
+All 25 check lines printed PASS at that commit. At commit b03731b, after IPage's planning rules for story D9 were added, all 28 printed PASS, these three included.
 
 ## 2. Planted fault: the live queue run out of order
 

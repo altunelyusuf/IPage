@@ -345,7 +345,7 @@ def main(write):
         ok, _, text = pyshacl.validate(dg, shacl_graph=sg, advanced=True)
         return ok, text
     ok, text = ipage_shapes(reg)
-    check("the register holds under IPage's own shapes (queue order)", ok, "" if ok else text.strip()[-200:])
+    check("the register holds under IPage's own shapes (its lineage rules)", ok, "" if ok else text.strip()[-200:])
     def probe(name):
         ps = sorted(glob.glob(os.path.join(ROOT, "05-lineage", "probes", "probe_%s_v*.ttl" % name)), key=vk)
         return ps[-1] if ps else None
