@@ -81,7 +81,11 @@ Checks, in order:
      After the ninth review: a review closing a governed box leaves no member of any type that is not Done, not flagged for carry-over and
      not out-scoped by a typed partial-scope declaration (IPR_LEFT; probe_D17_substory, a member of a locally declared subclass of Story set
      Cancelled, and probe_D17_leftdefect, a defect set Cancelled, refused; probe_D17_left_ok accepted), and the register may not declare a
-     subclass, subproperty or equivalent of a framework term (IPW_FORM; probe_D17_substory).
+     subclass, subproperty or equivalent of a framework term (IPW_FORM; probe_D17_substory). After the tenth review: the register writes
+     each framework link in the direction the framework's rules read, never the inverse hasMember, partOf or blocks (IPW_FORM;
+     probe_D17_hasmember); work planned into a closing box may leave it only Done, flagged for carry-over, or out-scoped by the Owner, so
+     work cancelled away is refused (IPR_MOVED; probe_D17_cancelledaway); and an out-scoping counts only when the Owner decided it
+     (IPR_LEFT and IPR_MOVED; probe_D17_outscope_notowner).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -483,7 +487,8 @@ def main(write):
                        ("D17_stringtime", "IPW_FORM"), ("D17_untypedreview", "IPW_FORM"), ("D17_wsjfscore", "IPW_FORM"), ("D17_untypedscore", "IPW_FORM"),
                        ("D17_nostatebox", "IPW_FORM"), ("D17_untypedoutscope", "IPW_FORM"), ("D17_untypeddissolve", "IPW_FORM"),
                        ("D17_noclose", "IPR_NOREVIEW"), ("D16_blankevidence", "IPW_FORM"), ("D17_silentmove", "IPR_MOVED"),
-                       ("D17_substory", "IPR_LEFT"), ("D17_substory", "IPW_FORM"), ("D17_leftdefect", "IPR_LEFT")):
+                       ("D17_substory", "IPR_LEFT"), ("D17_substory", "IPW_FORM"), ("D17_leftdefect", "IPR_LEFT"),
+                       ("D17_hasmember", "IPW_FORM"), ("D17_cancelledaway", "IPR_MOVED"), ("D17_outscope_notowner", "IPR_LEFT")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)

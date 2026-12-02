@@ -1,0 +1,11 @@
+# Probe of story D17 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's tenth review: a story planned into the box before its review, set Cancelled and a member of no box (its O1). IPage's rule IPR_MOVED must refuse it.
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:Box1 a backlog:Iteration ; rdfs:label "Probe box" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Done ; backlog:iterationStart "2026-12-02T08:00:00Z"^^xsd:dateTime .
+pr:Rev1 a backlog:SprintReviewCeremony ; backlog:ceremonyFor pr:Box1 ; backlog:closesIteration pr:Box1 ; backlog:heldAt "2026-12-02T12:00:00Z"^^xsd:dateTime .
+pr:S1 a backlog:Story ; rdfs:label "Probe story, cancelled away" ; backlog:belongsToLineage pr:L5 ; backlog:hasState backlog:Cancelled .
+pr:Pe1 a backlog:PlanningEvent ; backlog:plansItem pr:S1 ; backlog:plannedInto pr:Box1 ; backlog:plannedAt "2026-12-02T08:00:00Z"^^xsd:dateTime .

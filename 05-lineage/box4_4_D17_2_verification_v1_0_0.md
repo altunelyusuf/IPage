@@ -90,3 +90,8 @@ RELEASE CHECK: FAIL
 21. **Release check on a copy of the repaired tree**: 76 PASS lines, no FAIL, among them `IPage's rule IPR_LEFT refuses the planted probe D17_substory`, the same for `D17_leftdefect`, `IPage's rule IPW_FORM refuses the planted probe D17_substory`, and `IPage's rule IPR_LEFT accepts the planted probe D17_left_ok`.
 22. **The ninth review's plants on its own base in the live register.** e_substory: refused with `IPR_LEFT:` and `IPW_FORM:`; e_defect, e_ctl, b_cancel: refused with `IPR_LEFT:`.
 23. **Planted faults in the gate.** Without IPR_LEFT: `FAIL ... IPR_LEFT refuses the planted probe D17_substory` and `... D17_leftdefect`. Without the no-extension shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_substory`. `RELEASE CHECK: FAIL` each time.
+
+**After the box's tenth review (Y1, its O1, O2).**
+
+24. **Release check on a copy of the repaired tree**: 79 PASS lines, no FAIL; the probes `D17_hasmember` (IPW_FORM), `D17_cancelledaway` (IPR_MOVED) and `D17_outscope_notowner` (IPR_LEFT) are refused.
+25. **Planted fault in the gate.** Without the direction shape: `FAIL IPage's rule IPW_FORM refuses the planted probe D17_hasmember`, `RELEASE CHECK: FAIL`.

@@ -2,7 +2,7 @@
 
 IPage, Lineage 4, box 4, design task of the story "The release gate refuses a sprint with no review, or unfinished work not carried, re-ranked, into the next sprint". Version 1.0.0, 2026-12-02.
 
-**Concern: architecture.** IPage's two rules sit beside the framework's, and the release check runs both. The model artefact is this design.
+**Concern: architecture.** IPage's rules sit beside the framework's, and the release check runs both. At first there were two (IPR_NOREVIEW, IPR_CARRY); after the box's reviews there are five (with IPR_MOVED, IPR_LEFT and the form rule IPW_FORM), as the dated sections below record. The model artefact is this design.
 
 - **IPage's shapes, version 1.5.0** (`02-shacl-safeguards/interactive_page_ontology_shacl_v1_5_0.ttl`; 1.4.0 moves to the folder's archive):
   - `ipo:DeliveryBoxReviewedShape`, code `IPR_NOREVIEW:`. A Done box of a governed production lineage must have a sprint review that names it (`ceremonyFor`).
@@ -24,3 +24,5 @@ IPage, Lineage 4, box 4, design task of the story "The release gate refuses a sp
 **After the eighth review (W1, its O1).** IPR_NOREVIEW now requires a review that records both `ceremonyFor` and `closesIteration` for the closed box, so the framework's rule on a box closed uncleaned reads it (`probe_D17_noclose`). A new rule, IPR_MOVED (`ipo:DeliveryNoSilentMoveShape`), refuses a story still planned into a box when the review closing it is held, neither Done nor Cancelled, that is not a member flagged for carry-over (`probe_D17_silentmove` refused, `probe_D17_replannedbefore_ok` accepted).
 
 **After the ninth review (X1, its O1 and O2).** A new rule, IPR_LEFT (`ipo:DeliveryNothingLeftShape`), reads every member of a box a review closes, whatever its type: each is Done, flagged by that review for carry-over, or out-scoped by a typed partial-scope declaration. A member set Cancelled at the closing review is refused, in agreement with the framework's rule. IPW_FORM also forbids the register to declare a subclass, subproperty or equivalent of a framework term (`ipo:FormNoExtensionShape`). Probes: `probe_D17_substory` and `probe_D17_leftdefect` refused, `probe_D17_left_ok` accepted.
+
+**After the tenth review (Y1, its O1, O2).** IPW_FORM forbids the inverse links hasMember, partOf and blocks, which the framework's rules do not read (`ipo:FormDirectionShape`; `probe_D17_hasmember`). IPR_MOVED no longer lets cancelled work leave a closing box (`probe_D17_cancelledaway`), in agreement with IPR_LEFT and the framework. An out-scoping counts for IPR_LEFT and IPR_MOVED only when the Owner decided it (`probe_D17_outscope_notowner`).

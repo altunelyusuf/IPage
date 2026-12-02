@@ -1588,15 +1588,16 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
     sh:targetSubjectsOf backlog:closesIteration ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_MOVED: this review closes a box of a Delivery lineage governed by a governance lineage, and a story still planned into that box when the review was held is neither Done, nor Cancelled, nor a member flagged for carry-over: unfinished work left the sprint without being carried over, re-ranked and re-planned." ;
+        sh:message "IPR_MOVED: this review closes a box of a Delivery lineage governed by a governance lineage, and a story still planned into that box when the review was held is not Done, not a member flagged for carry-over, and not out-scoped by the Owner's partial-scope declaration: unfinished work, cancelled work included, left the sprint without being carried over, re-ranked and re-planned." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:closesIteration ?b ; backlog:heldAt ?t .
             ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             ?pe backlog:plansItem ?value ; backlog:plannedInto ?b ; backlog:plannedAt ?p1 . FILTER (?p1 <= ?t)
             FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t) }
-            FILTER NOT EXISTS { ?value backlog:hasState ?sv . FILTER (?sv IN (backlog:Done, backlog:Cancelled)) }
+            FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
+            FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
 
 # ---- v1.5.0: every member left in a closing box is accounted for, whatever its type (IPR_LEFT; Lineage 4, box 4, story D17; after the ninth review) ----
@@ -1609,7 +1610,7 @@ ipo:DeliveryNothingLeftShape a sh:NodeShape ;
     sh:targetSubjectsOf backlog:closesIteration ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_LEFT: this review closes a box of a Delivery lineage governed by a governance lineage, and a member of the box, of any type, is not Done, is not flagged by this review for carry-over, and is not out-scoped by a typed partial-scope declaration." ;
+        sh:message "IPR_LEFT: this review closes a box of a Delivery lineage governed by a governance lineage, and a member of the box, of any type, is not Done, is not flagged by this review for carry-over, and is not out-scoped by a partial-scope declaration the Owner decided." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:closesIteration ?b .
@@ -1617,7 +1618,7 @@ ipo:DeliveryNothingLeftShape a sh:NodeShape ;
             ?value backlog:memberOfContainer ?b .
             FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
-            FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value }
+            FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }
         }""" ] .
 ipo:FormNoExtensionShape a sh:NodeShape ;
     rdfs:label "The register does not extend the framework's vocabulary (IPW_FORM)"@en ;
@@ -1628,3 +1629,14 @@ ipo:FormNoExtensionShape a sh:NodeShape ;
     sh:sparql [ a sh:SPARQLConstraint ;
         sh:message "IPW_FORM: the register declares a subclass, subproperty or equivalent of a backlog-framework term; a local type could step around a framework rule that reads an exact class." ;
         sh:select "SELECT $this WHERE { }" ] .
+
+# ---- v1.5.0: the register writes each framework link in the direction the framework's rules read (IPW_FORM; after the tenth review, Y1) ----
+# The vocabulary declares three pairs of inverse properties. The framework's shapes read memberOfContainer, decomposesInto and dependsOn; a link
+# written with the inverse (hasMember, partOf, blocks) is the same fact by the vocabulary, but no rule reads it. So the register may not use them.
+ipo:FormDirectionShape a sh:NodeShape ;
+    rdfs:label "A framework link is written in the direction the framework's rules read (IPW_FORM)"@en ;
+    sh:targetSubjectsOf backlog:hasMember, backlog:partOf, backlog:blocks ;
+    sh:severity sh:Violation ;
+    sh:property [ sh:path backlog:hasMember ; sh:maxCount 0 ; sh:message "IPW_FORM: write membership as memberOfContainer on the member; the framework's rules do not read its inverse hasMember." ] ,
+                [ sh:path backlog:partOf ; sh:maxCount 0 ; sh:message "IPW_FORM: write decomposition as decomposesInto on the whole; the framework's rules do not read its inverse partOf." ] ,
+                [ sh:path backlog:blocks ; sh:maxCount 0 ; sh:message "IPW_FORM: write a dependency as dependsOn on the dependent item; the framework's rules do not read its inverse blocks." ] .
