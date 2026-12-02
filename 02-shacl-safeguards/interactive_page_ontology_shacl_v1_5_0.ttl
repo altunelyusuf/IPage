@@ -364,7 +364,7 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
         sh:select "SELECT ?this WHERE { ?this backlog:flagsForCarryOver ?s }" ] ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or whose latest planning event, made at or after the review, is not into a later box: a box of the same lineage, Proposed, Ready or In Progress (not Done, not dissolved, closed by no review), that either records a start after the reviewed box's start or has not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start). Carried-over work is re-ranked and planned into a later sprint." ;
+        sh:message "IPR_CARRY: this review of a box of a Delivery lineage governed by a governance lineage carries a story over that has no score made at or after the review (re-ranked) or whose latest planning event (a tie counts against it), made at or after the review, is not into a later box: a box of the same lineage, not dissolved, that no review had closed when the work was planned into it, that either records a start after the reviewed box's start or has not started (Proposed or Ready, no start, no planning held at or before the reviewed box's start). Carried-over work is re-ranked and planned into a later sprint." ;
         sh:prefixes [ sh:declare [ sh:prefix "backlog" ; sh:namespace "http://example.org/backlog#"^^xsd:anyURI ] ] ;
         sh:select """SELECT $this ?value WHERE {
             $this backlog:flagsForCarryOver ?value ; backlog:ceremonyFor ?it ; backlog:heldAt ?t .
@@ -372,12 +372,13 @@ ipo:DeliveryCarryOverShape a sh:NodeShape ;
             ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             FILTER ( NOT EXISTS { ?value backlog:hasPriorityScore ?sc . ?sc backlog:scoredAt ?st . FILTER (?st >= ?t) }
                   || NOT EXISTS { ?pe backlog:plansItem ?value ; backlog:plannedInto ?it2 ; backlog:plannedAt ?pt . FILTER (?it2 != ?it && ?pt >= ?t)
-                      FILTER NOT EXISTS { ?pe9 backlog:plansItem ?value ; backlog:plannedAt ?p9 . FILTER (?p9 > ?pt) }
-                      FILTER NOT EXISTS { ?r9 backlog:closesIteration ?it2 }
-                      ?it2 a backlog:Iteration ; backlog:belongsToLineage ?lin ; backlog:hasState ?st2 . FILTER (?st2 IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
+                      FILTER NOT EXISTS { ?pe9 backlog:plansItem ?value ; backlog:plannedAt ?p9 . FILTER (?pe9 != ?pe && ?p9 >= ?pt) }
+                      FILTER NOT EXISTS { ?r9 backlog:closesIteration ?it2 ; backlog:heldAt ?h9 . FILTER (?h9 <= ?pt) }
+                      FILTER NOT EXISTS { ?it2 backlog:hasState backlog:Cancelled }
+                      ?it2 a backlog:Iteration ; backlog:belongsToLineage ?lin .
                       ?it backlog:iterationStart ?s1 .
                       FILTER ( EXISTS { ?it2 backlog:iterationStart ?s2 . FILTER (?s2 > ?s1) }
-                            || ( NOT EXISTS { ?it2 backlog:iterationStart ?s3 } && ?st2 IN (backlog:Proposed, backlog:Ready)
+                            || ( NOT EXISTS { ?it2 backlog:iterationStart ?s3 }
                                  && NOT EXISTS { ?pl a backlog:SprintPlanningCeremony ; backlog:ceremonyFor ?it2 ; backlog:heldAt ?ph . FILTER (?ph <= ?s1) } ) ) } )
         }""" ] .
 
@@ -421,7 +422,7 @@ ipo:FormIterationShape a sh:NodeShape ;
     sh:targetObjectsOf backlog:closesIteration, backlog:ceremonyFor, backlog:plannedInto ; sh:severity sh:Violation ;
     sh:class backlog:Iteration ;
     sh:message "IPW_FORM: this node is used as a box (it has a start, or a review, planning or plan names it) and is not typed backlog:Iteration." ;
-    sh:property [ sh:path backlog:iterationStart ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a box records at most one start, as an xsd:dateTime." ] ,
+    sh:property [ sh:path backlog:iterationStart ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a box records at most one start, as an xsd:dateTime." ] ,
                 [ sh:path backlog:hasState ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a box records exactly one state, so a rule reading its state reads what the framework derives." ] ,
                 [ sh:path backlog:belongsToLineage ; sh:maxCount 1 ; sh:message "IPW_FORM: a box belongs to at most one lineage." ] .
 ipo:FormReviewShape a sh:NodeShape ;
@@ -430,7 +431,7 @@ ipo:FormReviewShape a sh:NodeShape ;
     sh:class backlog:SprintReviewCeremony ;
     sh:message "IPW_FORM: this node closes a box or flags work for carry-over and is not typed backlog:SprintReviewCeremony." ;
     sh:property [ sh:path backlog:ceremonyFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a review is for exactly one box." ] ,
-                [ sh:path backlog:heldAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a review is held at exactly one xsd:dateTime." ] ,
+                [ sh:path backlog:heldAt ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a review is held at exactly one xsd:dateTime." ] ,
                 [ sh:path backlog:closesIteration ; sh:maxCount 1 ; sh:message "IPW_FORM: a review closes at most one box." ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
         sh:message "IPW_FORM: this review closes a box other than the one it is for." ;
@@ -445,15 +446,15 @@ ipo:FormPlanningShape a sh:NodeShape ;
     sh:targetClass backlog:PlanningEvent ; sh:targetSubjectsOf backlog:plansItem, backlog:plannedInto, backlog:plannedAt ; sh:severity sh:Violation ;
     sh:property [ sh:path backlog:plansItem ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "IPW_FORM: a planning event plans exactly one item." ] ,
                 [ sh:path backlog:plannedInto ; sh:maxCount 1 ; sh:message "IPW_FORM: a planning event plans into at most one box." ] ,
-                [ sh:path backlog:plannedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning event is made at most at one xsd:dateTime." ] .
+                [ sh:path backlog:plannedAt ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning event is made at most at one xsd:dateTime." ] .
 ipo:FormPlanningCeremonyShape a sh:NodeShape ;
     rdfs:label "A ceremony (planning, review, retrospective, any node with a time held) is held at most at one time (IPW_FORM)"@en ;
     sh:targetClass backlog:SprintPlanningCeremony ; sh:targetSubjectsOf backlog:heldAt ; sh:severity sh:Violation ;
-    sh:property [ sh:path backlog:heldAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning ceremony is held at most at one xsd:dateTime." ] .
+    sh:property [ sh:path backlog:heldAt ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a planning ceremony is held at most at one xsd:dateTime." ] .
 ipo:FormScoreShape a sh:NodeShape ;
     rdfs:label "A score is made at one time (IPW_FORM)"@en ;
     sh:targetClass backlog:PriorityScore ; sh:targetObjectsOf backlog:hasPriorityScore ; sh:targetSubjectsOf backlog:scoredAt ; sh:severity sh:Violation ;
-    sh:property [ sh:path backlog:scoredAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a score is made at most at one xsd:dateTime." ] .
+    sh:property [ sh:path backlog:scoredAt ; sh:pattern "(Z|[+-][0-9][0-9]:[0-9][0-9])$" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "IPW_FORM: a score is made at most at one xsd:dateTime." ] .
 ipo:FormEvidenceShape a sh:NodeShape ;
     rdfs:label "An evidence record is named by an IRI and names at most one file and one hash (IPW_FORM)"@en ;
     sh:message "IPW_FORM: an evidence record must be named by an IRI, so the gate can match it to the item it proves (a blank node's name changes at every read)." ;
@@ -1586,7 +1587,7 @@ ipo:FormDomain_Workflow a sh:NodeShape ;
 
 # ---- v1.5.0: unfinished work does not leave a closed box silently (IPR_MOVED; Lineage 4, box 4, story D17; after the eighth review, its O1) ----
 ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
-    rdfs:label "Unfinished work planned into a box when its review closes it is a member flagged for carry-over, not moved away silently (IPR_MOVED)"@en ;
+    rdfs:label "Unfinished work planned into a box when its review closes it is flagged for carry-over, out-scoped by the Owner, or moved before the review into an open box of the same lineage (IPR_MOVED)"@en ;
     sh:targetSubjectsOf backlog:closesIteration ;
     sh:severity sh:Violation ;
     sh:sparql [ a sh:SPARQLConstraint ;
@@ -1596,9 +1597,11 @@ ipo:DeliveryNoSilentMoveShape a sh:NodeShape ;
             $this backlog:closesIteration ?b ; backlog:heldAt ?t .
             ?b backlog:belongsToLineage ?lin . ?gov backlog:governsLineage ?lin . ?lin backlog:hasLineageRole backlog:LR_Production .
             ?pe backlog:plansItem ?value ; backlog:plannedInto ?b ; backlog:plannedAt ?p1 . FILTER (?p1 <= ?t)
+            FILTER NOT EXISTS { ?pe4 backlog:plansItem ?value ; backlog:plannedInto ?b ; backlog:plannedAt ?p4 . FILTER (?pe4 != ?pe && ?p4 >= ?p1 && ?p4 <= ?t) }
             FILTER NOT EXISTS { ?pe2 backlog:plansItem ?value ; backlog:plannedInto ?o ; backlog:plannedAt ?p2 . FILTER (?o != ?b && ?p2 > ?p1 && ?p2 <= ?t)
-                ?o a backlog:Iteration ; backlog:belongsToLineage ?lin ; backlog:hasState ?so . FILTER (?so IN (backlog:Proposed, backlog:Ready, backlog:InProgress))
-                FILTER NOT EXISTS { ?r8 backlog:closesIteration ?o } }
+                ?o a backlog:Iteration ; backlog:belongsToLineage ?lin .
+                FILTER NOT EXISTS { ?o backlog:hasState backlog:Cancelled }
+                FILTER NOT EXISTS { ?r8 backlog:closesIteration ?o ; backlog:heldAt ?h8 . FILTER (?h8 <= ?p2) } }
             FILTER NOT EXISTS { ?value backlog:hasState backlog:Done }
             FILTER NOT EXISTS { $this backlog:flagsForCarryOver ?value }
             FILTER NOT EXISTS { ?d a backlog:PartialScopeDeclaration ; backlog:outScopes ?value ; backlog:decidedBy backlog:Owner }

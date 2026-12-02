@@ -76,7 +76,8 @@ Checks, in order:
      closed box of a governed Delivery lineage needs a review that records it closes the box (IPR_NOREVIEW; probe_D17_noclose), an evidence
      record must be named by an IRI (IPW_FORM; probe_D16_blankevidence), and check 5's history exemption reads only the release check's own
      recorders (activities ending in _Changes, _Validate or _Outside). And a story still planned into a box when the review closing it is
-     held, neither Done nor Cancelled, must be flagged by the closing review for carry-over (or out-scoped by the Owner): it may not be moved to another box by membership alone
+     held, neither Done nor Cancelled, must be flagged by the closing review for carry-over: it may not be moved to another box by membership alone
+     (as at the eighth review; the tenth review added the Owner's out-scoping and dropped the Cancelled exemption)
      (IPR_MOVED; probe_D17_silentmove refused, probe_D17_replannedbefore_ok, re-planned by a planning event before the review, accepted).
      After the ninth review: a review closing a governed box leaves no member of any type that is not Done, not flagged for carry-over and
      not out-scoped by a typed partial-scope declaration (IPR_LEFT; probe_D17_substory, a member of a locally declared subclass of Story set
@@ -96,6 +97,10 @@ Checks, in order:
      Done, or Cancelled by a dissolution (IPW_FORM; probe_D17_closedopen); IPR_CARRY reads the item's latest planning event, into a box no
      review closes (probe_D17_planback); and IPR_MOVED exempts only a re-plan before the review into a box of the same lineage, open and
      closed by no review (probe_D17_moveother). IPR_MOVED requires the closing review's flag for carry-over, not membership.
+     After the fifteenth review: every time the rules compare (a box's start, a time held, planned or scored) carries a time zone
+     (IPW_FORM; probe_D17_naivetime); a tie between planning events counts against the carried work (probe_D17_tie); and a later box is
+     judged as it was when the work was planned into it (no review had closed it then; not dissolved), so a correct history in which
+     that box later finishes, or carries the work on, is accepted (probe_D17_completed_ok, probe_D17_movechain_ok).
 The backlog framework is read from BRSF_ROOT or, without it, from the vendored copy (packages/backlog-roadmap-framework-v*, the newest; from
 1.4.0 a sibling clone is not read); the Ontologies monorepo from ONTOLOGIES_ROOT or a sibling clone named ontologies or Ontologies.
 v1.1.0 (2026-11-08): a lineage set down in the archive (05-lineage/archive) is still audited: the checks of Lineage 3 (holds clean, evidence,
@@ -514,12 +519,14 @@ def main(write):
                        ("D17_substory", "IPR_LEFT"), ("D17_substory", "IPW_FORM"), ("D17_leftdefect", "IPR_LEFT"),
                        ("D17_hasmember", "IPW_FORM"), ("D17_cancelledaway", "IPR_MOVED"), ("D17_outscope_notowner", "IPR_LEFT"),
                        ("D17_localinverse", "IPW_FORM"), ("D17_sameas", "IPW_FORM"), ("D17_importaxiom", "IPW_FORM"), ("D17_headeronnode", "IPW_FORM"),
-                       ("D17_secondheader", "IPW_FORM"), ("D17_closedopen", "IPW_FORM"), ("D17_planback", "IPR_CARRY"), ("D17_moveother", "IPR_MOVED")):
+                       ("D17_secondheader", "IPW_FORM"), ("D17_closedopen", "IPW_FORM"), ("D17_planback", "IPR_CARRY"), ("D17_moveother", "IPR_MOVED"),
+                       ("D17_naivetime", "IPW_FORM"), ("D17_tie", "IPR_CARRY")):
         p = probe(name)
         if p is None: check("IPage's rule %s refuses the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
         check("IPage's rule %s refuses the planted probe %s" % (code, name), (not ok) and (code + ":") in text)
-    for name, code in (("D17_carry_ok", "IPR_CARRY"), ("D17_carry_ok_started", "IPR_CARRY"), ("D16_hashed_ok", "IPD_EVIDENCE"), ("D17_replannedbefore_ok", "IPR_MOVED"), ("D17_left_ok", "IPR_LEFT")):
+    for name, code in (("D17_carry_ok", "IPR_CARRY"), ("D17_carry_ok_started", "IPR_CARRY"), ("D16_hashed_ok", "IPD_EVIDENCE"), ("D17_replannedbefore_ok", "IPR_MOVED"), ("D17_left_ok", "IPR_LEFT"),
+                       ("D17_completed_ok", "IPR_CARRY"), ("D17_movechain_ok", "IPR_MOVED")):
         p = probe(name)
         if p is None: check("IPage's rule %s accepts the planted probe %s" % (code, name), False, "probe missing"); continue
         ok, text = ipage_shapes(p)
