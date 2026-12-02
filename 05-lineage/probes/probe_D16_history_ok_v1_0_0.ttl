@@ -1,0 +1,12 @@
+# Probe of story D16 (IPage, Lineage 4, box 4), version 1.0.0, added after the box's fourth review: a fact of an earlier run of the release check's change recorder, no item's evidence, whose file has moved on. Check 5 must still count it as history (the exemption's passing case).
+@prefix backlog: <http://example.org/backlog#> .
+@prefix pr: <http://example.org/rdodi/ipage-probe#> .
+@prefix other: <http://example.org/rdodi/ipage-probe-other#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pr:G a backlog:Lineage ; rdfs:label "Probe governance lineage" ; backlog:lineageOrdinal 4 ; backlog:hasLineageRole backlog:LR_Governance ; backlog:hasLineageStatus backlog:LS_InProgress ; backlog:governsLineage pr:L5 .
+pr:L5 a backlog:Lineage ; rdfs:label "Probe Delivery lineage" ; backlog:lineageOrdinal 5 ; backlog:hasLineageRole backlog:LR_Production ; backlog:hasLineageStatus backlog:LS_InProgress .
+pr:Run1 a backlog:ControlRun ; backlog:runOfActivity pr:Act_Changes ; backlog:ranAt "2026-12-01T08:00:00Z"^^xsd:dateTime .
+pr:Run2 a backlog:ControlRun ; backlog:runOfActivity pr:Act_Changes ; backlog:ranAt "2026-12-02T08:00:00Z"^^xsd:dateTime .
+pr:F1 a backlog:ArtifactEvidence ; backlog:hasArtifactPath "VERSION.txt"^^xsd:string ; backlog:hasArtifactSHA256 "0000000000000000000000000000000000000000000000000000000000000000"^^xsd:string ; prov:wasGeneratedBy pr:Run1 .
