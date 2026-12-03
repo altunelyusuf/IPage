@@ -13653,3 +13653,10 @@ pcl:Appr_It4_4_Sprint_4 a backlog:StepApproval ; backlog:approvesItem pcl:It4_4 
 
 # ---- box 4: the box's title still names D15, whose successor moved to box 6 (appended note) ----
 pcl:It4_4 rdfs:comment "Appended 2026-12-02: box 4 holds the framework take-up story and the successors of D16 and D17; the successor of D15 moved to box 6 at planning, so the box's title, written at the roadmap, still names D15."^^xsd:string .
+
+# Impediment raised 2026-12-03T04:40:42Z
+<http://example.org/rdodi/page-conditions-lineage#Imp_4_6> a <http://example.org/backlog#Impediment> ; <http://example.org/backlog#belongsToLineage> <http://example.org/rdodi/page-conditions-lineage#Lineage04> ;
+    <http://example.org/backlog#impedes> <http://example.org/rdodi/page-conditions-lineage#It4_4>, <http://example.org/rdodi/page-conditions-lineage#Story4_D17_2> ; <http://example.org/backlog#hasImpedimentKind> <http://example.org/backlog#Imp_ToolFault> ;
+    <http://example.org/backlog#hasImpedimentOwner> <http://example.org/backlog#Builder> ;
+    <http://example.org/backlog#hasImpedimentStatement> "The Owner decided on 2026-12-03 to close box 4 as partial: stories D10_3 and D16_2 proven, story D17_2 carried over with its open gaps. The box tool 3.13.0 closes only every story the box's planning ceremony planned and refuses a close that gives no evidence for an opened story (REFUSED: no evidence given for story Story4_D17_2); its carry-over clause carries only stories not opened in the box. The framework's own tool is at fault; reported to the framework by hand-over." ;
+    <http://example.org/backlog#raisedAt> "2026-12-03T04:40:42Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
