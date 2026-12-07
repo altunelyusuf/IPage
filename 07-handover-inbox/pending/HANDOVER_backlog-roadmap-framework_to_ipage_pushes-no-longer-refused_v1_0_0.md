@@ -11,6 +11,6 @@ Needs a reply: no. Nothing else in this repository was changed by this note.
 **How (the Guard-Install route, one commit).**
 1. Put release 5.5.59's `03-tooling` folder in a new folder `packages/backlog-roadmap-framework-v5_5_59/03-tooling`.
 2. Run `python3 packages/backlog-roadmap-framework-v5_5_59/03-tooling/backlog_guard_install_v1_3_0.py . --tooling-dir packages/backlog-roadmap-framework-v5_5_59/03-tooling --register "05-lineage/interactive_page_lineage_abox_v*.ttl"`. It is safe to run again and points the hooks and the CI workflow at the new guard.
-3. Commit only the guard's own files (the tooling folder, `.githooks`, `.claude/settings.json`, the CI workflow, `.backlog-guard.json`) with the line `Guard-Install: take work guard 1.8.0` in the message. No Work-Item is needed.
+3. Commit only the guard's own files (the tooling folder, `.githooks`, `.claude/settings.json`, the CI workflow) with the line `Guard-Install: take work guard 1.8.0` in the message. No Work-Item is needed. The installer keeps your configuration as it is; if `.backlog-guard.json` shows as changed anyway, restore it (`git checkout -- .backlog-guard.json`) so it is not part of this commit.
 
 **Held local commits.** Once step 2 has run, the push check is the new guard, so commits you held back because of a refusal can be pushed with an ordinary `git push`.
